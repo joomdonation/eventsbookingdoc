@@ -7,20 +7,45 @@ published: true
 media_order: 'field-assignment-options.png,field-assignment-only-categories.png,field-assignment-only-events.png,field-assignment-both.png'
 ---
 
-Before adding custom fields, go to Events Booking -> Configuration and use **Custom Fields Assignment** to choose how to assign fields to events.
+Field assignment determines **which events** use a registration field. **Display In** separately determines **which registration forms** show it. Configure both.
 
-![Field Assignmenet Options](field-assignment-options.png "field-assignment-options")
+Go to **Events Booking -> Configuration** and find **Custom Fields Assignment**. Choose the mode that suits your site, then save Configuration before editing fields.
 
-- **Only Categories**: Assign a field to **All** categories or to selected categories. It appears on registration forms for events in those categories. Choose this option when all events in a category use the same set of fields.
+![Field Assignment Options](field-assignment-options.png "field-assignment-options")
+
+## Only Categories
+
+Choose **Only Categories** when events in the same category share questions. In each field's **Category** setting, select **All Categories** or the categories that need it.
+
+For example, assign **Experience Level** to **Training Courses** so events assigned to that category can use the same question. An event's main and additional categories are considered.
 
 ![Field Assignment Only Categories](field-assignment-only-categories.png "field-assignment-only-categories")
 
-- **Only Events**: Choose this option allows you to assign your custom field to **allow events**, **all selected events**, or **all except selected events**. **Choose this option if in your setup, you want that each event can have it own set of custom fields**.
+## Only Events
+
+Choose **Only Events** when each event needs its own questions. The editor provides **Field Assignment** and **Events**:
+
+- **All Events:** use the field for every event.
+- **All Selected Events:** use it only for the events selected in **Events**.
+- **Exclude Selected Events:** use it for all events except those selected in **Events**. This option is unavailable with shopping cart registration.
 
 ![Field Assignment Only Events](field-assignment-only-events.png "field-assignment-only-events")
 
-- **Both**: Assign fields to categories and events. This gives you more control and takes more care to configure. It’s best suited to advanced users with more complex setups.
+## Both
+
+Choose **Both** for shared category questions plus event-specific additions or exclusions. The editor shows both **Category** and **Field Assignment**.
+
+Category and selected-event assignments combine: a field can appear because its category matches **or** because the event is selected directly. An explicit event exclusion takes precedence. Both category and event do not have to match.
 
 ![Field Assignment Both](field-assignment-both.png "field-assignment-both")
 
-**Only Categories** is the simplest option, followed by **Only Events**. If you choose **Both**, see [Common Fields Assignment Use-cases](/basic-setup/custom-fields/custom-fields-assignment) for examples.
+See [Custom Fields Assignment](/basic-setup/custom-fields/custom-fields-assignment) for exact combinations. Remove **All Categories** when restricting a field to a few selected events.
+
+## Related Settings
+
+- **Use Custom Fields From Parent Categories:** when enabled, fields assigned to a parent category are also available to events in its child categories in the individual/group workflow. Otherwise, assign fields to the event's actual categories.
+- **Use Custom Fields From Parent Event:** when enabled, child events use the parent event's field assignments in the individual/group workflow.
+
+Shopping cart checkout gathers matching fields for the events in the cart into one shared form. Use direct category/event assignments for the events being booked and test mixed-event carts. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for checkout visibility.
+
+Changing the assignment mode affects field selection across the site. Review existing fields and test representative events after changing it.

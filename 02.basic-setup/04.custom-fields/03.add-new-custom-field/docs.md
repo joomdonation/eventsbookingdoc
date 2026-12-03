@@ -5,67 +5,137 @@ taxonomy:
         - docs
 ---
 
-On the custom fields management screen, click **New** in the toolbar. Use the settings below to configure the new field.
+Create a registration custom field when the existing core fields do not collect the information you need. For example, add **Dietary Requirements** for each attendee or **Purchase Order Number** for the person paying.
 
-### General Information
-1. **Name**: The name of custom field.  Please only use the following character for field name: **a-z, A-Z, 0-9**. No space, no special characters in the field name.
-2. **Title**: Enter the title registrants see on the form.
-3. **Field Type**: Choose the type of field to create.
-4. **Description**: For most field types, users see the description when they hover over the field title. For a **Message** field, the description appears as a message on the registration form.
-5. **Required**: Select Yes to require a value or selection. Select No to make the field optional.
-6. **Default Values**: Enter the value to show when the registration form first opens. For **List (Multiple Select)** and **Checkboxes** fields, enter each **default selected option** on its own line.
-7. **Data Type Validation**: Usually used for a **Text** field. Select a format for the value registrants enter. Events Booking generates the corresponding **Validation Rules**.
-8. **Validation Rules**: Events Booking generates these rules, typically for **Text** fields, when you select **Data Type Validation**. Events Booking uses jQuery Validation Engine to validate values entered on the registration form. See [https://github.com/posabsolute/jQuery-Validation-Engine?tab=readme-ov-file#validators](https://github.com/posabsolute/jQuery-Validation-Engine?tab=readme-ov-file#validators) for the available rules.
-9. **Fee Field**: Set to **Yes** for a **custom fee field**. Events Booking uses the value the registrant enters or selects to calculate a fee in addition to the event price.
-10. **Fee formula**: Use **[FIELD_VALUE]** and the operators +, -, *, and / to calculate the field’s fee. This is usually used for text boxes. To reference another custom field, use [NAME_OF_CUSTOM_FIELD_IN_UPPERCASE].
+## Create a Basic Field
 
-### List (single & multiple select), Radio, Checkboxes specific settings
-These settings apply to single-select and multiple-select lists, Radio fields, and Checkboxes fields.
+1. Go to **Components -> Events Booking -> Custom Fields** and click **New**.
+2. Assign the field to the required events or categories. The available controls depend on [Field Assignment Options](/basic-setup/custom-fields/field-assignment-options).
+3. Enter a unique **Name**, such as **dietary_requirements**, and a clear **Title**, such as **Dietary Requirements**.
+4. Choose **Field Type**. For this example, choose **Textarea**.
+5. Choose **Display In** according to who should answer. For an attendee question, select **Both Group Member Form And Individual Registration Form**.
+6. Set **Required**, **Access**, and **Published** as needed. Use **Public** access and **Yes** for publication when all visitors should see it.
+7. Click **Save & Close**, then open the frontend registration form to check it.
 
-1. **Values**: Enter each option on its own line.
-2. **Fee Values**: If **Fee Field** is set to **Yes**, enter a numeric fee for each option. Enter one fee per line in the same order as the options.
+Start with these settings and leave advanced options at their defaults until needed.
 
-### Display settings
+## Display In: Choose Who Answers
 
-Use these settings to control how the field appears.
+Group registration can collect information in two places: the **group member form** collects details for each attendee, while the **group billing form** collects details from the person making the booking. Billing details are not automatically a separate answer for each attendee.
 
-1. **Multiple**: For a **List** field, set to Yes to allow multiple selections or No to allow a single selection.
-2. **Css Class**: Enter a CSS class to style the field.
-3. **Extra**: Enter any additional HTML attributes for the field. For example, enter **readonly** to make a text field read-only.
-4. **Only Show For First Group Member**: If the field appears on the group member form, set this to Yes to show it only for the first group member.
-5. **Only Require For First Group Member**: If the field appears on the group member form, set this to Yes to require it for the first group member and make it optional for later members.
+The table shows which forms can include a field, provided its assignment, publication, access, and dependency settings also allow it.
 
-### Display In Setting
+| Display In option | Individual form | Group billing form | Group member form | Shopping cart checkout |
+| --- | --- | --- | --- | --- |
+| All | Yes | Yes | Yes | Yes |
+| Individual Registration Form | Yes | No | No | Yes |
+| Group Registration Billing Form | No | Yes | No | Yes |
+| Both Individual And Group Registration Billing Form | Yes | Yes | No | Yes |
+| Group Member Form | No | No | Yes | No |
+| Both Group Member Form And Individual Registration Form | Yes | No | Yes | No |
 
-Use **Display In** to choose which form or step displays the custom field. If you use the **shopping cart**, keep the default value of **ALL**. If you use **Individual/ Group Registration**, choose the relevant option below.
-1. **ALL**: This custom field will be displayed on all registration steps.
-2. **Individual Registration Billing Form**: Show the field on the form that opens when a registrant clicks **Register (Individual)**.
-3. **Group Billing**: Show the field only in the **Billing Information** step of group registration.
-4. **Both Individual and Group Registration Billing Form**: Show the field on the **Individual Registration Form** and in the **Billing Information** step of group registration.
-5. **Group Member Form**: Show the field in the Members information step of group registration to collect details for each member.
-6. **Both Group Member form and Individual Billing Form**: Show the field on the **Individual Registration Form** and in the **Members information step** of group registration.
+New custom fields default to **Both Group Member Form And Individual Registration Form**. Review this setting when creating a billing field or a field for shopping cart checkout.
 
-### Dependency Settings (Conditional Custom Fields)
+Common choices:
 
-Use **Conditional Custom Fields** to show additional fields only when registrants choose certain options in a List, Checkboxes, or Radio field.
+- **Dietary Requirements:** use **Both Group Member Form And Individual Registration Form** to collect an answer from each attendee.
+- **Purchase Order Number:** use **Both Individual And Group Registration Billing Form** to collect it from the person making the booking.
+- **A question for every form:** use **All**. In group registration, it can then appear in both the member and billing forms.
+- **Shopping cart:** **All** is a straightforward choice. Checkout also accepts the three billing-related options shown in the table. It does not use the separate group member form or collect these answers once per ticket.
 
-1. **Depend On Field**: Choose the **master field** that controls when this field appears. The dropdown lists published **List, Checkboxes, Radio** fields. The dependent field appears only if the registrant selects one of the master field options you specify.
-2. **Depend On Options**: Select the master field options that make the dependent field appear.
+Group member fields only appear when your group registration setup collects member information. See [Events: Basic Concept](/basic-setup/events/basic-concept) for the registration workflows.
 
-Consider the following example on a registration form.
+## Basic Settings
 
-1. Create a checkbox field called **Programming Languages** with three values: **PHP**, **HTML**, and **CSS**.
-2. Create three text fields so registrants can enter a version for each language they select.
-* **PHP Version**: Set **Depend On Field** to **Programming Languages** and select **PHP** in the options.
-* **HTML Version**: Set **Depend On Field** to **Programming Languages** and select **HTML** in the options.
-* **CSS Version**: Set **Depend On Field** to **Programming Languages** and select **CSS** in the options.
-3. On the registration form, each language choice controls its corresponding field.
-* Selecting **PHP** shows the **PHP Version** field. Clearing the checkbox hides the field.
-* Selecting **HTML** shows the **HTML Version** field. Clearing the checkbox hides the field.
-* Selecting **CSS** shows the **CSS Version** field. Clearing the checkbox hides the field.
+| Setting | Description |
+| --- | --- |
+| Category / Field Assignment / Events | Choose which events use the field. See [Custom Fields Assignment](/basic-setup/custom-fields/custom-fields-assignment) for exact combinations. |
+| Name | The internal identifier. Use letters, numbers, and underscores, without spaces. The editor removes **eb_** from a newly entered name, so use a name such as **dietary_requirements** directly. Keep existing names unchanged once used in registrations, formulas, or integrations. Core field names are read-only. |
+| Title | The label registrants see. |
+| Display In | Choose the forms using the table above. |
+| Show On Registration Type | When waiting lists are enabled, choose **All**, **Standard Registration**, or **Waiting List**. |
+| Access | Choose who can see the field. Use **Public** for a normal visitor field. |
+| Required | Set to **Yes** to require an answer when the field is displayed. |
+| Read-only | For supported text inputs, display the value without letting the registrant edit it. Use this when the value is supplied by a default or integration. |
+| Published | Set to **Yes** to make the field available on applicable forms. |
+| Description | Add guidance about the expected answer. Its presentation depends on the form layout. For a **Message** field, this is the message itself. |
 
-The screenshots show the setup and the resulting form. If you need help setting up conditional fields, ask in the forum.
+## Field Settings
+
+Only the controls relevant to the selected type or feature are shown.
+
+| Setting | Description |
+| --- | --- |
+| Field Type | Choose how the answer is entered. See [Supported Field Types](/basic-setup/custom-fields/field-types). |
+| Values | For **List**, **Radio**, and **Checkboxes**, enter one option per line. |
+| Default Values | Enter the initial value. For selection fields, use the exact option text; enter multiple defaults on separate lines. For **SQL**, this setting contains the query instead. Defaults can be replaced by prefilled or previously entered data. |
+| Prompt Text | For **List** and **SQL**, enter a prompt to guide selection. |
+| Multiple | For **List** and **SQL**, choose whether several options can be selected. |
+| Min / Max / Step | For **Number** and **Range**, set the numeric limits and increment. |
+| Fee Field / Fee Values / Fee Formula / Discountable | Configure [Custom Fee Fields](/basic-setup/custom-fields/custom-fee-fields) when an answer changes the price. |
+| Quantity Field / Quantity Values | Configure [Custom Field Quantity](/basic-setup/custom-fields/custom-field-quantity) when options have limited availability. |
+| Input Mask | Guide text entry into a format. See [Input Mask](/basic-setup/custom-fields/input-mask). |
+
+## Group Member Options
+
+These settings modify a field already assigned to the group member form. They do not add it to that form or affect the billing form.
+
+| Setting | Effect |
+| --- | --- |
+| Only Show For First Group Member | Show it for member 1 and hide it for later members. |
+| Only Require For First Group Member | With **Required** set to **Yes**, require it for member 1 and make it optional for later members. |
+| Hide For First Group Member | Hide it for member 1 and show it for later members. |
+| Not Required For First Group Member | With **Required** set to **Yes**, make it optional for member 1 and required for later members. |
+
+Choose settings that agree with each other. Test a booking with at least two members rather than checking only the first member.
+
+## Dependency Settings (Conditional Custom Fields)
+
+Use a conditional field when a follow-up question is relevant only to certain answers. For example, show **Dietary Details** only when someone selects **Other** in **Meal Preference**.
+
+1. Create and publish **Meal Preference** as a **Radio** field. Enter **Standard**, **Vegetarian**, and **Other** on separate lines in **Values**, then save it.
+2. Create **Dietary Details** as a **Textarea** field.
+3. Set **Depend On Field** to **Meal Preference**. The dropdown lists published **List**, **Checkboxes**, and **Radio** fields.
+4. In **Depend On Options**, select **Other**. The dependent field appears when a selected answer matches one of these options.
+5. Give both fields compatible event assignments, **Display In**, and access settings. Put the controlling field before its dependent field in the form order.
+6. Set **Required** to **Yes** if details are necessary when the follow-up field appears, then save and test both matching and nonmatching answers.
+
+For a **Checkboxes** controller, selecting any configured matching option can show the dependent field. Clearing those options hides it again. Hidden dependent fee fields are excluded from fee calculation.
+
+The existing screenshots illustrate another example: choosing **PHP**, **HTML**, or **CSS** in **Programming Languages** shows the corresponding version question.
 
 ![Dependency Setup](dependency_fields.png)
 
 ![How conditional custom fields work](conditional_custom_fields.png)
+
+The editor also provides **Depend On Ticket Types** and **Payment Method** for specialized forms. Use these only when the question applies to the selected ticket types or payment method, and test the actual registration workflow.
+
+## Display and Output Settings
+
+| Setting | Description |
+| --- | --- |
+| Css Class | Add CSS classes to the input for custom styling. |
+| Place Holder | Add a short hint inside a supported input. Keep a meaningful **Title** as well. |
+| Size / Input Size | Adjust input sizing where supported by the field and layout. |
+| Container Size | Choose the field container's width for arranging fields in columns. |
+| Max Length | Limit the number of characters in supported text inputs. |
+| Rows / Cols | Adjust the dimensions of multiline inputs. |
+| Extra | Additional HTML attributes for advanced customization. Prefer the dedicated **Read-only** setting when applicable. |
+| Position | Place the field above payment information, below payment information, or below payment methods. Check the result in your form layout. |
+| Show On Registrants Management | Include the field in the backend registrants list. |
+| Show On Public Registrants List | Include the field on the public registrants list. Enable this only for answers you intend to publish. |
+| Show On Registration History | Include the field in registration history. |
+| Hide On Email / Hide On Export | Omit the field from the corresponding standard output. |
+| Populate From Previous Registration | Allow the field to be prefilled from a previous registration. |
+
+On an existing field, **Receive Confirmation Email** can be available for billing-related **Display In** choices. Use it for an additional email address that should receive the registrant's confirmation. Integration plugins can add mapping controls or tabs. Multilingual sites can also show a **Translation** tab for translated labels, descriptions, options, defaults, and placeholders.
+
+## Validation
+
+Use **Data Type Validation** to generate browser **Validation Rules**, and **Server Validation Rules** to check submitted answers. **Validation Error Message** provides a custom error message. **Data Filter** changes or filters the supplied value; it does not replace validation.
+
+See [Client-side Validation](/basic-setup/custom-fields/validate-field-data-client-side) and [Server-side Validation](/basic-setup/custom-fields/validate-field-data-server-side) for syntax and examples.
+
+## Check the Result
+
+Test the field as a visitor, including valid, empty, and invalid answers. For conditional fields, switch the controlling choice several times and check required-field messages and fees. Complete a registration and confirm that the answer is stored against the intended billing or group member record.
