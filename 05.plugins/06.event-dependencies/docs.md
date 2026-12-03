@@ -6,13 +6,32 @@ taxonomy:
 media_order: event-dependencies.png
 ---
 
-You might have an event which depends on other events. That mean users need to register for the other events first before they are allowed to register for the main event. That could be handled using **Events Booking - Event Dependencies** plugin
+Use **Events Booking - Event Dependencies** when people must register for another event first, for example a basic course before the advanced course.
 
-1. Log in to the administrator area of your site as a super admin account.
-2. Go to **System -> Plugins**, find and enable the **Events Booking - Event Dependencies** plugin.
-3. Now, when you add/edit an event, you will see a new tab called **Dependency Events**. It has two parameters:
+## Set Up
 
-- **Dependency Event IDs (comma separated)**: Enter IDs of the events which the current event depends on.
-- **Dependency Type**: Set to **All Events** if you want users to register for all dependency events before they can register for the current event. Set to **One Of The Events** if you want users to register for one of the dependency event before they can register for current event.
+1. Go to **System -> Plugins** and enable **Events Booking - Event Dependencies**.
+2. Edit the event which has the requirement (the advanced course) and open the **Dependency Events** tab.
+3. Complete these fields and save:
+   - **Dependency Event IDs (comma separated):** IDs of the required events, for example `10,11`.
+   - **Dependency Type:** **All Events** (default) requires all of them; **One Of The Events** requires at least one.
 
 ![event-dependencies](event-dependencies.png "event-dependencies")
+
+The plugin setting **Show On Frontend** (default **No**) adds the tab to the frontend event submission form.
+
+## What Is Checked
+
+The user must be **signed in**. Guests cannot register for an event with dependencies. The requirement is met by a **paid** registration, or a **pending offline payment** registration, linked to the user's account. Attendance and check-in are not required. With the shopping cart, required events already in the cart also count.
+
+Example with dependency IDs `10,11`:
+
+| User's registrations | All Events | One Of The Events |
+| --- | --- | --- |
+| None, or guest | Blocked | Blocked |
+| Event 10 only | Blocked | Allowed |
+| Events 10 and 11 | Allowed | Allowed |
+
+A registration made as a guest does not count unless it has been linked to the user's account.
+
+Test with a user who meets the requirement and one who does not.

@@ -3,11 +3,19 @@ title: 'Content - Registration Form'
 media_order: content_registration_form.png
 ---
 
-Display an event’s Individual Registration Form in a Joomla article or another page that runs Joomla content plugins, such as a K2 item. See [https://demo.joomdonation.com/eventsbooking/features/other-features/content-registration-form](https://demo.joomdonation.com/eventsbooking/features/other-features/content-registration-form) for an example.
+Use **Content - Events Booking Registration Form** to place an event's **individual** registration form inside a Joomla article, or another page which runs Joomla content plugins, such as a K2 item. See the [online demo](https://demo.joomdonation.com/eventsbooking/features/other-features/content-registration-form).
 
-To use this plugin, follow these steps.
+1. Go to **System -> Plugins** and enable **Content - Events Booking Registration Form**.
+2. In the content, enter `{ebregister ID_OF_EVENT}`, replacing `ID_OF_EVENT` with the event ID. For example:
 
-1. Go to **System** -> **Plugins**, find and enable the plugin **Content - Events Booking Registration Form**
-2. Edit the article you want to display registration form, enter **{ebregister ID_OF_EVENT}**. **ID_OF_EVENT** needs to be replaced with ID of the event you want to users to register for when accessing to this article, for example **{ebevent 1}** will display registration form of event with ID = 1 in the article.
+```
+{ebregister 1}
+```
+
+3. Save and view the page on the frontend.
 
 ![Content Registration Form](content_registration_form.png)
+
+Nothing is shown if the event does not exist or is unpublished. The tag does not provide a group registration form. In the administrator area you can also enable the **Button - Individual Registration Form** editor plugin and use the **EB Register** button.
+
+Submit a test registration from the page, and check how it behaves for an event which is full or closed.

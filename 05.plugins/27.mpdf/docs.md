@@ -8,30 +8,42 @@ published: true
 
 Events Booking uses the TCPDF library by default to generate PDFs such as invoices and member cards. The **Events Booking - MPDF** plugin offers an alternative with broader CSS support and more detailed documentation.
 
-- If you use **Joomla 3 or Joomla 4**, please download the plugin at [https://joomdonation.com/downloads/plg_eventbooking_mpdf.zip](https://joomdonation.com/downloads/plg_eventbooking_mpdf.zip)
-- If you use **Joomla 5**, **Joomla 6**, [https://joomdonation.com/downloads/plg_eventbooking_mpdf_joomla5.zip](https://joomdonation.com/downloads/plg_eventbooking_mpdf_joomla5.zip)
+## Install And Enable
 
-2. Go to **System** -> **Install** -> **Extensions**, install the downloaded plugin.
-3. Go to **System** -> **Plugins**, find and enable **Events Booking - MPDF** plugin.
-4. Open Events Booking , then **Tools -> Download MPDF Fonts** to download fonts required for MPDF library to work. These fonts have large size, so we could not ship with Events Booking package by default.
-5. The best thing about MPDF is that it supports css very well (see [https://mpdf.github.io/css-stylesheets/introduction.html](https://mpdf.github.io/css-stylesheets/introduction.html) for full documentation), so you should enter necessary css code to improve the layout of the generated PDF file. There are two ways to enter css code for PDF layouts as described below:
+1. Download the plugin for your Joomla version:
+   - Joomla 3 or Joomla 4: [plg_eventbooking_mpdf.zip](https://joomdonation.com/downloads/plg_eventbooking_mpdf.zip)
+   - Joomla 5 or Joomla 6: [plg_eventbooking_mpdf_joomla5.zip](https://joomdonation.com/downloads/plg_eventbooking_mpdf_joomla5.zip)
+2. Go to **System -> Install -> Extensions** and install the downloaded plugin.
+3. Go to **System -> Plugins**, find and enable **Events Booking - MPDF**.
+4. Open Events Booking, then select **Tools -> Download MPDF Fonts** to download the fonts which the MPDF library needs. The font files are large, so they are not included in the Events Booking package.
+5. Generate a test PDF, such as an invoice or ticket, and check its text and layout.
 
-## Use PDF CSS config option
-1. Go to **System** -> **Plugins**, make sure **Editor - CodeMirror** plugin is enabled.
-2. Go to **Events Booking** -> **Configuration**, look at **PDF Settings** tab, look at **PDF CSS** and enter css code to change appearance of PDF file there.
+## Style The PDF Files
 
-## Enter CSS Code into CSS file directly
+MPDF supports CSS well; see the [MPDF CSS documentation](https://mpdf.github.io/css-stylesheets/introduction.html). You can add CSS in two ways.
 
-- The common css code for PDF can be entered into **plugins/eventbooking/mpdf/css/pdf.css**
-- The css code for **PDF Invoices** can be entered into **plugins/eventbooking/mpdf/css/invoice.css**
-- The css code for **PDF Tickets** can be entered into **plugins/eventbooking/mpdf/css/ticket.css**
-- The css code for **PDF Certificates** can be entered into **plugins/eventbooking/mpdf/css/certificate.css**
+### Use The PDF CSS Setting
 
+1. Go to **System -> Plugins** and make sure **Editor - CodeMirror** is enabled.
+2. Go to **Events Booking -> Configuration -> PDF Settings** and enter your CSS in **PDF CSS**.
 
-## Use Custom Font
-The MPDF library only supports certain fonts. If you want to use custom TTF fonts :
-- Upload these font files to plugins/eventbooking/mpdf/mpdf/ttfonts folder.
-- Create file **plugins/eventbooking/mpdf/config.php** with the content below (You actually can just rename the file **plugins/eventbooking/mpdf/config.php.dist** and adjust it) :
+### Edit The CSS Files
+
+| File | Applies to |
+| --- | --- |
+| `plugins/eventbooking/mpdf/css/pdf.css` | Common PDF styles |
+| `plugins/eventbooking/mpdf/css/invoice.css` | PDF invoices |
+| `plugins/eventbooking/mpdf/css/ticket.css` | PDF tickets |
+| `plugins/eventbooking/mpdf/css/certificate.css` | PDF certificates |
+
+Back up changed files before updating the plugin.
+
+## Use A Custom Font
+
+MPDF only includes certain fonts. To use your own TTF fonts:
+
+1. Upload the font files to `plugins/eventbooking/mpdf/mpdf/ttfonts`.
+2. Create the file `plugins/eventbooking/mpdf/config.php` with the content below. You can rename `plugins/eventbooking/mpdf/config.php.dist` and adjust it.
 
 ```php
 <?php
@@ -66,9 +78,9 @@ return [
 ];
 ```
 
-As you can see from the code above, frutiger is font family, **Frutiger-Normal.ttf** is the font file for Regular style, **FrutigerObl-Normal.ttf** is the font file for Italic style. See [https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html](https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html) for more details documentation
+Here, `frutiger` is the font family, `Frutiger-Normal.ttf` is the Regular style, and `FrutigerObl-Normal.ttf` is the Italic style. See the [MPDF font documentation](https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html) for more detail.
 
-5. Use css font-family to set font use to generate PDF if needed [](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family)
+3. If needed, select the font with the CSS [font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family) property:
 
 ```css
 <style>
@@ -78,3 +90,5 @@ body
 }   
 </style>
 ```
+
+See [Fix PDF Font](/troubleshootings/fix-pdf-font) if text is not displayed correctly.

@@ -3,14 +3,26 @@ title: 'User - Events Booking'
 media_order: user-events-booking.png
 ---
 
-This plugin can delete a user’s events and registration records when their account is deleted.
+The **User - Events Booking** plugin acts when a Joomla user account changes: it can delete the user's events and registrations when the account is deleted, and copy profile changes to registration records.
 
-1. Go to **System** -> **Plugins**, find and enable **User - Events Booking** plugin.
-2. Click on the plugin to edit, there are 3 parameters:
-* **Delete user's events**: Set to Yes if you want to delete events submitted by the user when his/her account is deleted (by admin or by herself/himself)
-* **Delete user's registrations**: Set to Yes if you want to delete the registration made by the user when his/her account is deleted (by admin or by herself/himself)
-* **Synchronize Data**: Set to **Yes** if you want data which users entered during registration process is synchronized back to user profile data.
+1. Go to **System -> Plugins** and open **User - Events Booking**.
+2. Choose the settings below, enable the plugin, and save.
 
-As this will cause data permanent deleted, please be careful with using this plugin. Normally, I think you only need to use it if your site needs to be be compatible with [GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) requirement.
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| **Delete user's events** | No | Delete the events created by a user, including their child events, when the account is deleted. |
+| **Delete user's registrations** | No | Delete the user's registrations, including related group member records, when the account is deleted. |
+| **Synchronize Data** | No | Update the user's registration records when their profile changes. Choose **Yes** or **Only To Registrations Of Upcoming Events**. |
 
 ![user-events-booking](user-events-booking.png "user-events-booking")
+
+**Deletion is permanent.** It applies whether an administrator or the user removes the account. Back up your database and test on a copy of the site first. It may form part of a [GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) data removal process, but does not by itself make a site compliant. Deleting an event this way also differs from deleting it in Events Booking, so check what happens to other people's registrations for that event.
+
+## Profile Synchronization
+
+Data flows **from the user profile to registrations**. It requires:
+
+- The **Events Booking - Userprofile** plugin to be enabled, and your custom fields mapped to Joomla user fields with **Field Mapping**. See [Synchronize Profile Data](/basic-setup/synchronize-profile-data).
+- An existing user's profile to be saved through Joomla's user forms.
+
+The email address and mapped fields are updated on the user's paid and offline payment registrations (not on group member records).

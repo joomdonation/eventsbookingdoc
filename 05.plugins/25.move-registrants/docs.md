@@ -6,17 +6,33 @@ taxonomy:
 media_order: 'enable-move-registrants.png,move_registrants.png'
 ---
 
-When you enable the **Waiting List** feature, users can join the waiting list for a full event. They appear in Registrants Management with the **Waiting List** status.
+Use **Events Booking - Move Registrants** to fill places automatically from the [waiting list](/basic-setup/waiting-list) when someone cancels.
 
-Use this plugin to move people from the waiting list into registration automatically when someone cancels. People who joined the list earliest have priority.
+## Requirements
 
-Just go to **System** -> **Plugins**, find and enable the plugin **Events Booking - Move Registrants** to use this feature. Now when you add/edit an event, you will see a new tab called **Move Registrants Settings** allow you to enable this feature for the event.
+The event has a limited **capacity** and the waiting list is enabled. Waiting list entries appear in registrants management with the **Waiting List** status.
+
+## Set Up
+
+1. Go to **System -> Plugins**, open **Events Booking - Move Registrants**, review the parameters below, and enable it.
+2. Add or edit an event and open the **Move Registrants Settings** tab. **Enable Move Registrants** is **Yes** by default, so set it to **No** on events which should be handled manually.
 
 ![enable-move-registrants](enable-move-registrants.png "enable-move-registrants")
 
-### Plugin Parameters
+## Plugin Parameters
 
-- **Move Registrant Status**: Control the status of of the registration when it is being moved from waiting list to be registrant. By default, registrant will have **Paid** status but you can change this to **Pending** if needed
-- **Allow Moving After Event Started**: By default, the system will move users from waiting list to Registrant whenever there is someone cancel their registration. But if you do not want this happens when the event is already started, you can set this parameter to **No**
+- **Move Registrant Status:** status given to a moved registration: **Paid** (default) or **Pending**.
+- **Allow Moving After Event Started:** default **Yes**. Set to **No** to stop moving once the event has started.
+- **Show On Frontend:** default **No**. Show the event tab on the frontend event submission form.
 
 ![move_registrants](move_registrants.png "move_registrants")
+
+**No payment is collected when someone is moved.** With the default **Paid** status, a registration for a paid event is marked paid without payment. Choose **Pending** for paid events, and test what your other plugins do: moving a registration, even as **Pending**, can trigger actions normally reserved for paid registrations.
+
+## What Happens
+
+- Moving happens when a paid or pending offline registration is cancelled and the event then has free places. Deleting a record does not trigger it.
+- Waiting list entries are processed from the oldest. A group is moved only if the whole group fits; otherwise a later, smaller entry can be moved.
+- The moved person receives the registration emails.
+
+Fill a test event, join the waiting list with another test registration, cancel the first, and check the second record's status.

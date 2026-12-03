@@ -3,12 +3,21 @@ title: 'Content Speakers'
 published: true
 ---
 
-Display speakers from one event or from all events in a Joomla article or any other place that runs content plugins, such as a Custom HTML module.
+Use **Content - Events Booking Speakers** to display speakers in a Joomla article or another place which runs content plugins, such as a **Custom** module with **Prepare Content** set to **Yes**. Enter the speakers first with the [Speakers](/plugins/speakers) feature.
 
-If you want to use this feature:
-1. Go to Extensions, Plugins, find and enable the plugin **Content - Events Booking Speakers**
-2. Edit the article you want to display speakers, enter this syntax **{ebspeakers ID_OF_EVENT}**. **ID_OF_EVENT** needs to be replaced with ID of the event you want to display (or 0). For example:
+1. Go to **System -> Plugins** and enable **Content - Events Booking Speakers**.
+2. In the content, enter `{ebspeakers ID_OF_EVENT}`, replacing `ID_OF_EVENT` with the event ID, or `0` for all speakers:
 
-{ebspeakers 1} will display speakers of event with ID = 1
+```
+{ebspeakers 1}
+```
 
-{ebspeakers 0} will display speakers of all events.
+Displays the speakers of the event with ID 1.
+
+```
+{ebspeakers 0}
+```
+
+Displays all published speakers.
+
+The plugin has its own **Layout** setting, **Default** or **Slider**, with slider and responsive settings. If nothing appears, check that the event has speakers assigned to it. Child events which only inherit their parent's speakers have none assigned of their own, so use the parent's ID.

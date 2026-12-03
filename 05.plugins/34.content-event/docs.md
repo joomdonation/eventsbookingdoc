@@ -3,10 +3,17 @@ title: 'Content - Event'
 media_order: content_event.png
 ---
 
-Display the details of an event in a Joomla article or another page that runs Joomla content plugins, such as a K2 item. See [https://demo.joomdonation.com/eventsbooking/features/other-features/event-in-article](https://demo.joomdonation.com/eventsbooking/features/other-features/event-in-article) for an example.
+Use **Content - Events Booking Event** to show an event's details inside a Joomla article, or another page which runs Joomla content plugins, such as a K2 item. See the [online demo](https://demo.joomdonation.com/eventsbooking/features/other-features/event-in-article).
 
-To use this plugin, follow these steps.
-1. Go to **System** -> **Plugins**, find and enable the plugin **Content - Events Booking Event**
-2. Edit the article you want to display this event, enter this syntax **{ebevent ID_OF_EVENT}**. **ID_OF_EVENT** needs to be replaced with ID of the event you want to display, for example **{ebevent 1}** will display event with ID = 1 in the article.
+1. Go to **System -> Plugins** and enable **Content - Events Booking Event**.
+2. In the content, enter `{ebevent ID_OF_EVENT}`, replacing `ID_OF_EVENT` with the event ID. For example:
+
+```
+{ebevent 1}
+```
+
+3. Save and view the page on the frontend.
 
 ![Content Event Plugin](content_event.png)
+
+Nothing is shown if the event does not exist or is unpublished. When editing content in the administrator area, you can also enable the **Button - Event** editor plugin and use the **EB Event** button to choose an event.

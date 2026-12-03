@@ -5,51 +5,88 @@ taxonomy:
         - docs
 ---
 
-### Miscellaneous plugins
+### Extend Events Booking With Plugins
 
-Use Events Booking plugins to add features to event pages, automate registration-related tasks, and integrate with Joomla and other services.
+Plugins add optional features to Events Booking: extra information on events, rules for registration, automated actions, notifications, and integrations. Enable only the ones you need.
 
-- [Ticket Types](/plugins/ticket-types)
-- [Additional Dates](/plugins/additional-dates) — Add dates to an existing event.
-- [Joomla Groups Integration](/plugins/joomla-groups-integration) — Assign Joomla user groups based on event registration.
-- [Prevent Overlap Registration](/plugins/prevent-overlap-registration)
-- [Event Dependencies](/plugins/event-dependencies) — Require registration for another event first.
-- [Emails Restriction](/plugins/emails-restriction) — Restrict registrations by email address.
-- [Attachments](/plugins/attachments) — Upload multiple event attachments.
-- [Map](/plugins/map-plugin) — Display a map on the event details page.
-- [Speakers](/plugins/speakers)
-- [Agendas](/plugins/agendas)
-- [Sponsors](/plugins/sponsors-plugin)
-- [Gallery](/plugins/gallery)
-- [Related Events](/plugins/related-events)
-- [Registrant List](/plugins/registrants-list) — Display the registrant list on the event details page.
-- [Waiting List](/plugins/waiting-list) — Display the waiting list on the event details page.
-- [Jcomments](/plugins/jcomments)
-- [Zoom Integration](/plugins/zoom-integration)
-- [Google Structured Data](/plugins/google-structured-data)
-- [Coupon Generator](/plugins/coupon-generator) — Send a coupon code after registration.
-- [Group Member Account](/plugins/group-member-account) — Create accounts for group members.
-- [Auto Group Members](/plugins/auto-group-members) — Generate group members without entering their details individually.
-- [Auto Registration](/plugins/auto-registration) — Register users for additional events automatically.
-- [Auto Membership](/plugins/auto-membership) — Subscribe registrants to Membership Pro plans.
-- [Move Registrants](/plugins/move-registrants) — Move people from a waiting list after a cancellation.
-- [Offline Payment Handle](/plugins/offline-payment-handle) — Find the scheduled task that replaced this plugin.
-- [MPDF](/plugins/mpdf) — Use mPDF to generate PDFs.
-- [Webhook](/plugins/webhook) — Send registration data to an external URL.
-- [Additional Event Managers](/plugins/additional-event-managers)
-- [Checked In Notification](/plugins/checked-in-notification)
-- [Assign Checked-in Registrants To User Groups](/plugins/assign-checked-in-registrants-to-user-groups)
-- [Fields Assignment](/plugins/fields-assignment) — Assign existing custom fields from the event form.
-- [Content - Category](/plugins/content-category) — Embed events from a category in Joomla content.
-- [Content - Event](/plugins/content-event) — Embed a single event in Joomla content.
-- [Content - Registration Form](/plugins/content-registration-form) — Embed an event’s registration form in Joomla content.
-- [Content Restriction](/plugins/content-restriction) — Restrict Joomla content based on event registration.
-- [Content Speakers](/plugins/content-speakers)
-- [User - Events Booking](/plugins/user-events-booking) — Find settings for the Events Booking user plugin.
-- [Smart Search](/plugins/smart-search) — Make Events Booking events searchable through Joomla Smart Search.
-- [Actions Log](/plugins/actions-log)
-- [New Events Notification](/plugins/new-events-notification)
-- [Full Event Notification](/plugins/full-event-notification)
-- [Failure Payment Notification](/plugins/failure-payment-notification)
-- [Google Analytics Purchase](/plugins/google-analytics-purchase) — Send purchase events to Google Analytics.
-- [Meta Pixel Purchase](/plugins/meta-pixel-purchase) — Send purchase events to Meta Pixel.
+## Using Plugins
+
+1. Go to **System -> Plugins** and search for the plugin name. Most are named **Events Booking - ...**; content, search, and other Joomla plugin types start with their type, such as **Content - ...**.
+2. Open the plugin, set its parameters, set **Status** to **Enabled**, and save.
+3. If the plugin adds settings to events, edit an event and open the plugin's tab.
+4. Test the result with a sample event or registration before relying on it.
+
+Keep these points in mind:
+
+- **Plugin settings and event settings.** Plugin parameters apply to the whole site. A tab on the event form applies to that event only. Some features do nothing until you configure the event, and some let event values override the plugin defaults.
+- **Frontend event submission.** Several plugins have a **Show On Frontend** setting which also adds their tab to the frontend event form.
+- **Timing.** Automated actions run at different moments, such as on submission, on payment, on cancellation, or on check-in. Check the guide, especially if you use offline payments, group registration, or waiting lists.
+
+## Choose By Goal
+
+### Add Content To Events
+
+- [Speakers](/plugins/speakers), [Agendas](/plugins/agendas), [Sponsors](/plugins/sponsors-plugin), and [Gallery](/plugins/gallery): add these sections to an event.
+- [Attachments](/plugins/attachments): attach several files to an event.
+- [Related Events](/plugins/related-events): link to other events.
+- [Map](/plugins/map-plugin): show a map on the event details page.
+- [Registrant List](/plugins/registrants-list) and [Waiting List](/plugins/waiting-list): show who registered or is waiting.
+- [Jcomments](/plugins/jcomments): allow comments on events.
+
+### Set Up Tickets And Event Options
+
+- [Ticket Types](/plugins/ticket-types): sell different tickets with their own prices and limits.
+- [Additional Dates](/plugins/additional-dates): add specific dates to an event.
+- [Fields Assignment](/plugins/fields-assignment): assign custom fields from the event form.
+- [Zoom Integration](/plugins/zoom-integration): add paid registrants to a Zoom meeting or webinar.
+
+### Control Who Can Register
+
+- [Prevent Overlap Registration](/plugins/prevent-overlap-registration): block registrations for events at overlapping times.
+- [Event Dependencies](/plugins/event-dependencies): require registration for another event first.
+- [Emails Restriction](/plugins/emails-restriction): block email addresses or patterns.
+
+### Automate Users, Registrations, And Memberships
+
+- [Joomla Groups Integration](/plugins/joomla-groups-integration): assign Joomla user groups on registration.
+- [Assign Checked-in Registrants To User Groups](/plugins/assign-checked-in-registrants-to-user-groups): assign groups at check-in.
+- [Group Member Account](/plugins/group-member-account): create accounts for group members.
+- [Auto Group Members](/plugins/auto-group-members): generate group members without entering each person's details.
+- [Auto Registration](/plugins/auto-registration): register people for additional events.
+- [Move Registrants](/plugins/move-registrants): move people from the waiting list after a cancellation.
+- [Coupon Generator](/plugins/coupon-generator): create coupons for paid registrants.
+- [Auto Membership](/plugins/auto-membership): subscribe registrants to Membership Pro plans.
+- [User - Events Booking](/plugins/user-events-booking): keep registration data in step with user profiles.
+- [Additional Event Managers](/plugins/additional-event-managers): let more users manage an event's registrants.
+
+### Send Notifications And Track Activity
+
+- [New Events Notification](/plugins/new-events-notification): announce newly created events.
+- [Full Event Notification](/plugins/full-event-notification): learn when an event is full.
+- [Failure Payment Notification](/plugins/failure-payment-notification): learn about failed payments.
+- [Checked In Notification](/plugins/checked-in-notification): email registrants after a ticket scan.
+- [Webhook](/plugins/webhook): send registration data to another system.
+- [Google Analytics Purchase](/plugins/google-analytics-purchase) and [Meta Pixel Purchase](/plugins/meta-pixel-purchase): send conversion events.
+- [Actions Log](/plugins/actions-log): record actions in Joomla's User Actions Log.
+
+### Show Events Elsewhere And Help Visitors Find Them
+
+- [Content - Category](/plugins/content-category), [Content - Event](/plugins/content-event), [Content - Registration Form](/plugins/content-registration-form), and [Content Speakers](/plugins/content-speakers): embed Events Booking content in articles.
+- [Content Restriction](/plugins/content-restriction): show text only to registrants.
+- [Smart Search](/plugins/smart-search): include events in Joomla Smart Search.
+- [Google Structured Data](/plugins/google-structured-data): describe events to search engines.
+
+### Generate PDF Files
+
+- [MPDF](/plugins/mpdf): use the mPDF library for invoices, tickets, certificates, and other PDFs.
+
+## Reminders And Maintenance Tasks
+
+Reminders, handling of unpaid registrations, registrant list emails, and cleanup jobs now run as [Scheduled Tasks](/scheduled-tasks). These older system plugins were removed in version 5.0.7:
+
+| Removed plugin | Current replacement |
+| --- | --- |
+| [Offline Payment Handle](/plugins/offline-payment-handle) | [Offline Payment Handle task](/scheduled-tasks/offline-payment-handle) |
+| Incomplete Payment Notification | [Incomplete Payment Registrations Notification task](/scheduled-tasks/incomplete-payment-registrations-notification) |
+| System - Email Registrants | [Email Registrants List task](/scheduled-tasks/email-registrants-list) |
+| System - Clean Emails Log | [Clean Emails Log task](/scheduled-tasks/clean-emails-log) |

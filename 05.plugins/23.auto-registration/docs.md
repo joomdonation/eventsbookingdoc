@@ -4,22 +4,38 @@ media_order: 'auto-registration-settings.png,auto-register-plugin-settings.png'
 visible: true
 ---
 
-When someone registers for an event, this plugin can automatically register them for other events you choose or for all the child events of that event.
+Use **Events Booking - Auto Register** to register someone for further events when they register for one event. For example, registering for a full course can automatically register the person for each lesson.
 
-1. Go to **System** -> **Plugins**, find and publish the plugin **Events Booking - Auto Register**
-2. When you add or edit an event, open **Auto Registration** to configure the following settings.
+## Set Up
 
-* **Auto register Event Ids**: Enter the IDs of the events separated by commas. When someone registers for this event, the plugin also registers them for the events you enter.
-* **Auto Register To All Children Events**: Set to **Yes** to register people for all child events when they register for the parent event. You can create child events through recurring events or the additional dates plugin.
+1. Go to **System -> Plugins** and enable **Events Booking - Auto Register**.
+2. Add or edit the main event and open the **Auto Registration** tab.
+3. Use either or both settings:
+   - **Auto Register Event IDs:** IDs of the target events, separated by commas.
+   - **Auto Register To All Children Events:** **Yes** includes all child events, created by recurring events or [Additional Dates](/plugins/additional-dates).
+4. Save.
 
 ![auto-registration-settings](auto-registration-settings.png "auto-registration-settings")
 
-### Plugin Parameters
+## Plugin Parameters
 
-Adjust the following plugin settings as needed.
-
-- **Check Accept Registration**: By default, the plugin registers users only for events that still accept registrations. To register users through the main event even when direct registration for the other events is disabled, set this option to **No**.
-- **Disable registration for main event if one of auto-register events is full**: If set to Yes and the configured auto-register events are full, the registration for the main event will be disabled.
-- **Send Notification Email**: Set to Yes to email the registrant about each automatic registration.
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| **Check Accept Registration** | Yes | Skip target events which do not currently accept registrations. **No** registers into them anyway, including events which are full or have registration disabled. |
+| **Disable registration for main event if one of auto-register events is full** | No | **Yes** closes the main event when a target event cannot accept registration. |
+| **Send Notification Email** | No | Send the registration emails for each automatic registration. |
+| **Show On Frontend** | No | Show the tab on the frontend event submission form. |
 
 ![auto-register-plugin-settings](auto-register-plugin-settings.png "auto-register-plugin-settings")
+
+## What Happens
+
+- Non-offline registrations are copied to the target events when they are paid.
+- Offline payment registrations are copied **when submitted**. Marking the original registration as paid later does not update the copies, so manage their status separately. Waiting list registrations are also stored as offline registrations; test a waiting list case if your main event uses one.
+- Each new registration copies the registrant's details and custom field answers, with **no charge**.
+- For a group registration, the group members are copied too.
+- Cancelling the original registration does not cancel the copies.
+- If a target event has its own auto registration settings, they also apply.
+- With the shopping cart, test carefully: do not assume the settings of every event in the cart are processed.
+
+Register with a test account and check registrants management for each target event.

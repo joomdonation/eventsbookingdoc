@@ -3,16 +3,22 @@ title: 'Failure Payment Notification'
 published: true
 ---
 
-Notify selected recipients, typically administrators, when a registration payment fails.
+Use **Events Booking - Failure Payment Notification** to email selected people, typically administrators, when a payment gateway reports that a registration payment failed.
 
-## Configure The Plugin
-Go to **System -> Plugins** and enable **Events Booking - Failure Payment Notification**. Adjust the following settings as needed.
+## Set Up
 
-- **Notification Emails**: Enter emails you want to receive a notification, comma separated. For example email1@domain.com,email2@domain.com. If you leave it empty, the **Notification Emails**  in event or in Events Booking -> Configuration will receive notifications.
-- **Subject**: Subject of the notification email.
-- **Message**: Message of the notification email.
+Go to **System -> Plugins**, open **Events Booking - Failure Payment Notification**, adjust its settings, and enable it:
+
+- **Notification Emails**: recipients, separated by commas. If empty, the **Notification Emails** of the event are used, then those in Events Booking Configuration, then the site's sender address.
+- **Subject** and **Message** (both required).
 
 ## Supported Tags
-- Use [REASON] tag to show reason of payment failure (returned by payment gateway)
-- You can use any tags listed here [https://docs.joomdonation.com/eventsbooking/email-tags/common-tags](/email-tags/common-tags),  for example: [FIRST_NAME], [LAST_NAME] , [ID] , [EVENT_TITLE]...
 
+- `[REASON]`: the failure reason returned to Events Booking, usually by the payment gateway.
+- The registration and event [email tags](/email-tags/common-tags), for example `[FIRST_NAME]`, `[LAST_NAME]`, `[ID]`, `[EVENT_TITLE]`.
+
+## Limitations
+
+The email is sent when the person is shown the registration failure page with an error from the payment attempt. It is therefore not sent when someone simply abandons or cancels at the gateway without an error, and not every payment gateway reports errors this way. Reloading the failure page can send it again.
+
+To follow up on registrations which were never paid, see [Scheduled Tasks](/scheduled-tasks). Test failed payments with your gateway's test mode before relying on the notification.

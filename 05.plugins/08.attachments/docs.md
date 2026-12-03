@@ -3,9 +3,25 @@ title: Attachments
 media_order: event-attachments.png
 ---
 
-This plugin replaces the standard attachments field on the add and edit event forms so you can upload multiple attachments. Visitors can download the files from the event details page, or registrants can receive them with their registration confirmation email.
+By default, an event form lets you attach files in its attachment field. Enable **Events Booking - Attachments** when you want a dedicated place to upload several new files and reuse files which are already on the server.
 
-1. Go to System -> Plugins Manager, find and publish the plugin **Events Booking - Attachments**
-2. When you add or edit an event, open **Event Attachments**. Select existing attachments or upload as many new ones as you need.
+## Add Attachments
+
+1. Go to **System -> Plugins** and enable **Events Booking - Attachments**.
+2. Add or edit an event and open the **Event Attachments** tab.
+3. Choose files in **Select Existing Attachments**, and/or add rows and upload new files.
+4. Save the event. Files with an extension which is not allowed are not uploaded.
 
 ![event-attachments](event-attachments.png "event-attachments")
+
+Allowed extensions are set in **Attachment File Types** under **Events Booking -> Configuration -> General**. Uploading a file with the same name as an existing attachment can affect other events which use it, so give files distinct names.
+
+## Where Attachments Appear
+
+Configure these options under **Events Booking -> Configuration -> Themes**:
+
+- **Show Attachment In Frontend:** display download links in event lists and on event pages.
+- **Send Event Attachments:** control whether the files are attached to registration emails. The choices are **No**, **Yes**, and **Only To Paid Registrants**. If files should only reach people who have paid, send a test registration with a pending payment to confirm the result.
+- **Show Attachments From Parent Event:** show the parent's files on child events which have none.
+
+The plugin setting **Show On Frontend** (default **No**) adds the tab to the frontend event submission form.

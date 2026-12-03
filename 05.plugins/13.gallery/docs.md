@@ -4,13 +4,25 @@ media_order: 'gallery_fontend.png,gallery.png'
 visible: true
 ---
 
-Use this plugin to add an image gallery to an event and display it on the event page. For an example, see the **Gallery** section at [https://demo.joomdonation.com/eventsbooking/features/advanced-features/gallery-plugin](https://demo.joomdonation.com/eventsbooking/features/advanced-features/gallery-plugin).
+Use **Events Booking - Gallery** to add an image gallery to the event details page, for example photos of the venue or of a previous event. See the **Gallery** section of the [online demo](https://demo.joomdonation.com/eventsbooking/features/advanced-features/gallery-plugin).
 
-1. Go to **System -> Plugins**, find and enable the plugin **Events Booking - Gallery**. The plugin has some parameters which you should look at and change if needed:
-- **Thumb Width**: Width of the generated thumbnail
-- **Thumb Height**: Height of the generated thumbnail
-- **Output Position**: Choose where you want the gallery to be displayed on event details page.
-2. When you add or edit an event, open **Gallery** to add images. You can enter an optional description for each image.
+## Add Images
+
+1. Go to **System -> Plugins** and enable **Events Booking - Gallery**.
+2. Add or edit an event and open the **Gallery** tab.
+3. Add a row for each picture, choose the **Image**, and optionally enter a **Title**.
+4. Save the event.
+
 ![Add images gallery for event](gallery.png)
-3. The event page displays thumbnails in a gallery. Visitors can click a thumbnail to view the larger image and browse the other images.
+
+The event page displays thumbnails. Visitors can click one to view the larger image and browse the others.
+
 ![Gallery on event details page](gallery_fontend.png)
+
+## Plugin Settings
+
+- **Thumb Width** and **Thumb Height:** size of the generated thumbnails. Default: **150** each.
+- **Output Position:** **Before register buttons** (default) or **After register buttons**.
+- **Show On Frontend:** show the tab on the frontend event submission form. Default: **No**.
+
+Child events (recurring or [additional dates](/plugins/additional-dates)) display the gallery of their parent event, and do not have their own **Gallery** tab.

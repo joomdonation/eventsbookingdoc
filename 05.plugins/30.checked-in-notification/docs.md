@@ -5,14 +5,19 @@ published: true
 media_order: checked_in_notification.png
 ---
 
-Send an email to registrants after they check in. The email can confirm check-in and include additional materials, such as a link to a resource available only to checked-in registrants.
+Use **Events Booking - Checked-in Notification** to email registrants after a successful ticket scan, for example to confirm check-in or send a link to material for attendees.
 
-1. Go to **System** -> **Plugins**, find and enable the plugin **Events Booking - Checked-in Notification**. ick on the plugin to edit.
-2. Enter data for the following parameters:
+## Set Up
 
-- Subject : This is subject of the email sent to registrant
-- Message: This is the email message sent to registrant
+1. Go to **System -> Plugins**, find **Events Booking - Checked-in Notification**, and enable it.
+2. Enter the **Subject** and **Message** of the email. A subject is required.
 
-You can use any tags here [https://docs.joomdonation.com/eventsbooking/email-tags/common-tags](https://docs.joomdonation.com/eventsbooking/email-tags/common-tags) in the subject and message of the email
+You can use the [common email tags](/email-tags/common-tags) in both.
 
 ![checked_in_notification](checked_in_notification.png "checked_in_notification")
+
+## When The Email Is Sent
+
+The email goes to the registrant's email address after a successful check-in made by **ticket code scanning** through the check-in service used by scanning apps. This includes a check-in reported as successful for a registration which is still pending.
+
+It is **not** sent for a manual or batch check-in from a registrants list, or when a ticket's check-in link is opened directly. Test with the scanning method you will use at the event.

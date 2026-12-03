@@ -5,6 +5,10 @@ taxonomy:
         - docs
 ---
 
-If you use the [JComments extension](http://www.joomlatune.com/jcomments-plugins.html), this plugin lets visitors comment on Events Booking event details pages.
+If you use the [JComments extension](http://www.joomlatune.com/jcomments-plugins.html), **Events Booking - Jcomments** lets visitors comment on event details pages.
 
-So if you use JComments extension on your site and want to enable users to add comments to your events, go to **System -> Plugins**, find and publish the enable **Events Booking - Jcomments** plugin.
+1. Install and enable JComments, and configure its comment permissions.
+2. Go to **System -> Plugins** and enable **Events Booking - Jcomments**.
+3. Choose its **Output Position**: **After register buttons** (default) or **Before register buttons**.
+
+The plugin does nothing if the JComments component is not enabled. Check that your JComments version supports your Joomla version, then open an event and post a test comment.

@@ -7,11 +7,28 @@ media_order: emails_restriction.png
 published: true
 ---
 
-This plugin blocks registrations from specified email addresses. It supports exact addresses and wildcard patterns.
+Use **Events Booking - Emails Restriction** to **block** registrations from particular email addresses or domains, for all events.
 
-1. Log in to the administrator area of your site as a super admin account.
-2. Go to **System -> Plugins**, find and enable the **Events Booking - Emails Restriction** plugin.
-3. Open the plugin and configure the restrictions. Enter specific email addresses or use a wildcard to restrict all addresses from a domain.
+## Set Up
 
+1. Go to **System -> Plugins** and open **Events Booking - Emails Restriction**.
+2. In **Restricted Emails**, add a row for each **Email/Pattern**.
+3. Enable the plugin and save.
 
 ![emails_restriction](emails_restriction.png "emails_restriction")
+
+Matching ignores upper and lower case. `*` stands for any text.
+
+| Email/Pattern | Blocked | Allowed |
+| --- | --- | --- |
+| `john@example.com` | `john@example.com` | `jane@example.com` |
+| `*@example.com` | Any address at `example.com` | `john@example.org`, `john@mail.example.com` |
+| `spam*@*` | `spam123@site.com` | `john@site.com` |
+
+This is a block list. It does not limit registration to the listed addresses.
+
+## What Is Checked
+
+The email address of the person registering is checked when an individual or group registration form is submitted, and at shopping cart checkout. Email addresses of group members are not checked. A blocked visitor sees a message that registration with this email address is not allowed.
+
+Test with one blocked and one allowed address.

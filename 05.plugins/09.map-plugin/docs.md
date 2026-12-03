@@ -6,12 +6,25 @@ taxonomy:
 media_order: event-map.png
 ---
 
-By default, visitors click the **Location Name** on the event details page to open a map in Google Maps.
+By default, visitors click the **Location Name** on the event details page to open a map. Enable **Events Booking - Map** to display the map directly on that page.
 
-To display a map directly on the event details page, go to **System -> Plugins** and enable **Events Booking - Map**. Adjust the following settings as needed.
+## Requirements
 
-- **Map Height**: Control height of the map.
-- **Disable Scrollwheel**: Enable/Disable scroll-wheel.
-- **Output Position**: Control where the map is displayed (before or after Register buttons).
+- The event has a [location](/basic-setup/locations) with an **address** and map **coordinates**. No map is shown without them, or on the print view.
+- The map service is chosen in **Events Booking -> Configuration -> General** with **Map Provider**. Google Maps requires a **Google Map API Key**.
+
+## Set Up
+
+Go to **System -> Plugins**, enable **Events Booking - Map**, and adjust its settings:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| **Map Height** | 500 | Height of the map in pixels. |
+| **Disable Scrollwheel** | Yes | Prevent the mouse wheel from zooming the Google map. |
+| **Output Position** | After register buttons | Show the map after the register buttons (in tabs when several plugins use that position) or before them. |
+
+The initial zoom comes from **Zoom Level** in Configuration.
 
 ![event-map](event-map.png "event-map")
+
+View an event to confirm that the marker is in the right place.

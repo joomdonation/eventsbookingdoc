@@ -4,10 +4,21 @@ published: true
 media_order: additional-event-managers.png
 ---
 
-By default, only the event owner can manage registrants for their events from the frontend of your site. If you want to allow additional users to manage registrants for specific events, you can use the **Events Booking – Additional Event Managers** plugin:
+When Events Booking limits frontend registrant management to the event owner, use **Events Booking - Additional Event Managers** to let other users work with the registrants of particular events.
 
-- Log in to the administrator area using a Super User account.
-- Go to **System** -> **Plugins**, find and enable the **Events Booking - Joomla Groups** plugin.
-- When you add or edit an event, you’ll see a new tab called **Additional Event Managers**. Add the users you want there — they will be allowed to manage registrants for that event.
+## Requirements
+
+- **Only Show Registrants Of Events Owner** is set to **Yes** under **Events Booking -> Configuration -> General**. If it is **No**, users with registrant management permission are not limited to their own events, so adding managers makes no difference.
+- Each additional manager has the **Front-end Registrants Management** permission for Events Booking.
+
+## Add Managers
+
+1. Go to **System -> Plugins** and enable **Events Booking - Additional Event Managers**.
+2. In the administrator area, add or edit an event and open the **Additional Event Managers** tab.
+3. Add a row for each manager, select the user, and save the event.
 
 ![additional-event-managers](additional-event-managers.png "additional-event-managers")
+
+The listed users can see the registrants of that event together with those of events they own. Adding someone here does not make them the event owner and does not give them permission to edit the event. Some actions on an individual registration record, and registrant export for the event, still depend on event ownership or wider permissions.
+
+The tab is available in the administrator area only. Sign in as one of the additional managers and test each action they need. Child events have their own manager lists, so check them separately.

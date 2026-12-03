@@ -2,6 +2,11 @@
 title: 'Smart Search'
 ---
 
-Index categories and events so visitors can find them using Joomla Smart Search. Go to **System** -> **Plugins** and enable **Smart Search - Events Booking**.
+Use **Smart Search - Events Booking** to let visitors find your events with Joomla Smart Search.
 
-Now, when you use Smart Search component to index data, Categories and Events in Events Booking will be indexed and searchable via smart search component
+1. Go to **System -> Plugins** and enable **Smart Search - Events Booking**.
+2. Choose **Index Past Events**. The default, **No**, indexes only events which have not yet started.
+3. Go to **Components -> Smart Search** and run the indexer.
+4. Make sure your site has a Smart Search menu item or module, then search for the title of a test event.
+
+Events are indexed with their main category as a search filter. After enabling the plugin or changing **Index Past Events**, rebuild the index. If you run the Joomla indexer on a schedule, it includes events as well.

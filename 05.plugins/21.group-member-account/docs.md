@@ -3,35 +3,45 @@ title: 'Group Member Account'
 published: true
 ---
 
-If **User Registration Integration** is enabled, a group registration creates an account for the person completing the billing information. Enable **Events Booking - Group Member Account** to create a separate user account for each group member.
+With **User Registration Integration**, a group registration can create an account for the person completing the billing information. Enable **Events Booking - Group Member Account** if each group member also needs their own account, for example to access member-only course material.
 
-### Requirement
+## Requirements
 
-This plugin creates accounts only for Group Registration. Member information collected through the shopping cart or ticket types does not create user accounts.
+- **User Registration Integration** is enabled globally or for the event.
+- The registration is a **group registration** which collects member information. The plugin does not create accounts for shopping cart registrations or events with ticket types.
+- The group member form collects **email**. Members without a valid email address get no account.
 
-### Configuration
-In Joomla, to create user account, we need to have following information :
+## Account Data
 
-1. **Username**
+| Account data | Source |
+| --- | --- |
+| Username | A custom field named **username**, if you created one with **Display In** set to **Group Member Form**. Otherwise the email address. |
+| Name | **first_name** and **last_name**. If both are empty, the username. |
+| Email | **email** |
+| Password | Controlled by the **Password Data** plugin parameter. |
 
-- You can create a custom field called **username** set **Display In** parameter to **Group Member Form** to allow entering username for each group member. If you do not create that field, the system will use **email** of the user as the account
+**Password Data** choices:
 
-2. **Name**
+- **Random** (default): a random password. Members can use Joomla's password reset to set their own.
+- **Manually**: use a custom field named **password**, with **Display In** set to **Group Member Form**. Make it required; if it is empty, the email address is used as the password.
+- **Username**: the username is the password.
+- **Email**: listed in the settings, but in the current version it behaves like **Username**.
 
-You should have at least first_name field (or both first_name and last_name fields) collected for each group member. That data will be used to populate name of the user account.
+Passwords which equal a username or email address are easy to guess. Prefer **Random**.
 
-3. **Email**
+## Set Up
 
-Make sure email field is collected for each group member. Without email, there will be no user account created
+1. Create the custom fields you need.
+2. Go to **System -> Plugins**, open **Events Booking - Group Member Account**, choose **Password Data**, and enable it.
 
-**4. Password**
+## When Accounts Are Created
 
-This is controlled by **Password Data** parameter in the plugin.
+Accounts are created after successful payment, or immediately when the group registration uses offline payment (including waiting list registrations). They are created through Joomla's user registration, so your account activation and notification settings apply.
 
-- If you want, you can create a field called password to allow entering password for each group member. The **Display In** setting of the field, if created, should be set to **Group Member Form** (same as the username field). In this case, set **Password Data** parameter to **Manually**
-- If you don't want to enter password for each group member, set **Password Data** to one of the following values: **Random** (the system will generate random password for the account), **Username** (the system will use username as the password for the account), **Email** (the system will use email as the password for the account)
+If an account already exists with the same username **or** email address, no new account is created; the member record is linked to the existing account. Review this if several people share an email address.
 
-### Username is already exist
+When the group registration is paid, members with accounts are also added to the groups selected for the event in [Joomla Groups Settings](/plugins/joomla-groups-integration), or to the default groups of that plugin if it is enabled.
 
-If there is an existing user account with the username or email, the system won't create a new user account. It will assign the group member record to that existing account instead
+## Check The Setup
 
+Submit a test group registration with new email addresses, then check **Users -> Manage**. If an account is missing, check `components/com_eventbooking/user_creation_error.txt`.

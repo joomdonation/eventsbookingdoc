@@ -3,10 +3,19 @@ title: 'Content - Category'
 media_order: content_category.png
 ---
 
-Display events from a category in a Joomla article or another page that runs Joomla content plugins, such as a K2 item. See [https://demo.joomdonation.com/eventsbooking/features/other-features/content-category-plugin](https://demo.joomdonation.com/eventsbooking/features/other-features/content-category-plugin) for an example.
+Use **Content - Events Booking Category** to list the events of a category inside a Joomla article, or another page which runs Joomla content plugins, such as a K2 item. See the [online demo](https://demo.joomdonation.com/eventsbooking/features/other-features/content-category-plugin).
 
-To use this plugin, follow these steps.
-1. Go to **System** -> **Plugins**, find and enable the plugin **Content - Events Booking Category**
-2. Edit the article you want to display events from the category, enter this syntax **{ebcategory ID_OF_CATEGORY}**. **ID_OF_CATEGORY** needs to be replaced with ID of category you want to display events from, for example **{ebcategory 1}** will display events from category with ID = 1 in the article
+1. Go to **System -> Plugins** and enable **Content - Events Booking Category**.
+2. In the content, enter `{ebcategory ID_OF_CATEGORY}`, replacing `ID_OF_CATEGORY` with the category ID. For example:
+
+```
+{ebcategory 1}
+```
+
+3. Save and view the page on the frontend.
 
 ![Content Category Plugin](content_category.png)
+
+Use one category ID per tag, with a single space after `ebcategory`. In a **Custom** module, set **Prepare Content** to **Yes**.
+
+The plugin setting **Fallback Menu Item** chooses the menu item used for event links when no menu item points directly to the event or its main category.

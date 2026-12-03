@@ -5,12 +5,31 @@ published: true
 media_order: auto_group_members.png
 ---
 
-This plugin automatically generates group members without asking the person completing the registration to enter details for each member. Use it with the Tickets PDF feature to generate separate PDF tickets without collecting individual member information.
+Use **Events Booking - Auto Group Members Generator** to create a member record for each place without asking for each person's details. This is useful with [Tickets PDF](/advanced-features/tickets-pdf) when every attendee needs a separate ticket.
 
-1. Go to System -> Plugins, find and enable the plugin **Events Booking - Auto Group Members Generator**
-2. When you add or edit an event, open **Auto Group Members Settings**. Set **Auto Generate Group Members** to Yes to generate group members automatically for registrations.
+## Requirements
 
-Now, when someone performs group registration for that event, even you do not require them to enter members information, members records will be generated automatically by the system, thus separate PDF tickets will be generated and make it easier to distribute these tickets to members of the group
+- Member information collection must be **off** for the event. For an event with ticket types, its **Collect Members Information** setting must be **No**.
+- The shopping cart is not supported; the tab is hidden when it is enabled.
+
+## Set Up
+
+1. Go to **System -> Plugins** and enable **Events Booking - Auto Group Members Generator**.
+2. Add or edit an event, open the **Auto Group Members Settings** tab, and set **Auto Generate Group Members** to **Yes**.
+3. Save. Set this on each event which needs it.
 
 ![auto_group_members](auto_group_members.png "auto_group_members")
 
+**Show On Frontend** (default **No**) adds the tab to the frontend event submission form.
+
+## What Is Generated
+
+Records are generated when a registration is submitted **on the frontend**:
+
+- **Group registration:** one member record for each registrant in the group.
+- **Event with ticket types:** one record for each ticket bought. **Weight** does not multiply the records.
+- An individual registration for an event without ticket types gets no member records.
+
+Each generated record copies the contact details, such as the name and email, of the person registering, so the tickets are not personalised with different attendee names. Registrations added in the administrator area are not processed.
+
+Make a test group registration and check the member records and tickets in registrants management.

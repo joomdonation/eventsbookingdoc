@@ -5,129 +5,60 @@ published: true
 media_order: 'eventbooking_webhook.png,event_webhook_settings.png'
 ---
 
-This plugin sends registration and event data to an external URL in a POST request when a new registration record reaches Published/Paid status. The receiving system can then use the data.
+**Events Booking - Webhook** sends registration and event data to a URL of your choice in a POST request, so that another system can process it. Your developer or the receiving service must provide an endpoint which accepts this data.
 
-To use the webhook, find **Events Booking - Webhook**, configure the required settings, and enable it.
+## Set Up The Plugin
 
-## Plugin Parameters
+Go to **System -> Plugins**, open **Events Booking - Webhook**, configure it, and enable it.
 
-**- Default URL** : That's the default external URL which will receive data sends from Events Booking. Each event can override this default URL if needed.
-**- Content Type**: Determine the how the format of data which will be passed to external system. If you choose **application/json**, the external URL will receive data in JSON format. If you choose **application/x-www-form-urlencoded**, the data will be passed in key-value pair (array)
-
-**HTTP Headers**: Allows you to define additional HTTP headers which will be sent in the request (beside the content type header above). Usually, you will need it to pass authentication header so that the external system will allow/except the request.
-
-**Fields Mapping**: If the external system which you want to pass data to expects to receive difference field with the field passed by the plugin, define the field mapping here (kind of field name alias). For example, the plugin pass **first_name** by default, but your system expect to receive **firstname**, you can add a mapping first_name => firstname
-
-**Additional Data**: Allows you to define the extra data (key and it's value) which will be passed to the external URL if needed.
+| Setting | Purpose |
+| --- | --- |
+| **Default URL** | URL which receives the data. Each event can use its own URL instead. |
+| **Content Type** | Send the data as **application/json** (default) or **application/x-www-form-urlencoded** (key and value pairs). |
+| **Send Webhook For Pending Registration** | Also send pending offline payment registrations when they are submitted. Default **No**. |
+| **Show On Frontend** | Show the webhook tab on the frontend event submission form. Default **No**. |
+| **HTTP Headers** | Extra headers, for example the authentication header required by the receiving system. |
+| **Fields Mapping** | Rename a field before sending, for example **Original Field Name** `first_name` to **New Field Name** `firstname`. |
+| **Additional Data** | Extra fields and fixed values to include, for example an API key. |
 
 ![eventbooking_webhook](eventbooking_webhook.png "eventbooking_webhook")
 
-## Enable Webhook for each event
-By default, webhook is disabled for all events. If you want to enable it for your event, edit the event, look at Webhook Settings tab, set **Enable**  to Yes. Optional, you could also specify URL which will receive webhook data into **URL** inside that event. If the URL is entered there, it will override the default URL configured in the plugin parameter.
+## Enable It For Each Event
+
+The webhook is disabled for events until you turn it on. Edit the event, open the **Webhook Settings** tab, and set **Enable** to **Yes**. Optionally enter a **URL**, which overrides **Default URL**. If neither URL is set, nothing is sent.
 
 ![event_webhook_settings](event_webhook_settings.png "event_webhook_settings")
 
-## The data sent by the plugin to external URL
+## When Data Is Sent
 
-When enabled, the plugin will send many data related to that configured URL in a post request. Below are the information of the data which the external system will receive
+- When a registration becomes **paid**, including free registrations which are confirmed immediately.
+- With **Send Webhook For Pending Registration** set to **Yes**, also when an offline payment or pending free registration is submitted. The same registration is then sent again when it is marked paid, and the receiving system should use `id` to recognise it. Waiting list entries are also sent with this option; check the `published` value (0 pending, 1 paid, 3 waiting list).
+- A group registration submitted on the frontend sends the **group billing record** only, not one request per member.
+- Cancellations and other later changes are not sent.
 
-### Registration Record Data
+The plugin does not retry failed requests or report errors. Test with a registration and confirm that the receiving system accepted it. Because the data includes personal information, use an HTTPS endpoint.
 
-**-Data for any custom fields collected on registration form** 
+## Data Sent
 
-- first_name
-- last_name
-- organization
-- address
-- city
-- state
-...
-- custom_field_1
-- custom_field_2
-.....
+### Registration Data
 
-**- Other registration related data**
-- id
-- event_id
-- user_id
-- group_id
-- number_registrants
-- total_amount
-- discount_amount
-- tax_amount
-- payment_processing_fee
-- amount
-- register_date
-- payment_date
-- payment_method
-- transaction_id
-- published
-- language
-- ticket_number
-- invoice_number
-- tax_rate
-- formatted_invoice_number
-- coupon_id
-- register_date_formatted
-- registration_cancel_date_formatted
-- ticket_number_formatted
-- payment_method_name
-- country_code
-- username
-- coupon_code
+- The registration form fields, using their field names, for example `first_name`, `last_name`, `organization`, `address`, `city`, `state`, and your custom fields.
+- Registration record: `id`, `event_id`, `user_id`, `group_id`, `number_registrants`, `total_amount`, `discount_amount`, `tax_amount`, `payment_processing_fee`, `amount`, `register_date`, `payment_date`, `payment_method`, `transaction_id`, `published`, `language`, `ticket_number`, `invoice_number`, `tax_rate`, `formatted_invoice_number`, `coupon_id`
+- Additional values: `ticket_code`, `register_date_formatted`, `registration_cancel_date_formatted`, `ticket_number_formatted`, `invoice_number_formatted`, `payment_method_name`, `country_code`, `username`, `coupon_code`
+- Amounts with currency: `total_amount_with_current_formatted`, `discount_amount_with_current_formatted`, `tax_amount_with_current_formatted`, `payment_processing_fee_with_current_formatted`, `amount_with_current_formatted`
+- Formatted amounts without currency: `total_amount_formatted`, `discount_amount_formatted`, `tax_amount_formatted`, `payment_processing_fee_formatted`, `amount_formatted`
 
-**- Formatted about fields with currency included**
-- total_amount_with_current_formatted
-- discount_amount_with_current_formatted
-- tax_amount_with_current_formatted
-- payment_processing_fee_with_current_formatted
-- amount_with_current_formatted
-
-**- Formatted amount fields without currency**
-- total_amount_formatted
-- discount_amount_formatted
-- tax_amount_formatted
-- payment_processing_fee_formatted
-- amount_formatted
+`payment_method` contains the payment method's title; `payment_method_name` contains its plugin name.
 
 ### Event Data
-- short_description
-- description
-- event_id
-- event_title
-- alias
-- price_text
-- event_date
-- event_date_date
-- event_date_time
-- event_day
-- event_month
-- event_year
-- event_month_short
-- event_month_number
-- event_end_date
-- event_end_date_date
-- event_end_date_time
-- enable_cancel_registration
-- cancel_before_date
-- cut_off_date
-- event_capacity
-- available_place
-- individual_price
-- location_name_address
-- location_name
-- location_city
-- location_state
-- location_address
-- location_description
-- location_image
-- Any event custom fields can be accessed using NAME_OF_FIELD_IN_UPPERCASE_SYNTAX
-- speakers
-- main_category_name
-- main_category_description
-- main_category_id
-- category_name
-- event_creator_name
-- event_creator_username
-- event_creator_email
-- event_creator_id
+
+- `event_id`, `event_title`, `registered_event_title`, `alias`, `short_description`, `description`, `price_text`, `individual_price`
+- `event_date`, `event_date_date`, `event_date_time`, `event_day`, `event_month`, `event_year`, `event_month_short`, `event_month_number`
+- `event_end_date`, `event_end_date_date`, `event_end_date_time`
+- `enable_cancel_registration`, `cancel_before_date`, `cut_off_date`
+- `event_capacity`, `WAITING_LIST_QUANTITY`, and, when available, `total_registrants` and `available_place`
+- `location_name_address`, `location_name`, `location_city`, `location_state`, `location_address`, `location_description`, `location_image`
+- Event custom fields, using the field name in UPPERCASE
+- `speakers` (all names), plus one `speaker_ID` field per speaker
+- `main_category_id`, `main_category_name`, `main_category_description`, `category_name`
+- `event_creator_id`, `event_creator_name`, `event_creator_username`, `event_creator_email`
