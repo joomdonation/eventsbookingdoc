@@ -18,14 +18,14 @@ media_order: 'events.png,events_filter.png'
 1. **Individual/ Group registration** option: This is the default registration option. Depending on the event’s **Registration Type**, visitors may see the following buttons.
 * **Register (Individual)** registers one person.
 * **Register (Group)** registers a group. You can collect information about each group member or just the billing information of the person making the registration.
-2. **Shopping cart** option: This option is off by default. To enable it, go to **Events Booking => Configuration** and set **Activate Shopping Cart** to Yes. It lets users register for several events in one checkout. With this option, you cannot collect information about each group member as you can with group registration.
+2. **Shopping cart** option: This option is off by default. To enable it, go to **Events Booking -> Configuration** and set **Activate Shopping Cart** to Yes. It lets users register for several events in one checkout. With this option, you cannot collect information about each group member as you can with group registration.
 
 Events Booking uses one registration option at a time. Choose the option that fits how you want to collect registrations.
 
 Open the event management page in either of these two ways.
 
-1. Go to **Components** => **Events Booking** => **Events**.
-2. From any Events Booking page, go to **Setup** => **Events**.
+1. Go to **Components** -> **Events Booking** -> **Events**.
+2. From any Events Booking page, go to **Setup** -> **Events**.
 
 ![Events Management](events.png)
 

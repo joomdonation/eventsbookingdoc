@@ -21,6 +21,6 @@ Events Booking provides an **Import Template** based on your site’s setup. See
 
 ## Import Events
 
-After preparing the file, go to **Events => Import** from any Events Booking page. Choose the file and click **Import Events** in the toolbar. When the import finishes, Events Booking shows how many events it imported. Check a few events to make sure the data is correct.
+After preparing the file, go to **Events -> Import** from any Events Booking page. Choose the file and click **Import Events** in the toolbar. When the import finishes, Events Booking shows how many events it imported. Check a few events to make sure the data is correct.
 
 ![Import Events](import_events.png "import_events")

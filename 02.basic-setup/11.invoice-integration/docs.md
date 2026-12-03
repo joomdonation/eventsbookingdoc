@@ -12,7 +12,7 @@ Enable the **PDF invoice feature** to generate a PDF invoice when someone regist
 2. The invoice PDF will be generated for each registration
 2. The invoice PDF can be configured to send registrant's email
 3. A copy of the invoice can be configured to send to admin's email
-4. Admin can download invoices for the registrants by accessing to **Events Bookong => Registrants** section.
+4. Admin can download invoices for the registrants by accessing to **Events Bookong -> Registrants** section.
 5. If admin wants to download all invoices, he can downdown it via FTP. All generated invoices are stored in **media/com_eventbooking/invoices** folder of the site
 6. Registrants can also log in to the frontend and download invoices from the Events Booking - Registration History page.
 7. Each event can have it own invoice format if needed. In case you need it, edit the event, look at **Advanced Settings** tab and change Invoice Layout from there, it will override the general invoice layout which you configured in Configuration.

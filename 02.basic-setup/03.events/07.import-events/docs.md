@@ -3,24 +3,65 @@ title: 'Import Events'
 media_order: import_events.png
 ---
 
-Events Booking allows you to import events from an Excel or CSV file. This can be used for two purposes:
+Import events from an **XLSX** or **CSV** file to create records in bulk or update events that already exist. For example, you can prepare a season's workshops in a spreadsheet, or export existing events, change their prices, and import the changes.
 
-1. **Update existing events data**: Export your events to a CSV or Excel file, make your changes, and import the file to update the existing records.
-2. **Import events data** collected outside Events Booking, such as records from another system.
+Import writes directly to event records. Back up your site's data and keep an untouched copy of the export before updating existing events. Start with a small file and check the result before importing the whole list.
 
 ## Prepare events Data
-To import events into Events Booking, you need to prepare events data in the format which Events Booking can understand. To do that, you can log in to administrator area of your site, access to Events Booking extension, then **Events -> Export** (https://domain.com/administrator/index.php?option=com_eventbooking&task=task=event.export - https://domain.com needs to be replaced with your site URL)
 
-Events Booking provides an **Import Template** based on your site’s setup. See [sample_import_template.xlsx](sample_import_template.xlsx) for an example. Prepare your data in that format and consider testing the import with a few records first.
+Download [sample_import_template.xlsx](sample_import_template.xlsx) to start with the most important fields. It contains one worksheet with 13 columns and two example events: a paid workshop and a free question-and-answer session.
 
-1. To update an existing event, enter its ID in the **id** column. Events Booking updates the record if it finds a matching ID and creates a new record otherwise. If you only want to import new events, leave the column blank or remove it.
-2. The **location** column must contain the ID or name of an existing location. Create the locations in Events Booking -> Locations before importing the events.
-3. The **image** column must contains relative path of the image from root folder of your site (For example images/com_eventbooking/business.jpg) or empty. You need to upload event images to **images/com_eventbooking folder** before importing events. The system will generate thumbnail for each event automatically.
-4. In the **category** column, enter the name or, preferably, the ID of the event’s main category.
-5. In the **additional_categories** column, enter the names of any additional categories. Separate multiple names with a vertical bar and a space on either side, as in **Category 1 | Category 2**.
+Before importing the template:
+
+1. Replace the sample events with your own, or delete any example rows you do not need. Keep the exact column names in the first row.
+2. Replace **Workshops** in **category** with the ID or exact name of a category on your site, or create a category with that name first.
+3. Leave **location** empty if no venue is needed, or enter the ID or exact name of an existing location.
+4. Replace the example dates and times. The date cells are formatted as text: keep the **YYYY-MM-DD HH:MM:SS** format rather than converting them to Excel dates.
+5. Leave **id** empty to create new events. Both sample rows use **published = 0**, so imported events remain unpublished until you review and publish them.
+
+Use one event per data row and keep only the event data worksheet in the workbook. The importer reads every worksheet, so do not add instruction sheets or extra example sheets. Save as **.xlsx** or **.csv**; the older **.xls** format is not accepted.
+
+If you need fields beyond this compact template, create a representative event on your site and use **Export** from the toolbar actions menu on **Events Booking -> Events -> Events**. Use the export's column names and value formats. For bulk updates to existing events, start with an export so you retain the correct IDs and existing values.
+
+The reference below includes the template columns and optional fields you can add from an event export.
+
+| Column | How to prepare it |
+| --- | --- |
+| **id** | To update an existing event, use its actual ID from the same site. To create a new event, leave this cell empty or remove the column. Do not carry IDs from another site or invent IDs for new records. |
+| **title** | Event title. Required for a new event. |
+| **category** | ID or exact name of an existing main category. Required for a new event; IDs avoid ambiguity when names are repeated. Create categories before importing. |
+| **additional_categories** | Existing category names or IDs, separated by a vertical bar with a space on either side: **Workshops &#124; Web Development**, or **3 &#124; 5**. |
+| **location** | ID or exact name of an existing location. Create locations before importing; an unmatched name does not create a venue. |
+| **event_date** | Start date and time. Required for a new event. Use the exported format, such as **2027-03-15 09:00:00**, rather than a spreadsheet date serial or a localized display value. |
+| **event_end_date**, **registration_start_date**, **cut_off_date** | Other dates and times in the same format, or empty when no value is needed. |
+| **individual_price** | Numeric base price, such as **100.00**, without currency symbols or thousands separators. **0** makes the base event price free. |
+| **event_capacity** | Maximum number of places. **0** means unlimited capacity. |
+| **image** | Path relative to the Joomla site root, such as **images/com_eventbooking/business.jpg**, or empty. Upload the image to that path before importing. Images are not uploaded inside the spreadsheet. |
+| **registration_type** | **0** allows individual and group registration, **1** allows only individual registration, **2** allows only group registration, and **3** disables registration. Individual/group choices apply when the cart is disabled. |
+| **short_description**, **description** | Summary for event lists and full details for the event page. |
+| **published** | Use the value format in your export. **1** publishes an event; **0** leaves it unpublished. Check this column before making imported events visible. |
+
+For image imports, Events Booking can generate a thumbnail when the referenced file exists. You can use **images/com_eventbooking** as in the example; the path must match the actual uploaded file.
+
+For updates, distinguish a column you omit from a cell you leave empty: an included empty value can clear an existing setting. Check category assignments and event custom fields particularly carefully. If event custom fields are enabled, review their values after an import, including fields absent from your file.
+
+For example, to create two new workshops, use two rows with empty **id** values, an existing **category**, different **event_date** values, **individual_price** of **100.00**, and **event_capacity** of **20**. To update only existing workshops, retain and verify their original IDs.
 
 ## Import Events
 
-After preparing the file, go to **Events => Import** from any Events Booking page. Choose the file and click **Import Events** in the toolbar. When the import finishes, Events Booking shows how many events it imported. Check a few events to make sure the data is correct.
+1. Go to **Events Booking -> Events -> Import**.
+2. In **Events File**, select your prepared XLSX or CSV file.
+3. Click **Import Events** in the toolbar.
+4. Review the reported number of imported events and any error message. New rows without a title, category, or start date can be skipped.
 
 ![Import Events](import_events.png "import_events")
+
+## Check the Result
+
+1. Find each event from your small test file. Remove date or publication filters if necessary.
+2. For an update, confirm that the original ID remains and no duplicate event was created. For a new event, confirm that it has its own new ID.
+3. Open the event and check category assignments, location, start and end times, price, capacity, publication, and any custom field values.
+4. Check images and event details on the frontend, then complete a test registration to verify the booking amount and availability.
+5. Import the remaining records only after the test gives the intended result.
+
+Do not rerun a file with empty IDs without checking the first result: those rows create new events again. Importing event data does not move registrants, image files, attachments, or the site's complete configuration.

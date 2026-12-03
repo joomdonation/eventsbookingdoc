@@ -6,31 +6,60 @@ taxonomy:
 media_order: 'events.png,events_filter.png'
 ---
 
-**Events** are the core of Events Booking. Once you set up events, visitors can browse them, register, and pay when required.
+An event describes what is happening, when and where it takes place, and how visitors can register. Each event has its own price, capacity, registration settings, and registrants. You can also publish events simply to display them on your calendar.
 
-* Events can be **Free Events** or **Paid Events**.
-* You can enable **Invidiual Registration**, **Group Registration**, or **Both**. To display an event without taking registrations, set **Registration Type** to **Disable Registration**.
-* Events can have a **specific date** or appear **without a date** if you have yet to decide when they will take place. To create an undated event, set **event date** to **2099-12-31 00:00:00**.
-* Events Booking handles registrations within your site by default. To handle registrations on another website, enter its registration URL in the event’s **Custom Registration Handle URL** field.
+## Choose a Registration Workflow
 
-**Events Booking** has two options to **handle registration**:
+Choose the workflow in **Events Booking -> Configuration** before setting up your events.
 
-1. **Individual/ Group registration** option: This is the default registration option. Depending on the event’s **Registration Type**, visitors may see the following buttons.
-* **Register (Individual)** registers one person.
-* **Register (Group)** registers a group. You can collect information about each group member or just the billing information of the person making the registration.
-2. **Shopping cart** option: This option is off by default. To enable it, go to **Events Booking => Configuration** and set **Activate Shopping Cart** to Yes. It lets users register for several events in one checkout. With this option, you cannot collect information about each group member as you can with group registration.
+| Workflow | When to use it | Main choices |
+| --- | --- | --- |
+| Individual and group registration | Visitors book one event at a time. | Leave **Activate Shopping Cart** set to **No**. Choose the allowed **Registration Type** for each event. |
+| Shopping cart | Visitors book places for several events and pay in one checkout. | Set **Activate Shopping Cart** to **Yes**. Review **Collect Members Information In Shopping Cart** if you need details for each attendee. |
 
-Events Booking uses one registration option at a time. Choose the option that fits how you want to collect registrations.
+For individual and group registration, **Register (Individual)** books one place and **Register (Group)** books several places for the same event. Group registration can collect each attendee's details or just the booking person's details and the number of places. Review **Collect Members Information In Group Registration**, including the override on the event's **Options** tab.
 
-Open the event management page in either of these two ways.
+For example, a workshop that accepts both single attendees and company teams can use **Both Individual and Group Registration**. A conference with several separately bookable sessions may suit the cart workflow. The workflow is a site setting; it is not chosen separately for each event.
 
-1. Go to **Components** => **Events Booking** => **Events**.
-2. From any Events Booking page, go to **Setup** => **Events**.
+See [Custom Fields](/basic-setup/custom-fields) to choose the information collected from the booking person and attendees.
+
+## Common Event Choices
+
+| Requirement | Setup |
+| --- | --- |
+| Free event | Set **Price** to **0**. For individual/group registration, choose **Free Events Registration Status**: **Paid** accepts registrations immediately; **Pending** requires approval. |
+| Paid event | Enter **Price** and configure the [payment plugins](/basic-setup/payment-plugins) you want to offer. Check tax and discounts before taking payments. |
+| Calendar entry without registration | Set **Registration Type** to **Disable Registration**. |
+| Registration on another website | Enter the destination in **Custom Registration Handle URL** and test the frontend registration link. Bookings made on that site are managed there. |
+| Separate bookable dates with the same details | Use [Recurring Events](/basic-setup/events/recurring-events). Each occurrence has its own capacity and registrants. |
+| Date to be confirmed | Set the start date to **31 December 2099**, with time **00:00** (the internal value is **2099-12-31 00:00:00**). This is the special value for an undated event. |
+
+When the cart is enabled, the individual-only and group-only choices do not determine the cart's booking workflow. **Disable Registration** still prevents registration.
+
+## Visibility and Registration Are Separate
+
+**Published**, **Access**, **Hidden**, **Publish Up**, and **Publish Down** affect whether visitors can find or view an event. **Registration Access**, **Registration Start Date**, **Cut Off Date**, and remaining capacity affect whether they can register.
+
+For example, publish a workshop now so visitors can read about it, but set **Registration Start Date** to a future date to open bookings later. Leave **Cut Off Date** empty to close registration at the event start, or enter an explicit deadline. Setting an end date does not by itself extend registration to that date.
+
+**Hidden** removes an event from normal event lists. Visitors with its direct link can still access it when their access level permits, so use **Access** or **Registration Access** when you need account-based restrictions.
+
+## Open Events Management
+
+Go to **Components -> Events Booking -> Events**, or choose **Events -> Events** within Events Booking.
 
 ![Events Management](events.png)
 
+Use search and the category, location, status, and date filters to find an event. Click its title to edit it, or click **New** to [create an event](/basic-setup/events/add-new-event). Publishing an event does not automatically create a Joomla menu item; use an Events Booking menu item to display your calendar or event list.
+
 ## Display Past Events On Events Management Screen
 
-The Events Management screen hides past events by default. To show them, change the **Hide Past Events** filter to **Event Filter**.
+The Events management screen hides past events by default. Change **Hide Past Events** to **Events Filter** to remove that restriction. Clear other filters if the event is still missing. **Hide Children Events** is useful for finding the parent of a recurring series.
+
+These administrator filters do not change what visitors see on the frontend.
 
 ![events_filter](events_filter.png "events_filter")
+
+## Check Your Chosen Workflow
+
+Open a published test event as a visitor and check the registration controls. Complete one individual booking, group booking, or cart checkout as appropriate. Confirm that the form collects the required attendee information and that the registration appears under the correct event in the administrator area. See [Quick Setup](/getting-started/quick-setup) for a complete first test.

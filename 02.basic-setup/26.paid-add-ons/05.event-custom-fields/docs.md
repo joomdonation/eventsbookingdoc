@@ -8,13 +8,13 @@ media_order: 'event-custom-fields.png,event-extra-information.png'
 
 Use event custom fields to display information beyond the title, date, location, and description. For example, if an event has separate prices for adults and children, you can use fields to show those prices in the event list and on the event details page.
 
-1. Go to **Events Booking** => **Configuration**: Set **Enable Event Custom Fields** config option to **Yes**
+1. Go to **Events Booking** -> **Configuration**: Set **Enable Event Custom Fields** config option to **Yes**
 2.  Events Booking displays event custom fields on the event details page by default. To show them in event lists, set **Show event custom fields in category view** to **Yes**.
-3. Go to **Events Booking -> Configuration**, look at **Event Custom Fields** tab, define custom fields you want (the custom fields need to be defined via an XML file in this case). If you do not see the tab, please go to **Extensions** -> **Plugins**, find and enable one of the two plugins **Editor - CodeMirror** or **Editor - None**. You can also open the file **components/com_eventbooking/fields.xml** and edit directly if you want. There are two custom fields defined by default : A textbox custom field and a textarea custom field. You can define similar custom fields in the fields. The list of supported custom field types can be found at http://docs.joomla.org/Standard_form_field_types . For your need, I believe you only need to use the following field types:
-* **Text** ([http://docs.joomla.org/Text_form_field_type](http://docs.joomla.org/Text_form_field_type))
-* **Textarea** ([http://docs.joomla.org/Textarea_form_field_type](http://docs.joomla.org/Textarea_form_field_type))
-* **Checkboxes** ([http://docs.joomla.org/Checkboxes_form_field_type](http://docs.joomla.org/Checkboxes_form_field_type))
-* **Radio** ([http://docs.joomla.org/Radio_form_field_type](http://docs.joomla.org/Radio_form_field_type))
+3. Go to **Events Booking -> Configuration**, look at **Event Custom Fields** tab, define custom fields you want (the custom fields need to be defined via an XML file in this case). If you do not see the tab, please go to **Extensions** -> **Plugins**, find and enable one of the two plugins **Editor - CodeMirror** or **Editor - None**. You can also open the file **components/com_eventbooking/fields.xml** and edit directly if you want. There are two custom fields defined by default : A textbox custom field and a textarea custom field. You can define similar custom fields in the fields. The list of supported custom field types can be found at https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/ . For your need, I believe you only need to use the following field types:
+* **Text** ([https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/text/](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/text/))
+* **Textarea** ([https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/textarea/](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/textarea/))
+* **Checkboxes** ([https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/checkboxes/](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/checkboxes/))
+* **Radio** ([https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/radio/](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/radio/))
 
 ![Event Custom Fields](event-custom-fields.png "Event Custom Fields")
 

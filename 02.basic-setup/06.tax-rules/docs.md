@@ -22,8 +22,8 @@ To use Tax Rules, set **Activate Simple Tax** to **No**, then configure the rule
 
 Open the **Tax Rules** management page in either of these two ways.
 
-1. Go to **Components** => **Events Booking** => **Tax Rules**.
-2. On any page in Events Booking, access to **Setup** => **Tax Rules**.
+1. Go to **Components** -> **Events Booking** -> **Tax Rules**.
+2. On any page in Events Booking, access to **Setup** -> **Tax Rules**.
 
 ![Tax Rules Management](tax-rules.png)
 

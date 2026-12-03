@@ -45,4 +45,4 @@ The final part you have to translate is **Emails & Messages**. Access to **Event
 
 ![translate-message-item](translate-message-item.png "translate-message-item")
 
->>>>>> On a multilingual site, missing database fields can cause an SQL error. To add the required fields, go to **Tools => Fix Database Schema**.
+>>>>>> On a multilingual site, missing database fields can cause an SQL error. To add the required fields, go to **Tools -> Fix Database Schema**.

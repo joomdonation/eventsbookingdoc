@@ -6,24 +6,91 @@ taxonomy:
 media_order: 'event-custom-fields.png,event-extra-information.png'
 ---
 
-Use event custom fields to display information beyond the title, date, location, and description. For example, if an event has separate prices for adults and children, you can use fields to show those prices in the event list and on the event details page.
+Event custom fields store extra information about an event, such as its speaker, duration, or equipment requirements. Administrators enter these values when editing the event, and Events Booking can display them with the event information or insert them into messages and documents.
 
-1. Go to **Events Booking** => **Configuration**: Set **Enable Event Custom Fields** config option to **Yes**
-2.  Events Booking displays event custom fields on the event details page by default. To show them in event lists, set **Show event custom fields in category view** to **Yes**.
-3. Go to **Events Booking -> Configuration** and open **Event Custom Fields** to define your fields in XML. If the tab is missing, go to **Extensions** -> **Plugins** and enable **Editor - CodeMirror** or **Editor - None**. You can also edit **components/com_eventbooking/fields.xml** directly. Use the default text box and text area definitions as examples. For all supported field types, see http://docs.joomla.org/Standard_form_field_types . The following types cover common uses.
-* **Text** ([http://docs.joomla.org/Text_form_field_type](http://docs.joomla.org/Text_form_field_type))
-* **Textarea** ([http://docs.joomla.org/Textarea_form_field_type](http://docs.joomla.org/Textarea_form_field_type))
-* **Checkboxes** ([http://docs.joomla.org/Checkboxes_form_field_type](http://docs.joomla.org/Checkboxes_form_field_type))
-* **Radio** ([http://docs.joomla.org/Radio_form_field_type](http://docs.joomla.org/Radio_form_field_type))
+These are different from [registration custom fields](/basic-setup/custom-fields), which collect information from registrants. For example, **Speaker** is an event field; **Dietary Requirements** is a registration field. Displaying adult and child prices in an event field does not configure ticket prices or change the registration amount.
+
+## Enable Event Custom Fields
+
+1. Go to **Events Booking -> Configuration** and set **Enable Event Custom Fields** to **Yes**.
+2. Save Configuration, then reopen it and look for the **Event Custom Fields** tab.
+3. If the tab is missing, enable **Editor - CodeMirror** in Joomla's plugin manager and reopen Configuration.
+
+The field definitions use XML. If you are unfamiliar with XML, ask your site developer to define the fields; administrators can then enter the event values without editing XML again.
+
+## Define the Fields
+
+On **Event Custom Fields**, keep a copy of the existing XML before changing it. Add definitions inside the existing **fieldset**, keeping the surrounding structure and any fields you already use. Do not replace existing definitions with the example below.
+
+For a speaker field, add this definition, or use the existing **field_speaker** definition if it is already present:
+
+```xml
+<field name="field_speaker" type="text" label="Speaker" size="50" description="" />
+```
+
+Give each field a unique **name** and a readable **label**. Keep the name unchanged after entering event values or using its tag in messages.
+
+You can also edit **components/com_eventbooking/fields.xml** directly. Keep a backup of your definitions when maintaining the site.
 
 ![Event Custom Fields](event-custom-fields.png "Event Custom Fields")
 
-4. When you add or edit an event, open the **Extra Information** tab and enter values for your custom fields. Visitors will see the values on the category page and event details page according to your settings.
-5. To control who can see a custom field, use the **access** attribute. For example, **access="1"** makes it visible to everyone (**Public**), **access="2"** to users with **Registered** access, and **access="6"** to users with **Super Users** access.
-5. To use a field in an email, invoice, or ticket without displaying it on the event page, set its **show** attribute to **show="false"** or **show="0"**.
-6. On a multilingual site, use the **language** attribute to show the field for one language only. For example, **language="en-GB"** displays it in English only.
+## Choose a Field Type
+
+The **type** attribute controls the input shown when editing an event. Use the [Joomla Standard Form Fields reference](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/) for the available types, supported attributes, and XML examples. These are Joomla form fields defined in XML, rather than fields created through Joomla's article custom field manager.
+
+Start with simple types that suit the event information you need:
+
+| Field type | XML type | Example use |
+| --- | --- | --- |
+| [Text](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/text/) | **text** | A speaker's name or a short duration description. |
+| [Textarea](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/textarea/) | **textarea** | Longer equipment or arrival notes. |
+| [Checkboxes](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/checkboxes/) | **checkboxes** | Several available facilities, such as Wi-Fi and parking. |
+| [Radio](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/radio/) | **radio** | One choice, such as an event format of Online or In Person. |
+
+For example, add a multiline equipment field inside the same **fieldset** as the speaker field:
+
+```xml
+<field name="field_equipment" type="textarea" label="Equipment"
+       rows="4" cols="50" description="What should attendees bring?" />
+```
+
+For **checkboxes** and **radio**, define the available choices with child **option** elements as shown in the linked Joomla examples. Use readable option values when those values will be displayed as event information.
+
+## Enter Values for an Event
+
+1. Save the field definitions.
+2. Open an event and select **Extra Information**.
+3. Enter its values, such as **Alex Nguyen** for **Speaker**, then save the event.
+
+**Display Event Custom Fields In Separate Tab**, under **Configuration -> Backend Submit Event Form**, controls whether these fields appear in **Extra Information** or within **Basic Information**. Check this setting if the fields are not where you expect them.
 
 ![Extra Information](event-extra-information.png)
 
+The event details and list layouts determine where event information appears. Check the layouts used by your site after adding fields.
+
+## Control Frontend Display
+
+The following optional XML attributes control display of an event field:
+
+| Attribute | Purpose |
+| --- | --- |
+| **access="1"** | Limit display to the specified Joomla viewing access level. **1** is normally **Public**; use the actual viewing access level ID from your site for other audiences. This is an access level ID, not a user group ID. |
+| **show="false"** or **show="0"** | Omit the field from the standard event field display while retaining its value for supported message and document tags. |
+| **language="en-GB"** | Display the field for the specified frontend language only. Omit the attribute for a field used across languages. |
+
+For example, add **show="false"** if a field should be used in a confirmation email without appearing in the standard event information table. Review any tags you have inserted into public descriptions separately. Display attributes do not make a value confidential wherever it is used.
+
 ## Use Event Custom Fields In Email, Invoice, Ticket, Certificate
-Beside being used to display more information about events, event custom fields can also be used in email messages, on PDF Io, too. Just use the syntax [NAME_OF_FIELD_IN_UPPERCASE]. For example, if you have a field with name **field_speaker**, you can use the tag **[FIELD_SPEAKER]** to insert value of that custom field into email message.
+
+Use the field name in uppercase inside square brackets. For a field named **field_speaker**, the tag is **[FIELD_SPEAKER]**.
+
+For example, add **Your speaker is [FIELD_SPEAKER].** to an event confirmation email. Events Booking replaces the tag with the value entered for that event. Use the same naming convention in supported invoice, ticket, and certificate layouts.
+
+## Check the Result
+
+1. Enter different speaker names for two test events and confirm that each frontend event displays its own value.
+2. Check both event lists and event details on the layouts you use.
+3. If you use access or language attributes, test as the relevant visitor and language.
+4. Complete a test registration and inspect the email or generated document containing **[FIELD_SPEAKER]**. Check that the value is inserted and the raw tag is absent.
+
+If fields stop appearing after an XML change, check the XML structure and field names against your saved copy before entering more event data.

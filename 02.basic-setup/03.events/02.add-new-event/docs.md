@@ -6,119 +6,175 @@ taxonomy:
 media_order: 'basic_information.png,group-registration-rates.png,misc.png,discount-settings.png,event-metadata.png,event-options.png,event-advanced-settings.png,event-messages.png'
 ---
 
-On the events management page, click New in the toolbar to open the form for a new event.
+Create an event to publish its details and, when needed, accept registrations. You do not need to configure every field for a typical event. Start with its category, dates, price, capacity, and registration access, then add discounts and event-specific overrides as needed.
 
->>> To choose which tabs and fields appear on the add and edit event forms, go to **Events Booking** -> **Configuration** and open **Backend Submit Event Form**. For example, you can hide Messages or Advanced if you don’t need them.
+Go to **Events Booking -> Events -> Events** and click **New**, or click an existing event's title to edit it.
+
+>>> If a field or tab described here is missing, open **Events Booking -> Configuration -> Backend Submit Event Form**. Features, enabled plugins, and the shopping cart workflow also affect which settings appear. See [Customize Event Form](/basic-setup/events/customize-event-form).
+
+## Before You Start
+
+- Create the [category](/basic-setup/categories) that will organize the event and supply its shared defaults.
+- Create a [location](/basic-setup/locations) if the event needs venue information. You can also use **Add New Location** beside the event's **Location** selector.
+- Choose the [registration workflow](/basic-setup/events/basic-concept). The example below uses individual/group registration with **Activate Shopping Cart** set to **No**.
+- For a paid event, check currency, tax, and [payment plugins](/basic-setup/payment-plugins) before taking bookings.
+
+## Create a Typical Workshop
+
+For example, create a two-hour workshop with 20 places and a price of 100 per person in your configured currency.
+
+1. Enter **Title**, such as **Introduction to Joomla**, and select **Workshops** in **Category**. Leave **Alias** blank to generate it automatically.
+2. Choose **Location** if applicable. Set **Event Start Date** to a future date at **09:00**, and **Event End Date** to the same date at **11:00**.
+3. Leave **Registration Start Date** blank to open registration immediately. Set **Cut Off Date** to the previous day at **17:00** if you need time to prepare the attendee list.
+4. Enter **100** in **Price**, or **0** for a free test. Set **Event Capacity** to **20**.
+5. Select **Both Individual and Group Registration** if visitors can book for themselves or a team. Leave group rates empty initially to charge the same base price per person.
+6. Add a **Short Description** for listings and a **Description** with the agenda, audience, and what attendees should bring. Select an image if needed.
+7. In **Misc**, set **Access** and **Registration Access** to **Public** for an event open to everyone, set **Published** to **Yes**, and leave **Hidden** set to **No**.
+8. Click **Save & Close**, then complete the checks at the end of this page.
+
+For a free event, also review **Free Events Registration Status**: choose **Paid** to accept registrations immediately or **Pending** if an administrator must approve them. This field is available with individual/group registration.
 
 ## Basic Information
+
+The **Basic Information** tab contains the event details, group rates, recurrence settings when enabled, and **Misc** settings.
+
 | Property | Description |
-| ------| -----------|
-| **Title**   | Title of the event.|
-| **Alias**   | The alias is used in the URL for the event details page. Leave it blank to generate an alias from the event title.|
-| **Category**   | Choose the event’s **main category**. Events Booking uses it to build part of the event details URL and, if fields are assigned by category, to decide which custom fields appear on the registration form.|
-| **Additional Categories **  | Choose any additional categories for the event.|
-| **Image**   | Select or upload an image for the event. Events Booking generates a thumbnail and displays the event image in event lists and on the event details page.|
-| **Location**   |Choose the event location. Visitors can view it on a map and get directions through Google Maps or OpenStreetMap, depending on your map provider.|
-| **Event Start Date **  | Select the start date. Registrations close after the start date unless you set a later Cut Off Date. |
-| **Event End Date **  |Select an end date if the event has one. Leave this field blank to omit the end date from the frontend.|
-| **Registration Start Date**   |Registration opens as soon as you publish the event by default. To delay registration, select the date when it should open.|
-| **Cut Off Date**   | Select when registration closes. Usually, this date is before the event starts. To accept registrations after the event date, set Cut Off Date after Event Date.|
-| **Price**   |Set the price for one registrant. If group rates are unset, group registrations cost the Price multiplied by the number of group members. Enter 0 for a free event.|
-| **Capacity**   |Set the maximum number of registrants. Once the event reaches capacity, users can no longer register. Enter 0 or leave the field blank to allow unlimited registrations. |
-| **Tax Rate**   |Enter the event’s tax rate. Leave the field blank to charge no tax.|
-| **Registration Type**   |Choose the registration type you want to allow for this event. There are 4 options: **Both individual and Group registration**, **Only Individual registration**, **Only Group registration**, **Disable Registration**. Please note that **this setting has no effect if you enable Shopping Cart option** |
-| **Custom Registration Handle URL**   | If registrations take place outside Events Booking, enter the URL of the registration page. When visitors click Register, Events Booking sends them to that URL. |
-| **Attachments**   | Upload a file to send to registrants when they register. By default, registrants receive it by email. To make it downloadable from the event details page, go to **Events Booking -> Configuration**, open the Themes tab, and set **Show attachment in frontend** to **Yes**. |
-| **Short Description**   |Enter the summary to display in event lists, such as the category and upcoming events pages. |
-| **Description**   |Enter the full description for the event details page. If you leave it blank, Events Booking uses the short description.|
+| --- | --- |
+| **Title** | Enter the event name visitors see. |
+| **Alias** | Used in the event details URL. Leave blank to generate it from the title. Avoid changing it after sharing links without considering the effect on those links. |
+| **Category** | Select the main category. It contributes to event URLs, supplies shared settings, and is used for category-based registration field assignment. |
+| **Additional Categories** | Let visitors find the same event under other categories. These do not supply the main category's shared defaults or create separate registrations. |
+| **Image** | Select or upload an event image. Events Booking generates a thumbnail; image display depends on your layout and display settings. |
+| **Image ALT Text** | Describe the event image for visitors using screen readers. |
+| **Location** | Select a saved venue, or leave unselected if no venue is needed. Venue details and maps depend on your frontend settings and map provider. |
+| **Event Start Date** | Set both the start date and time. Registration closes at this time when **Cut Off Date** is empty. |
+| **Event End Date** | Set the end date and time when applicable. Leave empty if you do not want an end date displayed. It does not set the registration deadline. |
+| **Registration Start Date** | Leave empty for registration to open immediately once the event is available, or enter a future opening date and time. |
+| **Cut Off Date** | Set the registration deadline. To accept bookings after the event starts, explicitly set this later than **Event Start Date**. |
+| **Price** | Base price per person. Enter **0** for a free event. Without group rates or a fixed group price, the base group amount is this price multiplied by group size. Tax, discounts, and custom fee fields can change the final total. |
+| **Price Text** | Optional text displayed instead of the numeric price, such as **From 100**. This changes the price description, not the amount charged. |
+| **Event Capacity** | Maximum number of places, including group attendees. **0** means unlimited capacity. See the capacity explanation below. |
+| **Private Booking Count** | Number of places booked outside Events Booking. For example, enter **3** to reserve three of the 20 places for telephone bookings. This reduces availability without creating registrant records. |
+| **Tax Rate** | Simple tax percentage, available when **Activate Simple Tax** is enabled. If the event's rate is not greater than **0**, the main category's rate is used when available. Leaving it empty does not necessarily make the event tax-free. See [Tax Rules](/basic-setup/tax-rules). |
+| **Registration Type** | **Both Individual and Group Registration**, **Only Individual Registration**, **Only Group Registration**, or **Disable Registration**. Individual/group choices apply to that workflow; **Disable Registration** also stops cart registration. |
+| **Custom Registration Handle URL** | Send visitors to an external registration page when they click Register. Leave empty for registration through Events Booking. Test the destination before publishing. |
+| **Attachment** | Upload a file or select an available attachment to send with registration emails. To also display downloads on the frontend, enable **Show Attachment In Frontend** on the **Themes** tab in Configuration. An enabled attachments plugin can provide its own interface. |
+| **Short Description** | Summary for event lists, such as category and upcoming events pages. |
+| **Description** | Full details for the event page. If empty, Events Booking uses the short description. |
+
 ![Basic Information](basic_information.png)
 
-## Group Registration Rates
-Use group registration rates to change the price per person based on group size. For example, an event might use the following rates.
+### Capacity and Available Places
 
-1. **Price** : 100$
-2. **Group Registration Rates**
+Capacity counts people, rather than the number of bookings. A group of four uses four places. Paid registrations and Pending registrations using offline payment methods count toward the limit, together with **Private Booking Count**. Recent Pending online payments can also hold places according to **Count Awaiting Payment Registration Time (Minutes)** in Configuration.
+
+For example, a capacity of **20**, three private bookings, and a confirmed group of four leave **13** places, before any other counted registrations or temporary payment holds. If you need a queue after the event fills, configure the [Waiting List](/basic-setup/waiting-list).
+
+## Group Registration Rates
+
+Use **Group Registration Rates** to change the base price per person by group size. Keep **Fixed Group Price** empty when using this example.
+
+With **Price** set to **100**, enter:
 
 | Registrants Number | Rate/Person |
-| ------| -----------|
-| 2   | 90|
-| 4   | 80|
-| 6   | 70|
+| --- | --- |
+| 2 | 90 |
+| 4 | 80 |
+| 6 | 70 |
 
-With these rates, the price per person is as follows.
-1. Groups of six or more pay $70 per person.
-2. Groups of four or five pay $80 per person.
-3. Groups of two or three pay $90 per person.
-4. One registrant pays $100.
-
-In this example, larger groups pay less per person.
+Groups of two or three pay 90 per person, groups of four or five pay 80, and groups of six or more pay 70. One individual pays 100. For example, four attendees have a base total of **4 × 80 = 320**, before tax, discounts, and extras.
 
 ![Group Registration Rate](group-registration-rates.png)
+
+Test the group sizes immediately below and at a rate boundary to confirm the intended price.
 
 ## Misc
 
 | Property | Description |
-| ------| -----------|
-| **Event Password**   | Set a password to require visitors to enter it before they can register.|
-|  **Access**   | Choose who can see the event. Select Public for an event everyone can see.|
-| **Registration Access** | Choose who can register, usually Public. To limit registration to users with a site account, select **Registered**.|
-| **Featured** | Mark the event as featured to show it at the top of event lists by default.|
-| **Hidden** | Mark the event as Hidden. Hidden events won't be displayed on events list page, so normal users won't see it, thus could not register for the event. You can create a hidden menu item to link to that featured event, then send link of that hidden event to the users you want to allow them to access and register|
-|  **Min Number of Registrants For Group Registration**   | Set the minimum group size. The default is 2.|
-| **Max Number of Registrants For Group**    | Set the maximum group size. The default is 10.|
-| **Free Events Registration Status**    | New registrations for free events default to Paid. To start them in Pending status, set this field to Pending.|
-| **Members Discount Apply For**    | Choose whether to apply the member discount to each member or to the registration as a whole.|
-| **Enable Coupon**    | Choose which registration type can use coupons for this event.|
-|  **Enable Cancel Registration**   | Set to **Yes** to allow registrants to cancel their registrations. Set **Cancel Before Date** to the cancellation deadline, usually a date before the event starts. |
+| --- | --- |
+| **Event Password** | Require a password before registration. Check the frontend flow after setting it. |
+| **Access** | Who can view the event. Use **Public** if everyone should be able to view it. |
+| **Registration Access** | Who can register. For example, **Public** viewing with **Registered** registration lets visitors read the details but requires a site account to book. |
+| **Featured** | Mark the event as featured. Its placement depends on the list's ordering settings. |
+| **Hidden** | Hide the event from normal event lists while retaining direct-link access for permitted visitors. Share its details URL or create an event menu item in a menu that is not displayed. This is not an account-based access restriction. |
+| **Published** | Publish the event to make it available on the frontend, subject to access, language, publication dates, and list filters. |
+| **Created By** | Joomla user recorded as the event creator. Review this if you use creator notifications or frontend event management. |
+| **Min Number Of Registrants For Group Registration** | Minimum group size; the fallback is **2**. |
+| **Max Number Of Registrants For Group Registration** | Maximum group size. Leave empty for no separate group-size limit; event capacity still applies. |
+| **Free Events Registration Status** | **Paid** accepts free registrations immediately; **Pending** requires approval. Available with individual/group registration. |
+| **Enable Cancel Registration** | Allow registrants to cancel their bookings. Set **Cancel Before Date** to the deadline. See [Enable Cancel Registration](/basic-setup/enable-cancel-registration). |
+| **Publish Up** / **Publish Down** | Optional dates and times controlling the event's publication window. These are separate from registration opening and closing dates. |
 
 ![Misc settings](misc.png)
 
+Deposit settings appear when the deposit feature is enabled. See [Deposit Payment](/basic-setup/deposit-payment) before choosing a deposit amount and deadline.
+
 ## Discount Settings
-On the add or edit event form, open the **Discount Setting** tab to configure discounts and late fees.
+
+Open the **Discount Setting** tab to configure member discounts, early booking discounts, and late fees. These alter the registration amount; they do not replace the base **Price**.
 
 | Property | Description |
-| ------| -----------|
-| **Member Discount Groups**   | Select which user groups receive the member discount. If you leave the field blank, all users who are logged in when they register receive the discount.|
-| **Discount Amount(s)**| Choose Percent or Amount. Enter one value to give all selected groups the same discount. To give groups different discounts, separate the values with commas. In the example below, members of **Author** get 20% off and members of **Editor** get 30% off.|
-|**Early Bird Discount**| Offer a fixed or percentage discount to people who register before the **Early Bird Discount Date**.|
-|**Late Fee Amount**| This setting allows you to charge addition fee for registrants who register for the event after a certain date (**Late Fee Date**). This will encourage users to register for the events early. For this type of fee, you can also offer fixed discount amount or discount by percent|
+| --- | --- |
+| **Member Discount Groups** | Joomla user groups eligible for the configured member discount. If no groups are selected, logged-in users are eligible. |
+| **Discount Amount(s)** | Choose **Percent** or **Amount**. Enter one value for all eligible groups, or comma-separated values matching the selected groups. For example, **20,30** gives the first selected group 20% and the second 30% when **Percent** is selected. |
+| **Members Discount Apply For** | Choose whether the member discount applies to each member or the registration as a whole. This setting is available with individual/group registration. |
+| **Early Bird Discount** / **Early Bird Discount Date** | Fixed or percentage discount for registration by the configured deadline. |
+| **Early Bird Discount Apply For** | Choose how the early bird discount applies to a group registration. |
+| **Late Fee Amount** / **Late Fee Date** | Additional fixed or percentage charge from the configured date. For example, a fixed fee of **10** increases a base amount of **100** to **110** before other adjustments. |
 
 ![Discount Settings](discount-settings.png)
 
+Check both an eligible and an ineligible account when testing member discounts. If you combine discounts, group rates, tax, or extras, check the final total for each booking type you offer.
+
 ## Metadata
-Set the event’s Browser Page Title, Page Heading, Keywords, Description, and Robots. These settings work like their counterparts in other Joomla content types, such as articles.
+
+Use **Browser Page Title**, **Page Heading**, **Keywords**, **Meta Description**, and **Robots** to customize the event page's title and metadata. Leave them at their defaults unless the event needs different values. These settings work like the corresponding Joomla article settings.
 
 ![Event Meta Data](event-metadata.png "event-metadata")
 
 ## Options
 
-Use this tab to override settings from Events Booking -> Configuration for this event.
+Use **Options** for event-specific choices such as **Enable Coupon**, **Collect Members Information In Group Registration**, **Send Notification Emails**, duplicate registration prevention, and waiting lists. Where a selector offers **Use Global**, leave it selected to follow Configuration; choose another value only when this event needs different behavior.
+
+For example, enable member information for a training course that needs each attendee's name, even if other events only collect the booking person's details. See [Custom Fields](/basic-setup/custom-fields) to choose the fields each attendee completes.
 
 ![Event Options](event-options.png "event-options")
 
 ## Advanced Settings
 
-Use this tab to override configuration settings for this event. Leave fields blank to use the global settings.
-
-The table below describes the main settings.
+Use **Advanced Settings** when this event needs different payment, sender, or currency settings. The fallback depends on the field; an empty value does not always mean the feature is disabled.
 
 | Property | Description |
-| ------| -----------|
-| **Payment Methods**   | Select the payment methods for this event. If you select none, all published payment methods in Payment Plugins Management are available. |
-|  **Fixed Group Price**   |Enter a fixed price to charge the same total for every group registration, regardless of group size. Leave this field blank to use the regular pricing.|
-|  **Paypal Email**   | Enter a PayPal email address to send this event’s PayPal payments to that account. If you leave it blank, Events Booking uses the address in the payment plugin. |
-| **Notification Emails**   | Enter email addresses to receive notifications for registrations for this event. These addresses override the addresses in Configuration.|
-| **Currency Code and Currency Symbol**    | Enter a currency code and symbol to use a different currency for this event. |
+| --- | --- |
+| **Payment Methods** | Select the methods for this event. If empty, Events Booking uses the main category's selection, or all published methods if the category does not restrict them. |
+| **Fixed Group Price** | Enter a positive amount to use one base total for a group regardless of group size. Leave empty to use normal per-person or group-rate pricing. Check tax, discounts, and extras separately. |
+| **PayPal Email** | Recipient account for the PayPal payment plugin. If empty, use the main category's PayPal email, then the plugin account. This is not a general override for every PayPal integration. |
+| **Notification Emails** | Comma-separated administrator recipients. Overrides the main category and global recipients; leave empty to follow those defaults. |
+| **From Name** / **From Email** | Custom email sender for this event. Configure both together and use an address your mail service permits. Otherwise, retain the configured sender defaults. |
+| **Currency** / **Currency Symbol** | Override the event's currency and displayed symbol. Check provider support and test checkout; these settings do not convert entered prices. |
 
 ![Event Advanced Settings](event-advanced-settings.png "event-advanced-settings")
 
-
 ## Messages
 
-Use this tab to customize messages for this event. Events Booking chooses which message to send in the following order.
+Customize registration messages and email text for this event only when needed. For each supported message, Events Booking uses the first nonempty value in this order:
 
-- Use the message configured for the event if available.
-- Otherwise, use the message configured for the event’s main category if available.
-- Otherwise, use the message configured in Events Booking -> Emails & Messages.
+1. The event's message.
+2. The main category's message.
+3. The global message under **Events Booking -> Emails & Messages**.
+
+For example, enter special arrival instructions for one workshop and leave other fields empty to keep the shared wording. Use supported [email tags](/email-tags/common-tags) and complete a test registration to check the rendered message.
 
 ![Event Messages](event-messages.png "event-messages")
+
+Other tabs can appear for event custom fields, translations, tickets, certificates, badges, and enabled plugins. Configure those only when the event needs them.
+
+## Check the Event Before Accepting Registrations
+
+1. Open your event list and event details page as a visitor. Check the title, category, image, location, dates, descriptions, and displayed price.
+2. Confirm that registration opens and closes at the intended times. If a button is missing, check **Registration Type**, **Registration Access**, opening and cut-off dates, capacity, and whether list registration buttons are enabled in Configuration.
+3. Complete one test booking for each registration type you allow. For a group, confirm the attendee fields, group-size limits, and total. For the cart, check quantities and checkout across events.
+4. For a paid event, use a payment provider's test environment where supported, or test the offline payment workflow. Check the actual total and resulting registration status.
+5. Confirm that the booking appears against the correct event, the expected number of places is used, and the registrant and administrator receive the intended emails and attachments.
+
+Review and remove test registrations as appropriate before opening bookings to visitors. [Quick Setup](/getting-started/quick-setup) provides the wider setup and menu-item walkthrough.

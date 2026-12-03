@@ -33,7 +33,17 @@ To create a basic category:
 3. Set **Access Level** to **Public** if everyone should be able to see the category, and set **Published** to **Yes**.
 4. Click **Save & Close**.
 
-You can leave the optional settings at their defaults and return to them later. The following sections explain each setting.
+You can leave the optional settings at their defaults and return to them later.
+
+## Plan Your Categories
+
+Use categories for the way visitors browse your calendar. For example, create **Training** with **Beginner Workshops** and **Advanced Workshops** as subcategories. Use a [location](/basic-setup/locations) for the venue.
+
+An event has one main **Category** and can have **Additional Categories**. For example, a Joomla workshop can use **Beginner Workshops** as its main category and **Web Development** as an additional category. This is one event with one capacity and one set of registrations, even when visitors find it through either category.
+
+Leave shared payment and message settings empty unless the category needs different values from the rest of the site. For example, set **Notification Emails** to **training@example.com** for a training department, then override it on an individual event only when another team should receive its notifications. Parent categories organize the hierarchy; the shared settings described here come from the event's main category.
+
+The following sections explain the available settings.
 
 ### General Information
 
@@ -120,7 +130,7 @@ See [Multilingual](/advanced-features/multilingual) for the full setup instructi
 
 ## Assign a Category to an Event
 
-After saving the category, go to **Events Booking -> Events** and open the event's add/edit form.
+After saving the category, go to **Events Booking -> Events -> Events** and open the event's add/edit form.
 
 1. In **Category**, select the event's main category. For example, choose **Workshops** for a practical training session.
 2. If the event should also appear in other categories, select them in **Additional Categories**. This field appears when additional category selection is enabled in your site's backend event form settings.
@@ -157,3 +167,12 @@ To apply the same access level to several categories, select their checkboxes an
 Before deleting a category, review its assigned events and subcategories. Update affected events to use another main category or remove the category from **Additional Categories**, as appropriate. Move any subcategories to another parent, or make them top-level categories.
 
 Select the category's checkbox, click **Delete**, and confirm the deletion. Deletion permanently removes the category. It does not delete its events or subcategories, or automatically reassign them to another category.
+
+## Check the Result
+
+1. Assign a future, published event to the category and open the frontend menu item that displays your events.
+2. Browse to the category and confirm that the expected event appears. Check the category image, description, and layout where those are enabled.
+3. If you assigned an additional category, confirm that its listing opens the same event.
+4. If you changed payment methods, tax, or notification recipients, complete a test registration and check the available methods, total, and email delivery.
+
+If the category is missing, check **Published**, **Access Level**, the language on multilingual sites, and any category restrictions in the menu item or module. A published category alone does not create a Joomla menu item.

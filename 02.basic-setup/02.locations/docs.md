@@ -17,6 +17,12 @@ Open **Locations Management** in either of these two ways.
 
 ![Locations Management](locations.png)
 
+## Choose How to Use Locations
+
+Create one location per venue you want to reuse. For example, assign **City Conference Center** to several workshops and put parking instructions and entrance details in the location description. Put an event-specific room number in the event description. Create separate locations for rooms when visitors need to browse events by room or the rooms need different venue details.
+
+A location is optional. For an online event, you can leave **Location** unselected and explain how attendees will join in the event description or confirmation email. Review where you display joining links before adding them to a public description.
+
 ## Add or Edit a Location
 
 Click **New** in the toolbar to create a location, or click an existing location's name to edit it.
@@ -77,7 +83,7 @@ See [Multilingual](/advanced-features/multilingual) for the full setup instructi
 
 ## Assign a Location to an Event
 
-After saving the location, go to **Events Booking -> Events** and open the event's add/edit form.
+After saving the location, go to **Events Booking -> Events -> Events** and open the event's add/edit form.
 
 1. Select the venue in **Location**. This field appears when location selection is enabled in your site's backend event form settings.
 2. Click **Save & Close**.
@@ -103,3 +109,12 @@ Unpublishing removes a location from the location selection list when editing ev
 Before deleting a location, review the events that use it and update their **Location** setting to another venue, or clear the selection if the event no longer needs a location.
 
 Select the location's checkbox, click **Delete**, and confirm the deletion. Deletion permanently removes the location. It does not delete its events or automatically assign them to a replacement venue.
+
+## Check the Result
+
+1. Reopen the saved location and confirm that its address and coordinates were retained.
+2. Assign it to a published event and open that event on the frontend.
+3. Open the venue information or map where your display settings provide it. Check the marker at a useful zoom level, particularly when a venue has several entrances.
+4. If visitors can browse events at the venue, follow that link and confirm the expected events appear.
+
+If the location is missing from the event form, check that it is published and that location selection is enabled under **Configuration -> Backend Submit Event Form**. If a map or address search does not load, check **Map Provider** and, for Google Maps, **Google Map API Key**. Entering an address alone does not guarantee correct coordinates; always check the saved position.
