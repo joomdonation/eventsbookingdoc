@@ -4,29 +4,50 @@ media_order: 'os-paypal.png,open_exchange_rate_app_id.png,os_eb_paypal1.zip,os_e
 visible: true
 ---
 
-On the **Payment Plugins** management screen, open **os_paypal** and configure the following settings:
+The included **os_paypal** plugin uses **PayPal Payments Standard**. Registrants leave your website to pay on PayPal, and PayPal sends an **Instant Payment Notification (IPN)** back to Events Booking to confirm the payment.
+
+## Choose a Test or Live Account
+
+For testing, use a sandbox **business** account to receive payments and a separate sandbox **personal** account as the buyer. Find or create these in **Testing Tools -> Sandbox Accounts** in the [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/). See [PayPal's sandbox account guide](https://developer.paypal.com/sandbox-testing/accounts).
+
+For real payments, use the PayPal account that should receive your event registration payments. Sandbox accounts do not receive real money.
+
+## Configure the Events Booking Plugin
+
+Go to **Components -> Events Booking -> Payment Plugins**, open **os_paypal**, and configure the following settings:
 
 1. **Environment**: Set to **Sandbox** for test payments or **Live** for real payments.
 2. **PayPal Email**: When **Environment** is **Live**, enter the PayPal ID or email address of the account that will receive payments.
 3. **Sandbox PayPal Email**: When **Environment** is **Sandbox**, enter the PayPal ID or email address of your sandbox account.
-4. **Icon**: To display an icon instead of the payment method title, choose an icon from the dropdown.
-5. **Locale**: Enter the PayPal locale, for example `en_US`.
-6. **Payment Processing Fee ($)**: To charge registrants a fixed payment processing fee, enter the amount here.
-7. **Payment Processing Fee (%)**: To charge registrants a payment processing fee calculated as a percentage, enter the percentage here.
-8. **Use Custom Certs**: Leave this set to **No** unless our support team asks you to enable it.
-9. **Enable Log**: Leave this set to **No** unless our support team asks you to enable logging for troubleshooting.
+4. **Locale**: Enter the PayPal locale, for example `en_US`.
+5. **Use Custom Certs**: Leave this set to **No** unless our support team asks you to enable it.
+6. **Enable Log**: Leave this set to **No** unless our support team asks you to enable logging for troubleshooting.
 
 Only the PayPal email field for the selected **Environment** is displayed.
 
-Publish the plugin and save your changes.
+Configure **Icon**, **Payment Processing Fee ($)**, and **Payment Processing Fee (%)** if needed. See [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
+
+Set **Published** to **Yes** and save your changes.
 
 ![PayPal payment plugin configuration](os-paypal.png)
 
+## Check a Payment
+
+1. Set **Environment** to **Sandbox** and enter the seller's email in **Sandbox PayPal Email**.
+2. Register for a paid event on your website and pay using the sandbox buyer account.
+3. Check the transaction in the sandbox seller account and the registration's payment status under **Components -> Events Booking -> Registrants**.
+
+Check any **PayPal Email** overrides on the event and its main category before testing: these override the plugin's account even in Sandbox mode. Use sandbox seller details for the test, then restore the intended live account details before accepting real payments.
+
+Before going live, set **Environment** to **Live** and enter the real receiving account in **PayPal Email**. Check any event or category overrides again.
+
 ## Advanced Settings
+
+The Client ID and Client Secret fields are used for administrator refunds; they are not required for the normal Payments Standard payment redirect.
 
 If you have a PayPal business account, follow [PayPal's instructions for getting a Client ID and Client Secret](https://developer.paypal.com/api/rest/#link-getclientidandclientsecret). Enter these credentials in the **Advanced** tab of the **os_paypal** payment plugin to allow administrators to refund registration payments from the site's administrator area.
 
-Use the credential fields for the **Environment** selected in the **Basic** tab:
+In the PayPal Developer Dashboard, open **Apps & Credentials**, select the matching **Sandbox** or **Live** environment, then open or create a REST API app. Copy its Client ID and Client Secret into the fields for the **Environment** selected in the plugin's **Basic** tab:
 
 | Environment | Client ID Parameter | Client Secret Parameter |
 | --- | --- | --- |
@@ -39,7 +60,9 @@ Only the fields for the selected environment are displayed. Use credentials from
 
 ## Enable PayPal IPN
 
-In some cases, IPN might be disabled in your PayPal account. If you need to enable it, for example at the request of our support team, follow the [PayPal IPN setup instructions](https://developer.paypal.com/docs/api-basics/notifications/ipn/IPNSetup/#setting-up-ipn-notifications-on-paypal). When PayPal asks for the IPN URL, enter your site's URL, for example `https://domain.com/index.php`. Replace `https://domain.com` with your site's URL.
+Events Booking supplies its payment-specific notification URL to PayPal automatically. Payment confirmation depends on PayPal reaching this URL; the registrant returning to your site is not a substitute for IPN.
+
+In some cases, IPN might be disabled in your PayPal account. If you need to enable it, for example at the request of our support team, follow the [PayPal IPN setup instructions](https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/). When PayPal asks for the IPN URL, enter your site's URL, for example `https://domain.com/index.php`. Replace `https://domain.com` with your site's URL.
 
 ## IPN Troubleshooting Instructions
 
@@ -61,7 +84,7 @@ After troubleshooting, set **Enable Log** back to **No** and save your changes.
 
 ## Use PayPal with an Unsupported Currency
 
-PayPal supports only the currencies on its [supported currencies list](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/). If your site uses a currency that PayPal does not support, Events Booking needs to convert the payment amount to USD before sending it to PayPal. Events Booking uses [Open Exchange Rates](https://openexchangerates.org/) for this conversion. To use the service:
+Check that PayPal can accept your chosen currency using its [supported currencies list](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/). If the currency is not in the plugin's supported currency list, Events Booking converts the payment amount to USD before sending it to PayPal. Events Booking uses [Open Exchange Rates](https://openexchangerates.org/) for this conversion. To use the service:
 
 1. [Register for a free Open Exchange Rates account](https://openexchangerates.org/signup/free).
 2. Check your email for the APP ID, or log in and open the [App IDs page](https://openexchangerates.org/account/app-ids). Enter the APP ID in the **Open Exchange Rate APP ID** setting in Events Booking.
@@ -70,9 +93,11 @@ PayPal supports only the currencies on its [supported currencies list](https://d
 
 ## Extra PayPal Payment Plugins
 
-You may need multiple PayPal payment plugins on your site, for example to charge a different payment processing fee for each plugin. Download and install the additional PayPal payment plugins below as needed.
+You may need multiple PayPal methods, for example to use different payment processing fees. On versions with the **Duplicate** toolbar button, you can [duplicate the existing plugin](/basic-setup/payment-plugins#duplicate-a-payment-plugin) and configure the copy.
 
-If you only need to use a different PayPal account for each event, you do not need these additional PayPal payment plugins. Edit the event, open the **Advanced Settings** tab, and enter the PayPal account that should receive payments for that event.
+If you only need to use a different PayPal account for each event, you do not need these additional PayPal payment plugins. Edit the event, open the **Advanced Settings** tab, and enter the receiving account in **PayPal Email**. The event email takes precedence over its main category's **PayPal Email**, which takes precedence over the plugin setting.
+
+The additional plugin packages below remain available if you need to install a separate plugin:
 
 - [os_eb_paypal1.zip](os_eb_paypal1.zip)
 - [os_eb_paypal2.zip](os_eb_paypal2.zip)

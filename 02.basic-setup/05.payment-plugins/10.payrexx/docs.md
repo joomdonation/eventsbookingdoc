@@ -7,7 +7,7 @@ media_order: payrexx-webhook.png
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking -> Payment Plugins** and install **os_eb_payrexx.zip**. See [Install Payment Plugin](https://eventbookingdoc.joomservices.com/basic-setup/payment-plugins#install-new-payment-plugin) for the steps.
+After purchasing the plugin, go to **Events Booking -> Payment Plugins** and install **os_eb_payrexx.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
 
 ## Configuration
 
@@ -16,7 +16,7 @@ After purchasing the plugin, go to **Events Booking -> Payment Plugins** and ins
     - **Instance Name**: This is part of the URL you use to access Payrexx. For example, if the URL is `https://joomdonation.payrexx.com`, the **Instance Name** is **joomdonation**.
     - **API Key**: Log in to Payrexx and go to **Integrations -> API & Plugins** to get your API key.
 
-2. Go to **Integrations -> Webhooks** and create a webhook with the following settings.
+2. Go to **Integrations -> Webhooks** and create a webhook with the following settings:
 
     - **Webhook URL**: Enter the following URL, replacing `https://domain.com/` with your site's URL:
 

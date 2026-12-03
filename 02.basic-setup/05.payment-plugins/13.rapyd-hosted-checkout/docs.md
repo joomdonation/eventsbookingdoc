@@ -7,9 +7,9 @@ media_order: 'rapd_webhook.png,rapyd_creds.png'
 
 ## Installation
 
-After purchasing the plugin, you will receive a ZIP file called **os_osm_rapyd.zip**.
+After purchasing the plugin, you will receive a ZIP file called **os_eb_rapyd.zip**.
 
-Go to **Events Booking -> Payment Plugins** and install **os_osm_rapyd.zip**. See [Install Payment Plugin](https://docs.joomdonation.com/eventsbooking/basic-setup/payment-plugins#install-new-payment-plugin) for installation instructions.
+Go to **Events Booking -> Payment Plugins** and install **os_eb_rapyd.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
 
 ## Configuration
 
@@ -17,10 +17,10 @@ Go to **Events Booking -> Payment Plugins** and install **os_osm_rapyd.zip**. Se
 
     ![Rapyd API credentials](rapyd_creds.png "Rapyd API credentials")
 
-2. In the Developer menu, open Webhooks and create a webhook using the following URL.
+2. In the Developer menu, open **Webhooks** and create a webhook using the following URL:
 
     ```text
-    https://domain.com/index.php?option=com_osmembership&task=payment_confirm&payment_method=os_rapyd
+    https://domain.com/index.php?option=com_eventbooking&task=payment_confirm&payment_method=os_rapyd
     ```
 
     Replace `https://domain.com` with your site's URL.

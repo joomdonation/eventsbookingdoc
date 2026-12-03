@@ -6,7 +6,7 @@ media_order: signing_secret.png
 
 ## Installation
 
-Extract **os_eb_stripecheckout_unzip_first.zip** to get **os_eb_stripecheckout.zip**. Go to **Events Booking -> Payment Plugins** to install the plugin. See [**Install Payment Plugin**](/basic-setup/payment-plugins#install-new-payment-plugin) for the steps.
+Extract **os_eb_stripecheckout_unzip_first.zip** to get **os_eb_stripecheckout.zip**. Go to **Events Booking -> Payment Plugins** to install the plugin. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
 
 ## Configuration
 
