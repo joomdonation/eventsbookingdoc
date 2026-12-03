@@ -55,7 +55,7 @@ If you charge tax, review these settings before entering event prices:
 - **Show Price Including Tax**, under **Registration Settings**, controls whether event list and detail pages display tax-inclusive prices.
 - **Setup Price** specifies whether the prices you enter are **Without tax** or **Tax Already Included**. This field appears when **Show Price Including Tax** is enabled.
 
-For example, a price entered as 100 with a 10% tax rate produces a total of 110 when entered without tax. If 100 already includes tax, select **Tax Already Included** so tax is not added again. See [Tax Rules](/basic-setup/tax-rules) and [EU Tax Rules](/basic-setup/eu-tax-rules) for the appropriate setup.
+For example, a price entered as 100 with a 10% tax rate produces a total of 110 when entered without tax. If 100 already includes tax, select **Tax Already Included** so tax is not added again. See [Tax](/basic-setup/tax-rules) for Simple Tax, Tax Rules, and EU VAT setup.
 
 ## General
 

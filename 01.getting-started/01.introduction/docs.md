@@ -40,7 +40,7 @@ Start with a simple event, then configure the features your site needs:
 
 - **Registration forms:** collect additional attendee information with [custom fields](/basic-setup/custom-fields).
 - **Optional extras and flexible fees:** use [custom fee fields](/basic-setup/custom-fields/custom-fee-fields) to adjust the registration fee based on what registrants select or enter. For example, offer an optional lunch for $15 or an additional workshop for $30, and add the selected extras to the event price.
-- **Pricing and payments:** configure [payment methods](/basic-setup/payment-plugins), [coupons](/basic-setup/coupons), [tax rules](/basic-setup/tax-rules), and [deposits](/basic-setup/deposit-payment).
+- **Pricing and payments:** configure [payment methods](/basic-setup/payment-plugins), [coupons](/basic-setup/coupons), [tax](/basic-setup/tax-rules), and [deposits](/basic-setup/deposit-payment).
 - **Communication:** customize [emails and messages](/basic-setup/emails-messages) and set up [event reminders](/basic-setup/auto-reminder).
 - **Event administration:** manage [registrants](/registrants-management), offer a [waiting list](/basic-setup/waiting-list), and configure [PDF tickets](/advanced-features/tickets-pdf) and [check-in](/advanced-features/check-in-registrants).
 - **Event display:** choose from the event lists and calendars described in [Frontend Items](/frontend-items), or display events using [modules](/modules).

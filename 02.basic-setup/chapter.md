@@ -16,8 +16,7 @@ Configure the categories, locations, and events you need to start accepting regi
 - [Events](/basic-setup/events)
 - [Custom Fields](/basic-setup/custom-fields) — Choose what information to collect on registration forms.
 - [Payment Plugins](/basic-setup/payment-plugins)
-- [Tax Rules](/basic-setup/tax-rules) — Set event tax rates or define tax rules.
-- [EU Tax Rules](/basic-setup/eu-tax-rules) — Set up the extension’s EU VAT options.
+- [Tax](/basic-setup/tax-rules) - Choose Simple Tax or Tax Rules, configure EU VAT, and set prices with or without tax.
 - [Coupons](/basic-setup/coupons)
 - [Discount Bundle](/basic-setup/discount-bundles) — Offer a discount to users who register for all events in a bundle.
 - [Emails & Messages](/basic-setup/emails-messages) — Customize notification emails and messages.

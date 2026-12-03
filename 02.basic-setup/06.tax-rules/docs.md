@@ -1,81 +1,166 @@
 ---
-title: 'Tax Rules'
-media_order: 'tax-rules.png,tax-rule.png'
+title: Tax
+media_order: 'tax-rules.png,tax-rule.png,eu-tax-rules.png'
 published: true
 ---
 
-Events Booking offers two ways to set tax rates for events.
+Events Booking can calculate tax on event registrations using a rate entered directly on an event or a set of tax rules. Choose the method that matches how you charge tax, then decide whether your event prices include tax.
 
-## Simple Tax Rate Option
-Use this option to set the tax rate for an event or category directly. In **Events Booking** -> **Configuration**, set **Activate Simple Tax** to **Yes**. Events Booking applies tax as follows.
+## Choose a Tax Method
 
-- If the event tax rate is greater than 0, Events Booking uses it to calculate tax on registrations for that event.
-- To apply the same rate to all events in a category, set Tax Rate on the category. You can set a different rate on an individual event. The event rate takes precedence over the category rate.
+The **Activate Simple Tax** option in **Components -> Events Booking -> Configuration**, under **General -> General Settings**, selects the method for the whole site.
+
+| Your requirement | Recommended setup |
+| ------ | ----------- |
+| Enter a rate directly on each event, or share a rate across a category. | Set **Activate Simple Tax** to **Yes** and use [Simple Tax](#simple-tax). |
+| Maintain one rate for the whole site, or choose rates by event, category, registrant country, or state. | Set **Activate Simple Tax** to **No** and use [Tax Rules](#tax-rules). |
+| Use the extension's country and VAT-number-based EU setup. | Set **Activate Simple Tax** to **No** and follow [EU VAT Setup](#eu-vat-setup). This uses Tax Rules too. |
+
+These methods are alternatives. When Simple Tax is active, Events Booking uses the event/category rate instead of the Tax Rules list. When Simple Tax is inactive, the Tax Rules list supplies the rate.
+
+Enter percentages as numbers: for example, enter **10** for 10%.
+
+## Simple Tax
+
+Use Simple Tax when the rate depends on the event rather than the registrant's country, state, or VAT number.
+
+1. Open **Components -> Events Booking -> Configuration**.
+2. Under **General -> General Settings**, set **Activate Simple Tax** to **Yes** and save.
+3. Open **Events**, edit an event, and enter **Tax Rate** on its **General** tab.
+4. Save the event and check the tax shown on its registration form.
+
+To share a rate across several events, edit their main category under **Setup -> Categories** and enter its **Tax Rate** instead.
+
+Events Booking uses the event's rate when it is **greater than 0**. Otherwise, it uses the main category's rate. Additional categories do not supply the rate.
+
+For example, with a category rate of **10** and an event rate of **15**, registrations for that event use 15%. With an event rate of **0**, they use the category's 10%. **Setting an event's rate to 0 does not make it tax-free if its main category has a positive rate.**
+
+For an event with no tax, both the event rate and its main category's rate must be 0. If you need a shared rate with specific tax-free exceptions, Tax Rules can be easier to maintain.
 
 ## Tax Rules
-You can use this tax rules to replace the Simple Tax option above if:
 
-1. You have a single tax rate applied for all events in your system. In this case, instead of having to enter tax rate for each event (or at least each category), you can just set up a tax rule, max simpler and faster.
-2. Tax rates depend on the registrant’s country or state. Use Tax Rules to configure those rates.
+Use Tax Rules to maintain rates centrally, or to select a rate using the registrant's address. First set **Activate Simple Tax** to **No** in Configuration and save.
 
-To use Tax Rules, set **Activate Simple Tax** to **No**, then configure the rules as described below.
+Open **Components -> Events Booking -> Tax Rules**, or select **Setup -> Tax Rules** from an Events Booking page.
 
-Open the **Tax Rules** management page in either of these two ways.
+![Tax Rules management](tax-rules.png)
 
-1. Go to **Components** -> **Events Booking** -> **Tax Rules**.
-2. On any page in Events Booking, access to **Setup** -> **Tax Rules**.
+### Create a Tax Rule
 
-![Tax Rules Management](tax-rules.png)
+1. Click **New** in the toolbar.
+2. Choose the rule's scope using **Category** or **Event**. For a category rule, leave **Event** set to **All**. For an event rule, leave **Category** set to **All**.
+3. Select **Country** and **State**, or leave them set to **All** for a general rule.
+4. Enter **Tax Rate** and set **Published** to **Yes**.
+5. Click **Save & Close**.
 
-## Add New Tax Rule
-On the Tax Rules Management screen, click New in the toolbar to open the form below.
-
-![Add New Tax Rule](tax-rule.png)
+![Tax Rule form](tax-rule.png)
 
 | Property | Description |
 | ------ | ----------- |
-| Category   | Select the category, or select ALL Categories to apply the rule to every category. |
-| Event   | Select the event, or select ALL Events to apply the rule to every event. |
-| Country   | Select the country or **ALL**. |
-| State   | Select the state or **N/A**. |
-| Tax rate   | Enter the tax rate. Enter 0 to apply no tax. |
-| VIES Reg   | This field is available only if you are based in an EU country. Set it to Yes to apply the rule to registrants with a valid EU VAT number, or No to apply it to registrants without one. |
+| Category | Choose the event's main category, or **All**. A rule for a category does not automatically cover its subcategories. |
+| Event | Choose one event, or **All**. |
+| Country | Choose the registrant's country, or **All**. This refers to the country on the registration form, rather than the event location. |
+| State | Choose the registrant's state, or **All** to apply across the country. Select the country that corresponds to the state. The state selector includes states for the United States, Canada, India, and Spain. |
+| Tax Rate | Enter the percentage to charge. A matching rule with rate **0** applies no tax. |
+| VIES Reg | Appears when **Default Country** is a supported EU country and **VAT Number Field** is configured. For the all-category/all-event EU rules, **Yes** selects registrations with a validated VAT number; **No** selects those without one. See [EU VAT Setup](#eu-vat-setup). |
+| Published | Only published rules participate in tax calculations. |
 
-## How Events Booking determine a tax rule for a registration
+### How a Rule Is Selected
 
-When registrants register for an event, Events Booking will try to find the best match tax rule to use for the registration with the following priority:
-1. **Base on event**:
-* If **there is a tax rule for the current event, the tax rule will be used** to get tax rate.
-* If **there is a tax rule for the main category of the event, the tax rule will be used** to get tax rate.
-* If **there are no specific rules for the current event, and it's main category, the tax rules which are setup for all events** will be used 
-2. **Base on country**:
-* If **there are tax rules for the country which registrants select on registration form, these tax rules will be used** to get tax rate.
-* If **there is no rule for the country which registrants select on registration form, the tax rules which are setup for ALL COUNTRIES will be used** to get tax rate.
-3. **Base on state**: In some country like US, Canada, Spain... you might have to set up tax rate based on the state registrants select on registration form:
-* If **there are tax rules for that specific state, these tax rules will be used** to get tax rate
-* If **there are no tax rules for that specific state, these tax rules which are setup for the country will be used** to get tax rate.
-* If **there are no tax rules for that specific state and country, these tax rules which are setup for ALL COUNTRIES will be used** to get tax rate.
+Events Booking selects one matching rate; it does not add matching rules together.
 
-## Common Tax Rules setup
-1. If you want to disable tax, please unpublish (or remove) all tax rules.
-2. To apply the same tax rate to every event, create a rule with **Category** set to **All**, **Event** set to **ALL**, **country** set to **ALL**, and **State** set to **N/A**. Enter the tax rate.
-3. To apply a different rate to each category, create one rule for each category.
-4. To apply one rate to all events and a different rate to a specific event, create these two rules.
-* One tax rule has **Category** set to **ALL**, **Event** set to **ALL**.
-* One tax rule has the **Event** set to the **specific event** you want.
-5. To apply one rate to all countries and a different rate to a specific country, create these two rules.
-* One tax rule has **Country** set to **ALL**.
-* One tax rule has the **Country** set to the **specific country** you want.
-6. To apply one rate to all states in your country and a different rate to a specific state, create these two rules.
-* One tax rule has country set to your country and has state set to N/A
-* One tax rule has country set to your country and has state set to the specific state you want
+**If there is only one published rule, its rate is used for all events and registrants.** To restrict a rate to a particular event, category, or country, create a general fallback rule as well, even when that fallback has a rate of 0.
 
-## EU Tax Rules Builder
+With multiple published rules, Events Booking checks these groups in order:
 
-If you are from an EU country and need to follow EU Tax Rules, there will be many tax rules need to be created. However, don't worry, we have a tool to help you. Follow the steps below and you will have the tax rules setup and works property in Events Booking and it is conform with EU Tax Rules:
-1. Go to Events Booking -> Configuration, make sure you set **Default Country** config option to your country.
-2. Go to Events Booking -> Custom Fields and create and publish a text field for registrants to enter their EU VAT number.
-3. Go to Events Booking -> Configuration, look at **EU Tax Rules** tab, set **VAT Number Field** config option to the custom field that you set up in step #2 above
-4. Open this URL to create the tax rules. Replace **https://domain.com/administrator** with your site’s administrator URL.
+1. Rules for the event.
+2. Rules for the event's main category.
+3. General rules with both **Category** and **Event** set to **All**.
 
-**https://domain.com/administrator/index.php?option=com_eventbooking&task=tool.build_eu_tax_rules**
+Within each group, it looks for a matching country and state first, then a matching country with **State** set to **All**, then a rule for **All** countries. If the group has no match, it continues to the next group. If no rule matches, the rate is 0.
+
+An event rule for **All** countries therefore takes priority over a general rule for a specific country. Avoid duplicate rules with the same scope, country, state, and VAT status.
+
+For country-based rules, publish the core **country** registration field and make it required. For state-based rules, also publish and require the core **state** field. Check their assignment to the events and registration forms you use. If no country is supplied, tax calculations use **Default Country** from Configuration; an omitted state cannot match a specific-state rule.
+
+### Common Setups
+
+The following examples assume the EU VAT setup is not in use. Leave unspecified selectors set to **All** and publish each rule.
+
+| Requirement | Rules to create |
+| ------ | ----------- |
+| One rate for the entire site | One general rule with the required rate. |
+| One rate per category | A rule for each main category, plus a general fallback rule. |
+| A general rate with a different rate for one event | A general rule and an event-specific rule. Use rate **0** on the event rule for a tax-free exception. |
+| A rate for one country only | A country-specific rule and a general rule with rate **0**. |
+| A country rate with a different rate for one state | A rule for the country with **State** set to **All**, plus a rule for that country and the specific state. Add a general fallback for other countries if needed. |
+
+To turn off tax in Tax Rules mode, unpublish all tax rules. In Simple Tax mode, set the event and main-category rates to 0 instead.
+
+## Prices With or Without Tax
+
+In **Configuration -> General -> Registration Settings**, review these settings before entering prices:
+
+| Setting | Purpose |
+| ------ | ----------- |
+| Show Price Including Tax | Controls tax-inclusive price display on event list and detail pages. Enable it if visitors should see prices including tax before opening the registration form. |
+| Setup Price | Tells Events Booking whether the prices you enter are **Without tax** or **Tax Already Included**. This selector appears when **Show Price Including Tax** is set to **Yes**. |
+
+With **Without tax**, tax is added to the registration price. For example, a price of **100** at **20%** tax gives **20** tax and **120** payable, before discounts or other charges.
+
+With **Tax Already Included**, Events Booking extracts the tax from the entered price. For example, a price of **120** at **20%** tax contains **100** before tax and **20** tax; the payable amount remains **120**, before discounts or other charges.
+
+Tax-inclusive price entry still requires a tax rate. For country-based rules, the final rate depends on the registration details, so the price shown before those details are entered may differ from the final registration calculation. Check the registration form totals as well as the event listing.
+
+## EU VAT Setup
+
+Use this section when you need the extension's built-in country and VAT-number-based setup. The builder creates a starting set of Tax Rules using the country information and rates bundled with your installed version. Review the generated rates and confirm that this setup matches the tax treatment required for your events before accepting registrations.
+
+### Configure the Registration Fields
+
+1. Under **Setup -> Custom Fields**, publish the core **country** field, make it required, and ensure it appears on the registration forms you use.
+2. Create and publish a **Text** custom field for the VAT number. Leave it optional so registrants without a VAT number can register. Assign it to the relevant events and registration forms.
+3. Open **Configuration -> General -> General Settings**. Set **Activate Simple Tax** to **No** and set **Default Country** to your business's home country, which must be a country supported by the EU VAT setup.
+4. Open the **EU Tax Rules** tab and configure the following options.
+5. Save the configuration before running the builder.
+
+| Setting | Description |
+| ------ | ----------- |
+| EU VAT Number Validation Provider | Choose **European Union Webservice** or **vatcomply.com API**. Events Booking uses the selected service to validate entered VAT numbers. |
+| VAT Number Field | Select the Text custom field created for the VAT number. |
+| Hide VAT Number Field For Home Country | Set to **Yes** to hide the VAT field for home-country registrants. The builder creates home-country rules that charge the home-country rate with or without a validated VAT number. |
+
+![EU Tax Rules configuration](eu-tax-rules.png)
+
+### Generate and Review the Rules
+
+**The EU Tax Rules builder deletes all existing tax rules and replaces them with its generated rules.** Back up existing rules before running it. Running it again also removes any adjustments made to the previous set.
+
+While logged in to your Joomla administrator, open the following URL. Replace **https://example.com/administrator** with your site's administrator URL, including any subfolder.
+
+```text
+https://example.com/administrator/index.php?option=com_eventbooking&task=tool.build_eu_tax_rules
+```
+
+You will return to the **Tax Rules** list. Review the generated countries, rates, and **VIES Reg** values. The builder uses bundled rates; it does not fetch current rates from a tax authority.
+
+With the generated rules unchanged, the intended registration behavior is:
+
+| Registrant | Result |
+| ------ | ----------- |
+| Home country, with or without a validated VAT number | The generated home-country rate applies. |
+| Another country included in the builder, without a VAT number | That country's generated rate applies. |
+| Another country included in the builder, with a successfully validated VAT number | No tax applies. |
+| A country with no generated rule | No tax applies. |
+
+An entered VAT number must pass validation to qualify for the validated-number treatment. A number that cannot be validated does not receive that treatment.
+
+Keep the generated rules at **All** categories and **All** events for this setup. Event- or category-specific rules take priority and can change the VAT-based result. If you need exceptions, test them with both VAT-registered and non-VAT-registered customers.
+
+## Check Your Setup
+
+Before opening registrations, check a registration with a known price and confirm its tax rate, tax amount, and payable total. Include discounts or additional fees if you use them.
+
+For Tax Rules, also check an event using the general fallback and any event/category overrides. For address-based tax, test different countries and states. For EU VAT, test home-country registration, another supported country with and without a valid VAT number, and a country without a rule.
+
+If you use group registration or the shopping cart, repeat the relevant checks through those forms. Confirm that the required country, state, and VAT fields appear there too.
