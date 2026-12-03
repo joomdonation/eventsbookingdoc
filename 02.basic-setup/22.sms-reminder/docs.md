@@ -3,98 +3,87 @@ title: 'SMS Reminders'
 media_order: 'plug_eventbookingsms_nexmo.zip,plug_eventbookingsms_twilio.zip,sms-reminder-settings.png,eventsbooking-sms-reminder-plugin.png'
 ---
 
-**Events Booking** can send **SMS Reminders** to registrants a set number of days before or after an event starts. It can also send administrators a text message when someone registers.
+SMS integration can send event reminders to registrants and notify administrators about new registrations. You need both a sending process and a configured SMS gateway account/plugin. Enabling the reminder process alone does not provide an SMS service.
 
-## Configure events to allow sending SMS Reminders
-You can configure up to three SMS reminders per event. When adding or editing an event, use the following settings.
+Email and SMS reminders share the event's reminder timing settings, but have separate messages and sending processes. See [Email Reminders](/basic-setup/auto-reminder) if you also want email delivery.
 
-**Send First Reminder**
-**Send Second Reminder**
-**Send Third Reminder**
-**Enable SMS**
+## Configure the Event and Phone Fields
 
-For each reminder, enter the number of days and choose whether to send it before or after the event starts. Leave the value blank or enter 0 to disable that reminder.
+1. Go to **Components -> Events Booking -> Events** and edit the event.
+2. On **Basic Information**, configure **Send First Reminder** and **Send Second Reminder** with an interval, **Days** or **Hours**, and **Before** or **After** the event starts. Leave an unused reminder empty or 0.
+3. Set **Enable SMS** to **Yes** and save. This field appears when the SMS system plugin is enabled or an SMS reminder scheduled task is available.
+4. Check the core **Phone** field under **Setup -> Custom Fields**. Publish it on the appropriate forms and collect usable phone numbers, including the country prefix required by your gateway.
 
-- Set **Enable SMS** to **Yes** to send SMS reminders for this event.
-- **Send First Reminder**, **Send Second Reminder**, and **Send Third Reminder** apply to both SMS and email reminders.
+![Event SMS settings](sms-reminder-settings.png)
 
-![sms-reminder-settings](sms-reminder-settings.png "sms-reminder-settings")
+For group member reminders, collect a phone number for each member. Shopping cart checkout uses the shared registration contact details; it does not collect separate contact details for every attendee.
 
-## Configure SMS Reminder Messages
-Events Booking creates default SMS reminders during installation. To edit the messages, go to **Events Booking** -> **Setup** -> **Emails & Messages** and find the following items.
+<a id="configure-sms-reminder-messages"></a>
 
-*  **New Registration SMS**
-*  **First Reminder SMS**
-*  **Second Reminder SMS**
-*  **Third Reminder SMS**
+## Write SMS Messages
 
-You can use the following tags in the SMS messages.
-- [EVENT_DATE]
-- [EVENT_END_DATE]
-- [EVENT_ID]
-- [EVENT_TITLE]
-- [LOCATION_NAME]
-- [LOCATION_ADDRESS]
-- [FIRST_NAME]
-- [LAST_NAME]
-- [ORGANIZATION]
-- [ADDRESS]
-- [ADDRESS2]
-- [CITY]
-- [STATE]
-- [COUNTRY]
-- [PHONE]
-- [FAX]
-- [EMAIL]
-- [COMMENT]
+Under **Setup -> Emails & Messages**, edit **New Registration SMS**, **First Reminder SMS**, and **Second Reminder SMS**. Keep the messages concise and use plain text.
 
-## Publish and configure System - Events Booking SMS plugin
+Supported event tags include `[EVENT_DATE]`, `[EVENT_END_DATE]`, `[EVENT_ID]`, `[EVENT_TITLE]`, `[LOCATION_NAME]`, and `[LOCATION_ADDRESS]`.
 
-Go to Extensions -> Plugins and publish **System - Events Booking SMS**. The plugin checks for SMS reminders to send every 20 minutes. Adjust the following settings as needed.
+Registrant tags include `[FIRST_NAME]`, `[LAST_NAME]`, `[ORGANIZATION]`, `[ADDRESS]`, `[ADDRESS2]`, `[CITY]`, `[STATE]`, `[COUNTRY]`, `[PHONE]`, `[FAX]`, `[EMAIL]`, and `[COMMENT]`.
 
-- **Administrator Phone Numbers**: Enter the phone numbers that should receive an SMS when someone registers for an event. Separate multiple numbers with commas.
-- **Number Registrants**: How many registrants the system should send reminder each time the plugin runs. You should not set it to a high value to avoid timeout during sending emails (or reach the mail limit your hosting allow to be sent each hour). Default value is 15, should be enough.
-- **Time  Ranges**: The plugin checks for SMS reminders every 20 minutes, so messages could go out at any time of day. Set the time ranges during which it can send reminders.
-- **Send To Group Billing**: Set to Yes to send a reminder to the person who made the group registration.
-- **Send To Group Members**: Set to Yes to send reminders to individual group members.
-- **Send To Unpublished Events**: Set to Yes to send SMS reminders even if the event is unpublished. For example, you might automatically unpublish events when they reach capacity.
+Use a real test booking to check replaced values and the received text. Email-only tags and HTML formatting should not be assumed to work in SMS.
 
-![eventsbooking-sms-reminder-plugin](eventsbooking-sms-reminder-plugin.png "eventsbooking-sms-reminder-plugin")
+<a id="publish-and-configure-sms-plugin"></a>
 
-## Publish And Configure SMS Plugin
-To send SMS reminders, configure one of the supported SMS gateways.
+## Configure One Gateway Plugin
 
-- Clickatel [https://www.clickatell.com/](https://www.clickatell.com/)
-- Clockwork [https://www.clockworksms.com/](https://www.clockworksms.com/)
-- Textlocal [https://www.textlocal.com/](https://www.textlocal.com/)
-- Nexmo (now Vonage) [https://www.vonage.com/](https://www.vonage.com/)
-- Twilio [https://www.twilio.com//](https://www.twilio.com/)
+Go to **System -> Plugins**, configure the gateway you use, and enable it. Gateway plugins send to the same supplied recipient batch, so enable only the intended gateway for a given sending process.
 
-Go to Extensions -> Plugins, open the plugin for your gateway, enter the required settings, and enable the plugin.
+| Plugin | Main settings in the supplied plugin |
+| --- | --- |
+| Events Booking SMS - Clickatell | **API Token**, **Sender ID**, **Default Prefix**. |
+| Events Booking SMS - Clockwork | **API Key**, **Default Prefix**. |
+| Events Booking SMS - Textlocal | **API Key**, **Sender**, **Default Prefix**. |
+| Events Booking SMS - Nexmo | **API Key**, **API Secret**, **Brand Name** in the separate download. |
+| Events Booking SMS - Twilio | **Account SID**, **Auth Token**, **From Phone Number** in the separate download. |
 
-- **Events Booking SMS - Clickatell**
-- **Events Booking SMS - Clockwork**
-- **Events Booking SMS - Nexmo**
-- **Events Booking SMS - Textlocal**
-- **Events Booking SMS - Twilio**
+The Nexmo and Twilio packages are retained here as separate downloads:
 
-The **Events Booking SMS - Nexmo** and **Events Booking SMS - Twilio** plugins are large, so they are available as separate downloads. To use either plugin, download it below and install it manually.
+- [plug_eventbookingsms_nexmo.zip](plug_eventbookingsms_nexmo.zip)
+- [plug_eventbookingsms_twilio.zip](plug_eventbookingsms_twilio.zip)
 
-[plug_eventbookingsms_nexmo.zip](plug_eventbookingsms_nexmo.zip)
+Install the package through Joomla's extension installer before configuring it. Check that the package supports your Joomla/PHP version and the provider account you intend to use. The downloads use older provider libraries; their presence here is not a current compatibility guarantee.
 
-[plug_eventbookingsms_twilio.zip](plug_eventbookingsms_twilio.zip)
+For provider account and sender requirements, consult the current [Vonage SMS documentation](https://developer.vonage.com/en/messaging/sms/overview) or [Twilio getting started guide](https://www.twilio.com/docs/usage/tutorials/how-to-use-your-free-trial-account). Follow the corresponding provider's current documentation for other gateways. Check account credit, permitted destinations, and sender requirements before testing delivery.
 
+## Choose a Reminder Sending Process
 
-## Use Cronjob To Send SMS Reminders
-By default, Events Booking uses a system plugin to trigger sending reminder emails. It's easy to setup (just need to publish the **Events Booking - Reminder** plugin), however, it also has some downside:
+You can configure Joomla's [Send SMS Reminders](/scheduled-tasks/send-sms-reminders) task, or enable **System - Events Booking SMS** under **System -> Plugins**. Choose one reminder trigger and configure its schedule and recipient filters.
 
-- A visit to your site triggers the reminder process.
-- Reminders go out when someone visits your site. You cannot use this method to send reminders at a fixed time such as midnight every day.
+For the system plugin, review:
 
-To send reminders on a schedule, such as every day at 3 p.m., set up a cron job.
+- **Cache Time (Minutes):** minimum interval between traffic-triggered checks; defaults to **20**. Checks require site activity.
+- **Number Registrants:** batch size per reminder; defaults to **15**. Allow enough runs to reach everyone.
+- **Send to group billing** and **Send to group members:** both default to **Yes**. Choose your recipients and ensure their phone numbers are collected.
+- **Send to unpublished events:** defaults to **No**.
+- **Only send to paid registrants:** with **Yes**, only **Paid** registrations qualify. With **No**, pending offline registrations can also qualify. Waiting list entries and cancelled bookings are excluded.
+- **Time Ranges:** optional whole-hour windows in Joomla's website time zone, for example `8,10;14,18`. Commas separate the start/end hours; semicolons separate ranges. The ending hour is included.
 
-1. Go to Extensions -> Plugins and open **System - Events Booking SMS**.
-2. Find the parameter **Trigger Reminder Code**, set it to a secret string you want, for example **runsmsreminder**.
-3. Set up a cron job to request https://domain.com/index.php?trigger_reminder_code=runsmsreminder . Replace https://domain.com/ with your site’s URL and **runsmsreminder** with the value you entered in Trigger Reminder Code.
+![SMS system plugin settings](eventsbooking-sms-reminder-plugin.png)
 
-Your server now checks for reminders at the time you set in the cron job.
+## New Registration Notifications to Administrators
+
+In **System - Events Booking SMS**, enter comma-separated **Administrator Phone Numbers** and configure **New Registration SMS**. The event must have **Enable SMS** enabled. These notifications use registration/payment workflow hooks; they are separate from the scheduled attendee reminders.
+
+The system plugin is needed for these administrator notifications even if a scheduled task sends your attendee reminders.
+
+## Trigger the System Plugin with Cron
+
+For regular checks without relying on site visits, enter a private value in **Trigger Reminder Code (Leave empty unless you are using cron job to send reminder)** and have your hosting scheduler request:
+
+```text
+https://domain.com/index.php?trigger_reminder_code=YOUR_SMS_SECRET
+```
+
+Replace the domain, include any Joomla subfolder, and use the exact secret configured in the SMS plugin. Keep the plugin enabled. Ordinary visits no longer trigger its reminder processing after a code is set. Use different secrets for email and SMS if both system plugins are enabled and should run separately.
+
+## Check Delivery
+
+Create a test registration whose reminder is due, run the selected process, and inspect both the received SMS and the provider's delivery/error records. Check phone formatting, credentials, sender permissions, credit, event timing, registration status, and recipient filters if nothing arrives. A successful process run alone does not prove delivery to the handset.

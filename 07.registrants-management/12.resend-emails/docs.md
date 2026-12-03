@@ -3,12 +3,16 @@ title: 'Resend Emails'
 media_order: resend-email-button.png
 ---
 
-If a registrant missed the confirmation email or you updated their registration details, you can resend the email.
+If a registrant missed the confirmation email, or you updated their registration, you can send it again.
 
-1. Access to Registrants Management screen.
-2. Select the checkboxes next to the registrants who should receive the email again.
-3. Press **Actions -> Resend Email** button in the toolbar to resend the confirmation email.
-
-Events Booking resends the confirmation email to the registrants and the notification email to the administrator.
+1. Open the Registrants Management screen.
+2. Select the checkboxes of the registrations.
+3. Click **Actions -> Resend Email** in the toolbar.
 
 ![resend-email-button](resend-email-button.png "resend-email-button")
+
+## What Is Sent
+
+- For a normal registration, the registration emails are sent again. The **Send Notification Emails** setting (global or in the event) decides whether the registrant, the administrator, both, or nobody receives them.
+- For a **Waiting List** registration, the waiting list email is sent.
+- For a **group member** record, only the group member email is sent to that member.

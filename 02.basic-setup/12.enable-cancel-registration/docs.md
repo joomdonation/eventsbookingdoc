@@ -3,21 +3,38 @@ title: 'Enable Cancel Registration'
 media_order: 'cancel_registrationpng.png,event-enable-cancel-registration.png'
 ---
 
-You can let registrants cancel their own registrations after signing up for an event.
+Allow self-service cancellation when customers should be able to withdraw from an event before a deadline. Cancelling a registration is different from [cancelling the event itself](/basic-setup/events/cancel-event).
 
-## Setup event to allow cancel registration
-1. Edit the event and set **Enable Cancel Registration** to **Yes**.
-2. Set **Cancel Before Date** to the cancellation deadline. If you leave it blank, Events Booking uses the event date so registrants can cancel until the event starts.
+## Allow Cancellation for an Event
 
-![event-enable-cancel-registration](event-enable-cancel-registration.png "event-enable-cancel-registration")
+1. Go to **Components -> Events Booking -> Events** and edit the event.
+2. On **Basic Information**, set **Enable Cancel Registration** to **Yes**.
+3. Set **Cancel Before Date** to the last date and time when cancellation is allowed. If it is empty, Events Booking uses the event start date/time.
+4. Save the event.
 
-## How registrants cancel their registration
-When you enable cancellations for an event, registrants can cancel in either of these ways.
-1. If the registrant has an account, they can log in, find the event in the events list or on the event details page, and click **Cancel Registration**. ![](cancel_registrationpng.png)
-2. For registrants without an account, add **[CANCEL_REGISTRATION_LINK]** to User Emails Body and User Email Body (Offline Payment). Registrants can then cancel by clicking the link in their confirmation email.
+![Event cancellation settings](event-enable-cancel-registration.png)
 
-## What happens when a registrant cancel the registration
-1. Events Booking notifies administrators and sends a confirmation to the registrant. See [User Cancel Registration Email](/email-tags/user-cancel-registration-email) for the messages.
-2. For a paid registration, the administrator must issue the refund manually.
-3. If you use a waiting list, configure the notification email so Events Booking can tell people on the list when a place opens. See [Notify Waiting List Email](/email-tags/notify-waiting-list) for the message.
-4. If you use a waiting list, you can enable **Events Booking - Move Registrants Plugin** to move the first person on the list into registration. The system does not process payment automatically, so the registrant pays manually.
+For example, to close cancellations two days before a workshop, enter that deadline explicitly; this field is a date/time, not a number of days.
+
+## Give Registrants Access to Cancellation
+
+Customers with accounts can log in, find their event in the event listing or details page, and use **Cancel Registration** when available.
+
+![Cancel Registration button](cancel_registrationpng.png)
+
+For customers without accounts, add `[CANCEL_REGISTRATION_LINK]` to **User Email Body** and **User Email Body (Offline Payment)** under **Setup -> Emails & Messages**, or to the corresponding event message overrides. This gives access through the registration's private link. Check any cart-specific confirmation message when using shopping cart checkout.
+
+The link does not bypass the event's cancellation setting or deadline. Test it using a real registration confirmation, including a guest booking if guests are allowed.
+
+## What Cancellation Does
+
+- Changes the registration status to **Cancelled** and records the cancellation date.
+- Cancels the associated member records for a group booking. Self-service cancellation is for the group booking as a whole; do not present it as cancellation of just one attendee.
+- Sends the configured administrator notification and customer confirmation. See [User Cancel Registration Email](/email-tags/user-cancel-registration-email).
+- Can notify waiting list applicants when a registered place is released. See [Waiting List](/basic-setup/waiting-list) for notifications and automatic promotion options.
+
+Cancellation does not automatically refund an online payment. Review the payment and arrange the refund separately. A supported payment plugin may provide administrator refund controls; otherwise refund through the payment provider or your normal offline process.
+
+## Check the Setup
+
+Make a test booking, confirm that cancellation is available before the deadline, and complete the cancellation. Check its status, the emails, and any group member records. If the button is missing, verify that the customer is logged into the booking's account, the event allows cancellation, and its deadline has not passed.

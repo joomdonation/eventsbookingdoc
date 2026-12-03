@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/basic-concept'
 title: 'Basic Concept'
 taxonomy:
     category:

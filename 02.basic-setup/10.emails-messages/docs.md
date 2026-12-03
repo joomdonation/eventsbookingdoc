@@ -6,68 +6,63 @@ taxonomy:
 media_order: emails-messages.png
 ---
 
-**Events Booking** creates default **English Messages** during installation. The extension uses them on the **registration form**, after **registration complete**, and in **emails**.
+Events Booking stores editable messages for registration forms, completion pages, and emails. Review them before accepting registrations so they describe your payment instructions, contact details, and event arrangements correctly. These messages are separate from the interface wording edited under [Translation](/basic-setup/Translation).
 
-Review the default messages and adapt them to your site. Translate them if your site uses a language other than English.
+## Find and Edit a Message
 
-Use the search box to find the message you want to edit. You can search by any of the following items.
+1. Go to **Components -> Events Booking -> Emails & Messages**, or **Setup -> Emails & Messages** within Events Booking.
+2. Search by message key, English title, or words in the saved message. Use the group filter to narrow the list.
+3. Open the message, edit its text, and click **Save** or **Save & Close**.
+4. Repeat for the corresponding subject or body where these are separate items.
 
-- The message key/name
-- The message title in English
-- Or the content of the message
+![Emails & Messages](emails-messages.png)
 
-To find a specific message, enter a few words from it into the search box.
+Use the **Available Tags** shown beside the editor to insert supported placeholders. Keep their square brackets and spelling intact. For example, `[EVENT_TITLE]` inserts the event title and `[REGISTRATION_DETAIL]` inserts registration details where supported. See [Email Tags](/email-tags) for message-specific guidance.
 
-Open **Emails & Messages** in either of these two ways to review and customize the messages:
+**Tools -> Legacy Emails & Messages** opens the older interface, which groups messages on tabs. Instructions referring to those tabs can also be followed by searching for the message in the current interface.
 
-1. Go to **Components -> Events Booking -> Emails & Messages**.
-2. From any Events Booking page, go to **Setup -> Emails & Messages**.
+## Review the Main Registration Messages
 
-![emails-messages](emails-messages.png "emails-messages")
+| Message | Purpose |
+| --- | --- |
+| Registration Form Message (Individual) / Registration Form Message (Group) | Introduce the registration form. |
+| Number Of Members Form Message / Member Information Form Message | Explain the group size and attendee information steps. |
+| Thank You Message / Thank You Message (Offline) | Explain what happens after registration, including offline payment instructions. |
+| Cancel Message | Explain what happens when a customer returns after cancelling payment. This is different from cancelling an existing registration. |
+| Admin Email Subject / Admin Email Body | Notify administrators about a registration. |
+| User Email Subject / User Email Body | Confirm the booking to the person who registers. |
+| User Email Body (Offline Payment) | Give bank transfer, cash, or other offline payment instructions. |
+| Group Member Email Subject / Group Member Email Body | Confirm attendance to individual group members when **Send Confirmation Email To All Group Members** is enabled. Use `[MEMBER_DETAIL]` for member details where supported. |
+| Registration Approved Email Subject / Registration Approved Email Body | Notify a registrant when a pending registration is approved. |
 
->>> To use the older **Emails & Messages** interface, go to Tools -> Legacy Emails & Messages. This opens the Events Booking 3.x interface with all messages on a single page.
+For an offline booking, explain how to pay, what reference to use, and when the administrator will approve it. A completion page alone does not mean that online payment has been confirmed; email timing also depends on the payment method and Configuration settings.
 
-## Registration Form Messages
-1. **Registration Form Message (Individual)**: Appears above the individual registration form.
-2. **Registration Form Message (Group)**: Appears above the group registration form.
-3. **Number of members Form Message**: Appears above the form where the registrant enters the size of the group.
-4. **Member Information Form Message**: Appears above the group member information form.
-5. **Thank you message**: Appears on the thank-you page after registration is complete.
-6. **Thank you message (offline payment)**: Appears on the thank-you page after registration with an offline payment method.
-7. **Cancel message**: Appears when a registrant cancels their payment.
-8. **Registration Cancel Message (Free Event)**: Appears when a registrant cancels a registration for a free event, if cancellations are enabled.
-9. **Registration Cancel Message (Paid Event)**: Appears when a registrant cancels a registration for a paid event, if cancellations are enabled.
+## Shared Messages and Event Overrides
 
-## Registration Email Messages
+For messages available at all three levels, Events Booking uses the first nonempty value in this order:
 
-1. **Admin email subject**: Subject of the notification email sent to admin when someone registers for an event.
-2. **Admin email body**: Message of the notification email sent to admin when someone registers for an event.
-3. **User email subject**: Subject of the confirmation email sent to registrant after he sign up for an event.
-4.  **User email body**: Message of the confirmation email sent to registrant after he sign up for an event.
-5.  **User email body (offline payment)**: Message of the confirmation email sent to registrant after he register for an event using **offline payment** method.	
-6.  **Group Member Email Subject**: Subject of the confirmation email sent to group members(s) in group registration
-7.  **Group Member Email Body**: The confirmation email sent to group members. To send it, set **Send confirmation email to all group members** to **Yes**.
-8.  **Reminder Email subject**: Subject of reminder email send to registrants before the event started to remind them about the event
-9.  **Reminder email body**: Message of reminder email body send to registrants before the event started to remind them about the event
-10.  **Registration cancel notification Email subject**: Subject of the notification email send to administrators when someone cancel their registration for the event
-11.  **Registration cancel notification Email body**: Message of the notification email send to administrators when someone cancel their registration for the event
-12.  **Registration approved subject**: Subject of the notification email sent to the registrant when admin approves their registration (change the status from Pending to Paid, usually when he uses offline payment method for the registration)
-13.  **Registration approved body**: Message of the notification email sent to the registrant when admin approve their registration(change the status from Pending to Paid, usually when he uses offline payment method for the registration)
+1. The event's **Messages** tab.
+2. The main category's **Messages** tab.
+3. The global **Emails & Messages** value.
 
-## Invitation Messages
+Leave event/category overrides empty when you want the shared message. Not every message has an event or category override. Shopping cart checkout has dedicated messages for the multi-event booking; review those when **Activate Shopping Cart** is enabled rather than relying on a single-event message.
 
-1. **Invitation Form Message**: Appears above the form visitors use to invite friends to view the event by email.
-2. **Invitation complete message**: Appears after a visitor sends an invitation.
-3. **Invitation Email subject**: Subject of invitation email sent to users to invite them to attend the event.
-4. **Invitation email body**: Message of invitation email sent to users to invite them to attend the event
+On multilingual sites, editable translations appear for supported messages in the **Translation** tab. Check both the global message and any event/category override in the language used by the registrant.
 
-## Waiting List Messages
+## Messages for Other Workflows
 
-1. **Waitinglist form message**: Appears above the waiting list form.
-2. **Waiting list complete message**: Appears after a visitor submits the waiting list form.
-3. **Waitinglist confirmation email subject**: Subject of the email sent to users after they completed waitinglist form.
-4. **Waitinglist confirmation email body**: The email message sent to users after they completed waitinglist form
-5. **Waitinglist notification email subject**: Subject of the email sent to the administrator when users completed waitinglist form
-6. **Waitinglist notification email body**: The email message sent to administrator when users completed waitinglist form
-7. **Registrant waitinglist notification email subject**: Subject of the email message sent to waiting list users when someone cancel registration so that they will know and register for the event (to replace the cancelled registrant)
-8. **Registrant waitinglist notification email body**: The email message sent to waiting list users when someone cancel registration so that they will know and register for the event (to replace the cancelled registrant)
+Review the relevant messages when enabling these features:
+
+- [Registration cancellation](/basic-setup/enable-cancel-registration): cancellation confirmation and administrator notifications.
+- [Waiting lists](/basic-setup/waiting-list): form and completion messages, confirmation to the applicant, notification to administrators, and the invitation to take an available place. The latter is separate from the initial waiting list confirmation.
+- [Email reminders](/basic-setup/auto-reminder): a separate subject and body for each reminder.
+- [Deposit payments](/basic-setup/deposit-payment): remaining payment messages and deposit payment reminders.
+- Invitations: **Invitation Form Message**, **Invitation Complete Message**, **Invitation Email Subject**, and **Invitation Email Body**.
+
+Editing text does not enable its associated feature or schedule delivery. Configure the workflow using its setup guide. Use [Conditional Text](/basic-setup/conditional-text) when instructions should appear only for a particular payment method or registration value.
+
+## Check the Result
+
+Complete a test registration and inspect the actual completion page and delivered emails. Test free, online, offline, group, and cart bookings where your site offers them. Check placeholder replacement, links, recipient addresses, and translated content.
+
+If an old message still appears, check the event and main category overrides. If email is missing, check the relevant notification settings and Joomla mail configuration. In **Configuration**, use **Log Emails Types** to select the email types to record, then inspect **Tools -> Emails Logs**. An email log helps inspect generated content; verify receipt in the destination mailbox too.

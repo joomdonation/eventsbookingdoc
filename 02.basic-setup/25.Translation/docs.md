@@ -6,39 +6,56 @@ taxonomy:
 media_order: eventsbooking-translation.png
 ---
 
-Use Translation in **Events Booking** to edit or add language items in the frontend and administrator area. You can translate the extension without editing the language files directly.
+Use **Translation** to change Events Booking's interface labels, buttons, validation messages, and other language strings. You can customize wording in English or translate it into another installed Joomla language without editing INI files manually.
 
-Open the translation management page in either of these two ways.
+This screen edits language files. Registration emails, thank-you text, event descriptions, and custom field titles are stored separately; see [Translate Other Content](#translate-other-content).
 
-1. Go to **Components -> Events Booking -> Translation**.
-2. From any Events Booking page, open **Translation**.
+## Change Existing Wording
 
-![eventsbooking-translation](eventsbooking-translation.png "eventsbooking-translation")
+1. Go to **Components -> Events Booking -> Translation**, or select **Translation** within Events Booking.
+2. In **Select Language**, choose the language to edit.
+3. Select the appropriate file:
+   - **Frontend Language** for customer-facing wording.
+   - **Backend Language** for administrator wording.
+   - **Common Language** for wording shared by both areas.
+4. Search by the language key or text, edit the **Translation** value, and click **Save**.
+5. Open the affected page using that language and check the result.
 
-## Update / Change existing language items
-To update an existing language item, search for its key or text on the translation management page. Edit it and click Save in the toolbar.
+![Translation management](eventsbooking-translation.png)
 
-## Add New Language Item
-You may need to add a language item when you install a payment plugin that requires its own text.
+For example, to change the privacy policy explanatory text, select **Frontend Language** and search for `EB_AGREE_PRIVACY_POLICY_MESSAGE`.
 
-To do that, please follow the steps below:
-1. Press **New Item** Button in the toolbar
-2. Enter the **language key** in **Key**.
-3. Enter the **language string** for that **language key** in **Translation**.
-4. Click **Save** in the toolbar
+Keep language keys unchanged. Preserve formatting placeholders such as `%s`, `%d`, and numbered placeholders, as well as any HTML required by the string. The surrounding sentence may be translated, but changing placeholders can break the resulting message.
 
-## Translate Language Files To New Language
+## Add a Language Item
 
-If you use a none English language in Events Booking and there is not a language package for that language available yet, you will need to translate language files of Membership Pro from English to your language. To do that, on Translation Mangement Screen:
+Add a new item only when a plugin or customization requires a key that is missing:
 
-1. In **Select Language**, choose the language you want to translate into.
-2. Select **Frontend Language** for the frontend file, **Backend Language** for the administrator area file, or **Common Language** for the file that both areas share.
-3. Do the translation
-4. Click **Save** in the toolbar
+1. Select the intended language and file first.
+2. Click **New Item**.
+3. Enter the exact language key in **Key** and its wording in **Translation**.
+4. Click **Save**.
 
-## Using Events Booking in none English language
+Creating a key alone does not make it appear on a page; the extension or customization must use that key.
 
-Events Booking creates sample data, including email messages and custom fields, in **English** during installation. If you use another language, translate these items as well as the language files.
+## Translate into Another Language
 
-1. **Translate Custom Fields**: Go to **Events Booking -> Custom Fields**, edit the custom field, change the title (and description if available) to your language
-2. **Translate Emails & Messages**: Go to **Events Booking -> Emails & Messages**, translate all existing messages to your language
+Install the target Joomla language first so it is available in **Select Language**. Then translate each of the three files, saving before changing the file or language selection. English originals are shown alongside the translations, and missing target-language entries are marked with an asterisk.
+
+If a label remains in English, search all three file choices and check that the page is using the language you edited. Plugins with their own language files may require their own translation rather than an Events Booking component string.
+
+The Translation screen writes the selected language file directly. Keep a copy of your customizations before updating language packages or the extension, and check them after updates. For a small site-specific wording override, Joomla's language override facility is another option.
+
+## Translate Other Content
+
+Review the content created in English during installation:
+
+- **Setup -> Custom Fields:** translate each field's **Title**, description, and any visitor-facing option text. Keep internal field names unchanged, and check integrations before changing stored option values.
+- **Setup -> Emails & Messages:** translate subjects, bodies, registration form messages, and completion messages. Keep supported tags intact.
+- Categories, locations, and events: translate their names, descriptions, and event/category message overrides as needed.
+
+For a site offering multiple languages, follow the [Multilingual](/advanced-features/multilingual) guide for content translations and language-specific setup. Editing an interface file alone does not create a multilingual event catalog.
+
+## Check Saving and Display
+
+After saving, reopen the selected file to confirm the translation was stored. If saving fails, check that the corresponding site or administrator language directory and file are writable by Joomla. Test the frontend while logged out and the administrator area in its selected language, including messages that contain placeholders.

@@ -6,36 +6,59 @@ taxonomy:
 media_order: invoice-settings.png
 ---
 
-## Introduction
-Enable the **PDF invoice feature** to generate a PDF invoice when someone registers for a paid event. You can make the **invoice PDF generated** available in the following ways.
-1. The layout of the invoice PDF is configurable
-2. The invoice PDF will be generated for each registration
-2. The invoice PDF can be configured to send registrant's email
-3. A copy of the invoice can be configured to send to admin's email
-4. Admin can download invoices for the registrants by accessing to **Events Bookong -> Registrants** section.
-5. If admin wants to download all invoices, he can downdown it via FTP. All generated invoices are stored in **media/com_eventbooking/invoices** folder of the site
-6. Registrants can also log in to the frontend and download invoices from the Events Booking - Registration History page.
-7. Each event can have it own invoice format if needed. In case you need it, edit the event, look at **Advanced Settings** tab and change Invoice Layout from there, it will override the general invoice layout which you configured in Configuration.
+Events Booking can generate PDF invoices for registrations and attach them to notification emails. Administrators can download invoices from Registrants management, and logged-in customers can download them through a **Registration History** menu item.
 
-## Configure invoice
-To use this feature, please go to **Events Booking -> Configuration**, look at **Invoice Settings** tab, find the config option **Activate Invoice Feature**, set it to **Yes** and change the **Invoice Layout** to suit your needs if needed (at least you should change the invoice logo)
+## Enable and Design Invoices
 
-Use the following settings in **Invoice Settings** to control how Events Booking generates and sends invoices.
+1. Go to **Components -> Events Booking -> Configuration** and open **Invoice Settings**.
+2. Set **Activate Invoice Feature** to **Yes**.
+3. Edit **Invoice Format** for individual/group bookings. Replace the sample logo and business details with your own.
+4. If you use shopping cart checkout, edit **Invoice Format (Shopping Cart)** as well. A cart invoice covers the checkout rather than producing an invoice for each event record.
+5. Choose your numbering and delivery settings, then save.
 
-1. **Activate Invoice Feature**: Set to **Yes** to generate PDF invoices for **paid events** after registrants complete payment.
-2. **Send invoice to registrants**: Set to **Yes** to attach the PDF invoice to the confirmation email. If you set it to **No**, create a menu item for the Events Booking registration history page so registrants can download invoices there. This setting **should be set to Yes** when you use invoices.
-3. **Send copy of invoice to administrators**: Set to Yes to send administrators a copy of the PDF invoice.
-4. **Invoice Start Number**: Enter the number to use for the first invoice. The default is 1.
-5. **Invoice prefix**: Enter the prefix for invoice number. For example, you can enter **IV** and the invoice number in your system will have this format **IV**0001, **IV**0002, **IV**0003....
-6. **Invoice Number Length**: Enter the length of the invoice number. For example, with a length of 4, invoice numbers look like IV0001 and IV0002.
-7. **Invoice Format**: Events Booking creates a basic invoice layout during installation. Review the layout and replace the invoice logo.
+![Invoice settings](invoice-settings.png)
 
-![invoice-settings](invoice-settings.png "invoice-settings")
+For group registration, the invoice belongs to the billing registration, not to each separate member record. Waiting list entries do not receive invoices.
 
-## Supported tags
-Below are list of all the tags which you can use to design your invoice
+## Choose When to Generate and Send Invoices
 
-### Event Information tags
+| Setting | Use |
+| --- | --- |
+| Always Generate Invoice | Include registrations with no payment amount, such as free bookings. Leave **No** if invoices are only needed for bookings with an amount to pay. |
+| Generate Invoice For Paid Registration Only | With **Yes**, pending registrations wait until approval before an invoice is generated. With **No**, an eligible pending booking can have an invoice before payment is confirmed. |
+| Send Invoice To Registrants | Attach the invoice to the registrant's registration email when eligible. |
+| Send Invoice When Registration Approved | Control attachment of the invoice to the approval email. Useful when offline bookings are approved after payment arrives. |
+| Send Invoice To Administrator | Attach a copy to the administrator's notification. |
+| Delete Invoice After Sending | Remove the generated PDF after sending. The form defaults to **Yes**; do not assume every sent invoice remains on the server. |
+
+**Always Generate Invoice** takes precedence over the paid-only restriction. For invoices issued only after payment, leave **Always Generate Invoice** at **No** and set **Generate Invoice For Paid Registration Only** to **Yes**.
+
+Generated files use `media/com_eventbooking/invoices`. If you retain PDFs there, account for them in your backup and access arrangements. Downloads can generate the PDF again; use the invoice controls in Events Booking rather than treating the folder as a complete invoice archive.
+
+## Numbering and Layout
+
+- **Invoice Start Number** controls the first number; the form uses **1** when unset.
+- **Invoice Prefix** adds text before the number, such as **IV**.
+- **Invoice Number Length** pads the numeric part with zeros. For example, prefix **IV**, number **1**, and length **4** produce **IV0001**. The form defaults to length **5** when unset.
+- **Reset Invoice Number Every Year** controls yearly numbering resets. Review your existing numbering before changing it.
+- **Page Orientation** and **Page Format** control the PDF page layout.
+
+For an individual event layout, edit the event and open **Advanced Settings** to change **Invoice Format**. Leave it empty to use the global format. Event invoice options are intended for the single-event registration workflow; cart checkout uses its shared invoice format.
+
+Use **Available Tags** beside the layout editor for the tags supported by that format. The reference below retains commonly used tags. See [Tax](/basic-setup/tax-rules) for tax setup; adding a tax placeholder to the invoice does not enable tax calculation.
+
+## Check an Invoice
+
+Complete a test paid booking and download its invoice. Check the logo, business information, numbering, totals, tax, and page breaks. Test a pending offline booking before and after approval to verify the timing you chose. Also check a group or shopping cart invoice if those workflows are enabled.
+
+If an invoice is missing, check the activation setting, registration status, amount, event invoice option, and delivery settings. A waiting list entry or separate group member record does not have its own invoice.
+
+## Supported Tags
+
+Use these tags where supported by the selected invoice format. For a cart invoice, use the cart-specific available tags rather than assuming every single-event tag describes the whole order.
+
+### Event Information Tags
+
 - [EVENT_TITLE]
 - [EVENT_DATE]
 - [EVENT_DATE_DATE] (event date without the time)
@@ -51,11 +74,12 @@ Below are list of all the tags which you can use to design your invoice
 - [LOCATION]
 - [LOCATION_NAME]
 
-### Registration information
+### Registration Information
+
 - [ID] (registration record ID)
 - [FIRST_NAME]
 - [LAST_NAME]
-- [NAME] (first_name and last_name combined)
+- [NAME] (first and last names combined)
 - To insert a custom field, use [NAME_OF_FIELD_IN_UPPERCASE]. For example, use [REGISTRATION_TYPE] for a field named registration_type.
 - [COUPONCODE]
 - [USERNAME]
@@ -67,7 +91,7 @@ Below are list of all the tags which you can use to design your invoice
 - [DISCOUNT_AMOUNT]
 - [TAX_AMOUNT]
 - [PAYMENT_PROCESSING_FEE]
-- [AMOUNT] (This is the final payment amount users have to pay, amount after discount, tax...)
+- [AMOUNT] (final registration amount after discounts, tax, and other adjustments)
 - [DEPOSIT_AMOUNT]
 - [DUE_AMOUNT]
 - [PAYMENT_METHOD]
@@ -76,9 +100,9 @@ Below are list of all the tags which you can use to design your invoice
 - [REGISTRATION_STATUS]
 - [TICKET_TYPES] (if you use the Ticket Types feature)
 
-### Invoice information 
+### Invoice Information
+
 - [INVOICE_NUMBER]
 - [INVOICE_DATE]
 - [INVOICE_STATUS]
 - [ITEM_NAME]
-

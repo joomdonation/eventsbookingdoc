@@ -3,24 +3,26 @@ title: 'Check-in/ Checkout Registrants'
 media_order: 'checked_in_checked_out_multiple_registrants.png,checked-in-one-registrant.png'
 ---
 
-Events Booking supports two ways to check registrants in and out.
+You can check registrants in and out manually from the administrator area, or [scan a QR code](/advanced-features/check-in-registrants).
 
-1. Check-in registrants using a QR code.
-3. Check-in registrants manually.
+First enable the feature: go to **Events Booking -> Configuration** and set **Activate Checkin Registrants** to **Yes**. It is disabled by default. The Registrants Management screen then shows a **Checked In** column with the check-in or check-out time, and a check-in status filter.
 
-To check registrants in or out manually, first enable the feature. Go to **Events Booking** -> **Configuration** and set **Activate Checkin Registrants** to **Yes**. This setting is off by default.
+## Check In Registrants
 
-## Checkin registrants
-To check-in registrants, there are two ways:
+- **Several registrants**: select their checkboxes and click **Actions -> Check-in** in the toolbar.
+- **One registrant**: click the icon in the **Checked In** column.
+- **While editing**: open the registration, set **Checked In** to **Yes**, and save.
 
-1. On Registrants Management screen, select the checkbox next to registrants you want to check-in, then click **Actions -> Check-in** in the toolbar
-2. Or you can click on a registration record to view the information, then set **Checked In** to **Yes**
+## Check Out Registrants
 
-## Checkout Registrants
+- **Several registrants**: select their checkboxes and click **Actions -> Check-out** in the toolbar.
+- **One registrant**: click the icon in the **Checked In** column of a checked-in registrant.
+- **While editing**: open the registration, set **Checked In** to **No**, and save.
 
-Similar to check-in, there are two ways to check out registrants:
-1. On Registrants Management screen, select the checkbox next to registrants you want to checkout, then click **Actions -> Checkout** in the toolbar.
-2. Or you can click on a registration record to view the information, then set **Checked In** to **No**
+## Group Registrations
+
+- Checking out a group billing record from the list also checks out all of its members.
+- **Actions -> Check-in** only checks in the records you select. To check in individual members, set **Include Group Members Records In Registrants Management** to **Yes** and select them.
 
 ![checked_in_checked_out_multiple_registrants](checked_in_checked_out_multiple_registrants.png "checked_in_checked_out_multiple_registrants")
 

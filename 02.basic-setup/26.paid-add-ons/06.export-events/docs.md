@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/export-events'
 title: 'Export Events'
 media_order: 'events_list_on_2018-03-20.xlsx,export-events.png'
 ---

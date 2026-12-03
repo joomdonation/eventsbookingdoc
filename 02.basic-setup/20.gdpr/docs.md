@@ -3,20 +3,45 @@ title: GDPR
 media_order: 'gdpr_settings.png,gpdr_registration_form.png'
 ---
 
-[GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) is now supported in Events Booking (from version 3.5.0). If you run a website require compatible with this rule, You can go to Events Booking -> Configuration, look at **Privacy Policy (GDPR) Settings** section, change the necessary settings to have Events Booking compatible with that requirement:
+Events Booking provides privacy policy acceptance, an optional newsletter checkbox, and controls for recording IP addresses and removing account-linked data. Configure these to match how your site handles event registration information.
 
-![GDPR settings](gdpr_settings.png)
+## Show the Privacy Policy
 
-1. **Show Privacy Policy Checkbox**: Set to Yes
-2. You can create a Privacy Policy Article and select that article for **Privacy Policy Article** setting
-3. If you use ACYMailing or Mailchimp plugin to subscribe registrants to your newsletter, you need to set **Show subscribe to newsletters checkbox** config option to Yes
+1. Create and publish the Joomla article containing your privacy policy.
+2. Go to **Components -> Events Booking -> Configuration** and find **Privacy Policy (GDPR) Settings**.
+3. Set **Show Privacy Policy Checkbox** to **Yes**.
+4. Select **Privacy Policy Article**, or enter **Privacy URL** if the policy is on another page. A **Privacy URL** takes precedence over the selected article.
+5. Save and open a registration form as a visitor.
 
-With that setup:
+![Privacy settings](gdpr_settings.png)
 
-1. Registrants will have to check on **Privacy Policy** checkbox to register. They can also click on **Privacy Policy** to see the privacy policy article.
-2. The default privacy short text is **By register to this event and agreeing to the Privacy Policy you agree to this web site storing your information.**. If you want to change it, you can go to Events Booking -> Translation, find the language item EB_AGREE_PRIVACY_POLICY_MESSAGE and change it.
-3. Users will only be subscribed to your newsleters if they check on **I want to subscribe to your newsletters** checkbox.
+Registrants must select the privacy policy checkbox before submitting. The policy label links to your selected article or URL. If neither is configured, the checkbox is still shown, but there is no policy link to open.
 
-![Registration Form](gpdr_registration_form.png)
+To change the explanatory text, open **Events Booking -> Translation**, select the relevant frontend language, and search for `EB_AGREE_PRIVACY_POLICY_MESSAGE`. See [Translation](/basic-setup/Translation).
 
-Also, depends on your need, you might want to publish and use [**User - Events Booking plugin** ](http://eventbookingdoc.joomservices.com/miscellaneous-plugins/user-events-booking) so that when user account is deleted, the data (registration, events) associated with his account will be deleted, too
+![Registration privacy and newsletter choices](gpdr_registration_form.png)
+
+## Keep Newsletter Choice Separate
+
+Set **Show Subscribe To Newsletters Checkbox** to **Yes** to offer an optional newsletter choice. The AcyMailing and Mailchimp integrations then check that choice before subscribing the registrant.
+
+Privacy acceptance does not subscribe someone to a newsletter. You must also configure the event's lists or audiences and the integration plugin. See [Newsletter Integration](/basic-setup/newsletters-integration), including its group registration considerations.
+
+## Review Stored and Emailed Information
+
+- **Show GDPR Agreement On Email** includes the agreement information in supported registration email details. It defaults to **No**.
+- **Store User IP** controls whether new registration records store the user's IP address. It defaults to **Yes**. Changing the setting does not remove IP addresses already stored.
+
+The privacy checkbox and newsletter choice apply to the submitted booking. Check the group billing/member forms and shared cart checkout if you use those workflows; do not assume they record separate acceptance for every attendee.
+
+## Account Deletion
+
+The optional [User - Events Booking plugin](/plugins/user-events-booking) can remove data when a Joomla account is deleted. In **System -> Plugins**, review **Delete user's registrations** and **Delete user's events**. Both default to **No**; enabling the plugin alone does not activate deletion.
+
+Choose these options deliberately. Deleting an account's registration can also remove its linked group member records. Review events owned by the account before enabling event deletion. This is account-linked deletion, not a general erasure process for guest bookings, emails, backups, or records held by payment/newsletter services.
+
+## Check the Setup
+
+Try submitting a test booking without accepting the policy, then accept it and complete the booking. Check that the policy opens for a guest and that newsletter subscription follows the separate choice. Inspect a new registration and its emails to verify your IP and agreement settings.
+
+These controls support your site's privacy process; selecting them is not, by itself, a determination that the whole site meets GDPR requirements.

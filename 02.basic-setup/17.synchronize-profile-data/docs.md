@@ -5,66 +5,58 @@ taxonomy:
         - docs
 ---
 
-**Events Booking** has plugins to allow you to synscronize registrant's data which is stored in Events Booking with **Joomla User Profile** and third party extensions. Right now, the folllowing third party extensions are supported: **Membership Pro**, **Community Builder**, **Jomsocial**, **Jomsocial**, **EasyProfile**.
+Profile integrations use information already associated with a Joomla user to populate the event registration form. Some integrations can also save mapped registration answers back to the user's profile.
 
-1. When a user with an existing account registers, Events Booking fills in the registration form with data from their Joomla User Profile or third-party profile.
-2. When users register for an event in **Events Booking**, if he doesn't have an existing account (**Joomla account or third party extensions account**), Events Booking will create a Joomla account for him and update the profile (**Joomla User Profile or third party extensions profile**) with the data which registrant entered on registration form of the event.
+For example, a returning customer can have their address and phone filled in automatically. This is different from subscribing someone to a [newsletter](/basic-setup/newsletters-integration), assigning Joomla user groups, or creating a paid Membership Pro subscription.
 
-## Joomla User Profile 
-To synchronize data with **Joomla User Profile**, please follow the steps below:
-1. Go to **System** -> **Plugins**, find and enable the plugin **Events Booking - Userprofile**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mappping**, select the matching field in **Joomla User Profile** and save.
-3. Repeat step #2 for all other fields you want
+## Choose the Profile Integration
 
-## Membership Pro 
-To synchronize data with **Membership Pro**, please follow the steps below:
-1. Go to **System** -> **Plugins**, find and enable the plugin **Events Booking - Membership Pro**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mappping**, select the matching field in **Membership Pro** and save.
-3. Repeat step #2 for all other fields you want
+Enable the integration for the profile system actually used by your site. Third-party integrations require the corresponding extension to be installed and configured.
 
-## Community Builder
-This feature only works if you are using [**Community Builder**](http://extensions.joomla.org/extension/community-builder) extension on your site. If you don't use Community Builder extension, please ignore this section.
+<a id="membership-pro"></a>
 
-To synchronize data with **Community Builder**, please follow the steps below:
+| Profile system | Plugin in System -> Plugins | Direction |
+| --- | --- | --- |
+| Joomla profile and user custom fields | Events Booking - Userprofile | Populate the form; optionally save mapped profile/custom field values back. |
+| Membership Pro | Events Booking - Membership Pro | Populate the form from existing profile data. |
+| Community Builder | Events Booking - CB | Populate the form; optionally save mapped values back. |
+| JomSocial | Events Booking - Joomsocial | Populate the form and save mapped values back. |
+| EasySocial | Events Booking - Easysocial | Populate the form from existing profile data. |
+| Easy Profile | Events Booking - Easy Profile | Populate the form; optionally save mapped values back. |
+| Contact Enhanced | Events Booking - Contact Enhanced | Populate the form from existing profile data. |
 
-1. Go to **System** -> **Plugins**, find and publish the plugin **Event Booking - CB plugin**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mapping**, select the matching field in **Community Builder** and save.
-3. Repeat step #2 for all other fields you want
+For Joomla's standard profile fields, also enable and configure **User - Profile**. The Events Booking plugin also supports mapping Joomla user custom fields.
 
-## Jomsocial
-This feature only works if you are using [**Jomsocial**](http://www.jomsocial.com/) extension on your site. If you don't use Jomsocial extension, please ignore this section.
+## Map Registration Fields
 
-To synchronize data with **Jomsocial**, please follow the steps below:
+1. Go to **System -> Plugins** and enable the chosen Events Booking profile plugin.
+2. Go to **Components -> Events Booking -> Custom Fields** and open a registration field.
+3. In **Fields Mapping**, select the matching field supplied by the integration and save.
+4. Repeat for each field you want to populate. For example, map the registration phone field to the profile's phone field.
+5. Log in as a test user whose profile already contains values, then open the event registration form.
 
-1. Go to **System** -> **Plugins**, find and publish the plugin **Events Booking - Joomsocial**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mapping**, select the matching field in **Jomsocial** and save.
-3. Repeat step #2 for all other fields you want
+Keep field types and option values compatible. A text address can map naturally to a text field, but a selection list needs values that the receiving field understands. See [registration Custom Fields](/basic-setup/custom-fields) for field setup.
 
-## EasySocial
-This feature only works if you are using [**EasySocial**](http://stackideas.com/easysocial/) extension on your site. If you don't use EasySocial extension, please ignore this section.
+## Decide Whether to Save Answers Back
 
-To synchronize data with **EasySocial**, please follow the steps below:
+These plugin settings default to **Yes**:
 
-1. Go to **System** -> **Plugins**, find and enable plugin **Events Booking - Easysocial**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mapping**, select the matching field in **EasySocial** and save.
-3. Repeat step #2 for all other fields you want
+- **Events Booking - Userprofile:** **Save Registration Data To User Profile**.
+- **Events Booking - CB:** **Save Registration Data To CB Profile**.
+- **Events Booking - Easy Profile:** **Save Registration Data To Easy Profile**.
 
-## EasyProfile
-This feature only works if you are using [**EasyProfile**](https://www.easy-profile.com/) extension on your site. If you don't use EasyProfile extension, please ignore this section.
+Set the relevant option to **No** if you only want to fill the form from the profile. When enabled, saving registration data can change mapped values on an existing profile, not only a newly created profile. Test with an account whose profile can safely be changed.
 
-To synchronize data with **EasyProfile**, please follow the steps below:
+Membership Pro, EasySocial, and Contact Enhanced integrations read existing profile information; they do not create or update those extensions' profile records from registration answers.
 
-1. Go to **System** -> **Plugins**, find and publish the plugin **Events Booking - Easy Profile**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mapping**, select the matching field in **EasyProfile** and save.
-3. Repeat step #2 for all other fields you want
+## Accounts and Registration Types
 
-## Contact Enhanced
-This feature only works if you are using [**Contact Enhanced**](https://idealextensions.com/joomla-extensions/component-contact-enhanced.html/) extension on your site. If you don't use **Contact Enhanced** extension, please ignore this section.
+Profile lookup needs an identified user account. An anonymous guest's email address alone is not a profile login. Joomla account creation is controlled by Events Booking's user registration settings; enabling a profile plugin alone does not require or create an account for every guest.
 
-To synchronize data with **Contact Enhanced**, please follow the steps below:
+Group billing details belong to the account making the booking. Separate attendee answers do not automatically identify a different Joomla account for every attendee. Shopping cart checkout uses shared billing fields. Test those workflows separately before relying on profile updates.
 
-1. Go to **System** -> **Plugins**, find and publish the plugin **Events Booking - Contact Enhanced**
-2. Go to **Events Booking -> Custom Fields** and edit the field you want to synchronize. Under **Field Mapping**, select the matching field in **Contact Enhanced** and save.
-3. Repeat step #2 for all other fields you want
+## Check the Setup
 
->>>>> The integrations with **Membership Pro, EasySocial, Contact Enhanced** work in one direction. If a registrant has a profile in one of these extensions, Events Booking uses that data to fill in the registration form. If the registrant has no account in the extension, Events Booking creates a Joomla account and leaves the third-party profile data as is. This may change in a future version.
+Use an existing test account to check populated values. Change a mapped answer, complete the booking, and inspect the profile to confirm whether saving back matches your plugin setting. For an integration that only reads data, check that the third-party profile remains unchanged.
+
+If fields are empty, check that the user is logged in, the target profile contains data, the integration is enabled, and **Fields Mapping** is configured. Existing registration/session data can also populate the form, so use a fresh test session when checking profile lookup.

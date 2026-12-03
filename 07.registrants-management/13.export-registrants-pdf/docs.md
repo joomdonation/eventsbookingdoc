@@ -4,14 +4,15 @@ published: true
 media_order: registrants-export-pdf.png
 ---
 
-Use **Actions -> Export PDF** in the toolbar to create a PDF list of registrants. As with [Export Registrants](/registrants-management/export-registrants), you can filter by event or status, or select individual records before exporting.
+Click **Export -> Export (PDF)** in the toolbar to create a PDF list of registrants. As with [Export Registrants](/registrants-management/export-registrants), you can select individual records, or filter the list (for example by event or status) before exporting. The group record settings on the **Export Registrants Settings** tab apply here too.
 
 ![registrants-export-pdf](registrants-export-pdf.png "registrants-export-pdf")
 
-## Customized PDF Layout
+## Customize the PDF Layout
 
-Due to limitation of PDF, the exported PDF file could not contains any fields. It only contains some very basic fields and you might want to customize it to meet your need. In this case, you will need to modify the layout file in **components/com_eventbooking/themes/default/common/registrants_pdf.php**
+Because of the limited page width, the PDF only contains basic fields. To change it, create a layout override:
 
-Once the change is done and works for your need, please move that modified file to administrator/templates/isis/html/com_eventbooking/common folder so that the change won't be lost when you update to future releases of the extension
+1. Copy **components/com_eventbooking/themes/default/common/registrants_pdf.php** to **templates/YOUR_TEMPLATE/html/com_eventbooking/common/registrants_pdf.php**, where YOUR_TEMPLATE is your site template.
+2. Modify the copied file.
 
-If you use this feature from frontend registrants management, the modified file need to be copied to PATH_TO_TEMPLATE/html/com_eventbooking/common folder, too (PATH_TO_TEMPLATE is path to the template uses for frontend of your site)
+The override is not lost when you update Events Booking, and it is also used by frontend registrants management. If you want a different layout in the administrator area only, put another copy in **administrator/templates/YOUR_ADMIN_TEMPLATE/html/com_eventbooking/common** (the default administrator template is **atum**).

@@ -4,11 +4,19 @@ published: true
 media_order: registrants-send-certificates-button.png
 ---
 
-If you use the [Certificates Feature](/advanced-features/certificates), you can send certificates manually from the Registrants Management screen.
+If you use the [Certificates Feature](/advanced-features/certificates), you can email certificates from the Registrants Management screen.
 
-To send certificates to selected registrants:
+## Before You Start
 
-- Configure the email messages as described at [Certificate Email](/email-tags/certificate-email)
-- Select the checkbox next to the registration records which you want to send certificate to
-- Press **Actions -> Send Certificates** button in the toolbar.
+- Set **Activate Certificate Feature** to **Yes** in Configuration, and make sure certificates are enabled for the event.
+- Configure the email as described at [Certificate Email](/email-tags/certificate-email).
+- If **Only Allow Download Certificate If Checked In** is set to **Yes**, you can only send certificates to checked-in registrants.
 
+## Send Certificates
+
+1. Select the checkboxes of the registrations.
+2. Click **Actions -> Send Certificates** in the toolbar.
+
+If one of the selected records is not eligible, an error message is displayed and the records after it are not sent. Select only eligible registrants, for example by using the check-in status filter.
+
+![registrants-send-certificates-button](registrants-send-certificates-button.png "registrants-send-certificates-button")

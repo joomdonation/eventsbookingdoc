@@ -3,81 +3,82 @@ title: 'Setup Reminder'
 media_order: 'reminder_plugin_settings.png,curl.png,event-reminder-settings.png,system-eb-reminders-plugin.png'
 ---
 
-**Events Booking** can email registrants a reminder a set number of days before or after an event starts. Follow these steps to set up reminders.
+Email reminders help attendees prepare for an event or receive follow-up information after it starts. For example, send joining instructions two days before a workshop and a feedback request one day after it starts.
 
-## Configure events to allow sending reminder emails
-You can configure up to three reminder emails per event. When you add or edit an event, use the following settings.
+A reminder needs three things: timing on the event, a subject/body, and a process that runs regularly to send it. Configuring only the message does not schedule delivery.
 
-**Send First Reminder**
-**Send Second Reminder**
-**Send Third Reminder**
+## Set the Event Timing
 
-For each reminder, enter the number of days and choose whether to send it before or after the event starts. Leave the value blank or enter 0 to disable that reminder.
+1. Go to **Components -> Events Booking -> Events** and edit the event.
+2. On **Basic Information**, configure **Send First Reminder**, **Send Second Reminder**, and **Send Third Reminder** as needed.
+3. For each reminder, enter the interval, choose **Days** or **Hours**, and choose **Before** or **After** the event starts.
+4. Leave unused reminders empty or 0, then save.
 
-![event-reminder-settings](event-reminder-settings.png "event-reminder-settings")
+![Event reminder settings](event-reminder-settings.png)
 
-## Configure reminder email messages
-Events Booking creates default reminder emails during installation. To edit them, go to **Events Booking** -> **Emails & Messages** and review the following subjects and messages.
+The timing is relative to the event's start, including for an **After** reminder; it is not relative to the end date. Reminder delivery occurs on an eligible run of the sending process, rather than necessarily at the exact time entered.
 
-*  **First Reminder Email Subject**
-*  **First Reminder Email Body**
-*  **Second Reminder Email Subject**
-*  **Second Reminder Email Body**
-*  **Third Reminder Email Subject**
-*  **Third Reminder Email Body**
+Installations configured for additional reminders can expose fourth, fifth, and sixth reminders. See [Support up to 6 reminders](/tools#support-up-to-6-reminders).
 
-You can use the following tags in the email messages:
-- [EVENT_DATE]
-- [EVENT_TITLE]
-- [FIRST_NAME]
-- [LAST_NAME]
-- [TRANSACTION_ID]
-- [LOCATION_NAME]
-- [LOCATION] (display name, address of location and allow clicking on to view that location on google map)
-- [DOWNLOAD_CERTIFICATE_LINK] (if you are using certificate feature)
-- [DOWNLOAD_TICKET_LINK] (if you are using ticket pdf feature)
-- [REGISTRATION_DETAIL]
+## Write the Messages
 
+Under **Setup -> Emails & Messages**, review **First Reminder Email Subject** and **First Reminder Email Body**, then the corresponding second and third reminder messages. Event and main category message overrides take precedence where configured; see [Emails & Messages](/basic-setup/emails-messages).
 
-## Publish and configure Events Booking - Reminder plugin
+Common placeholders include:
 
-Go to Extensions -> Plugins and publish **System - Events Booking Reminder**. The plugin checks for reminders to send every 20 minutes. Adjust the following settings as needed.
+- `[EVENT_DATE]`, `[EVENT_TITLE]`, `[LOCATION_NAME]`, and `[LOCATION]` for event/venue details.
+- `[FIRST_NAME]`, `[LAST_NAME]`, and `[TRANSACTION_ID]` for registration details.
+- `[REGISTRATION_DETAIL]` for the registration detail block.
+- `[DOWNLOAD_CERTIFICATE_LINK]` and `[DOWNLOAD_TICKET_LINK]` when those features are configured.
 
-- **Number Registrants**: How many registrants the system should send reminder each time the plugin runs. You should not set it to a high value to avoid timeout during sending emails (or reach the mail limit your hosting allow to be sent each hour). Default value is 15, should be enough.
-- **Send To Group Billing**: Set to Yes to email the person who made the group registration.
-- **Send To Group Members**: Set to Yes to email individual group members.
-- **Send To Unpublished Events**: Set to Yes to send reminders even if the event is unpublished. For example, you might automatically unpublish events when they reach capacity.
-- **BCC Email**: Enter an address to receive a copy of each reminder email.
+Use the tags shown for each message and test their output with a real booking.
 
-![system-eb-reminders-plugin](system-eb-reminders-plugin.png "system-eb-reminders-plugin")
+## Choose a Sending Method
 
-## Use Cron Job
-By default, the system plugin checks for reminders when someone visits your site, including search engine bots. This can make delivery unreliable or cause duplicate emails on high-traffic sites. To trigger this process on a schedule, set up a cron job in your hosting account.
+### Joomla Scheduled Task
 
-1. Go to **System** -> **Plugins** and open **System - Events Booking Reminder**. Enter a secret string in **Trigger Reminder Code**.
+You can use the [Send Reminder Emails](/scheduled-tasks/send-reminder-emails) task to run reminders through Joomla's scheduler. Follow that guide to configure execution and recipient filters. Choose one email reminder trigger for your site so you can manage its schedule and limits in one place.
 
-2. Set up a cron job that uses cURL to make a GET request to the URL below. See [https://stackoverflow.com/questions/11375260/cron-command-to-run-url-address-every-5-minutes](https://stackoverflow.com/questions/11375260/cron-command-to-run-url-address-every-5-minutes) for instructions.
+### System Plugin
 
-**https://domain.com/index.php?trigger_reminder_code=SECRETCODE**
+Alternatively, go to **System -> Plugins**, enable **System - Events Booking Reminder**, and review these settings:
 
-- Replace **https://domain.com/** with your site’s URL.
-- Replace **SECRETCODE** with the value you entered in **Trigger Reminder Code**.
+| Setting | Purpose |
+| --- | --- |
+| Cache Time (Minutes) | Minimum interval between traffic-triggered runs; defaults to **20**. Site visits trigger checks, so this is not a guarantee of a run every 20 minutes. |
+| Number Registrants | Batch size per reminder; defaults to **15**. Allow enough runs to reach all eligible registrants within your sending window. |
+| Send To Group Billing / Send To Group Members | Choose whether the group organizer, individual members, or both receive reminders. Both default to **Yes**. Members need valid email addresses. |
+| Send To Unpublished Events | Defaults to **No**. Enable if you intentionally unpublish events but still need their reminders. |
+| Only Send To Paid Registrants | With **Yes**, include only **Paid** registrations. With **No** (the default), pending offline registrations are also eligible. Pending online payments, cancelled bookings, and waiting list entries are excluded. |
+| BCC Email | Optionally receive a copy of each reminder. |
 
-Events Booking now processes reminders only when the cron job requests the secret URL, so it can send them on a regular schedule.
+![Reminder system plugin](system-eb-reminders-plugin.png)
 
-![curl](curl.png "curl")
+Check the optional checked-in-only filters before using an after-event reminder. These filters can exclude attendees who have not been checked in.
 
+## Trigger the System Plugin with Cron
 
-## Control the time reminder emails sent
-By default, reminders go out when a request to your site triggers the plugin or when the cron job runs. This can cause reminders to arrive at any time of day, including at midnight.
+For predictable checks on a quiet site, use your hosting scheduler to request the plugin's trigger URL:
 
-If you want the reminder emails sent at a certain time in the day already (in the Time Zone configured in **Website Time Zone** config option in **System -> Global Configuration** of your site), you can use **Time Ranges** parameter inside the plugin. For example, set it to** 5,14** will make the system only send email reminder from **5am to 2pm**. Set it to **8,10;14:18** will allow sending  reminders between **8 to 10 am and 2pm to 6pm**.
+1. Open **System - Events Booking Reminder** and enter a private value in **Trigger Reminder Code (Leave empty unless you are using cron job to send reminder)**.
+2. Configure your hosting scheduler to make a GET request regularly, for example every five minutes, to:
 
-## Log reminder emails
-If you want, you can config the system to log reminder emails so that you can monitor it (when it is sent, what's the actual email subject and email message...). To do that, go to Events Booking -> Configuration, look at Mails Settings section, change Log Emails Types settings to Yes.
+```text
+https://domain.com/index.php?trigger_reminder_code=SECRETCODE
+```
 
-Events Booking logs a copy of each reminder it sends. Go to Tools -> Emails Logs to view the entries.
+Replace the domain and **SECRETCODE** with your own values. Include the site's subfolder if Joomla is installed in one. Once a trigger code is set, ordinary visits no longer start this plugin's reminder processing. Keep the plugin enabled and ensure the scheduled request succeeds.
 
-## Want to Send More Reminder Emails
+![Hosting cron example](curl.png)
 
-To configure up to six reminder emails per event, follow the instructions at [https://docs.joomdonation.com/eventsbooking/tools#support-up-to-6-reminders](https://docs.joomdonation.com/eventsbooking/tools#support-up-to-6-reminders).
+## Limit the Sending Hours
+
+In the system plugin's **Time Ranges**, enter hour pairs separated by commas and separate multiple ranges with semicolons. For example, `8,10;14,18` permits the hours 8–10 and 14–18 in Joomla's **Website Time Zone**. The boundaries are whole hours and include the ending hour. Leave it empty for no hour restriction.
+
+A time range limits eligible runs; it does not start them. Your cron or traffic-triggered checks must still run within the window.
+
+## Check Delivery
+
+Create a test booking for an event whose reminder is due, run your chosen sending process, and check the destination mailbox. In **Configuration**, select the reminder email type in **Log Emails Types**, then review **Tools -> Emails Logs**.
+
+If nothing is sent, check the event interval, subject/body, publication status, registration status, recipient filters, time zone, sending window, and trigger configuration. A reminder already recorded as sent is not resent simply because you edit its message. For balance payment reminders, use the separate [Deposit Payment Reminder](/scheduled-tasks/deposit-payment-reminder) task.

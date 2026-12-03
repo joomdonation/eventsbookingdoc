@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/add-new-event'
 title: 'Add New Event'
 taxonomy:
     category:

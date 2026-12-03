@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/event-custom-fields'
 title: 'Event Custom Fields'
 taxonomy:
     category:

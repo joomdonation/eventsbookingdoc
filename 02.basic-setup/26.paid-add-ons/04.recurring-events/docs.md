@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/recurring-events'
 title: 'Recurring Events'
 media_order: 'monthly-recurring-by-days-in-week.png,update-children-events.png,daily-recurring-event.png,weekly-recurring-event.png,monthly-recurring-by-days-in-month.png'
 taxonomy:

@@ -4,8 +4,13 @@ published: true
 media_order: registrants-export-tickets.png
 ---
 
-If you use **Tickets PDF**, you can export tickets for all registrants or a filtered set. On the registrants management screen, filter by event or status, or select individual records. Then click **Actions -> Export Tickets** in the toolbar.
+If you use [Tickets PDF](/advanced-features/tickets-pdf), you can download the tickets of many registrations at once.
 
-Events Booking combines the tickets into a single PDF, with one ticket per page.
+1. Select individual records, or filter the list, for example by event or status.
+2. Click **Export -> Export Tickets** in the toolbar.
+
+Events Booking combines the tickets into a single PDF file. Only registrations which already have a ticket are included.
 
 ![registrants-export-tickets](registrants-export-tickets.png "registrants-export-tickets")
+
+To download the ticket of a single registration, click the link in the **Ticket Number** column.

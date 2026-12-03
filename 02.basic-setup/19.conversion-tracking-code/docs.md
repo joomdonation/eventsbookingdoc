@@ -3,27 +3,45 @@ title: 'Conversion Tracking Code'
 published: true
 ---
 
-Use **Conversion Tracking Code** to run tracking code, such as JavaScript for Google Analytics ecommerce tracking, on the registration completion page.
+Conversion tracking runs your chosen tracking code on the registration completion page. Use it to report completed bookings to an analytics or advertising service.
 
-1. Go to Events Booking -> Configuration, in General tab, look for **Conversion Tracking Code** config option.
-2. Enter the full tracking code in that setting. Events Booking inserts it into the registration complete page.
+Reaching this page is different from a payment provider confirming payment. An offline booking can reach it while still **Pending**, and a customer may return before an online payment notification has been processed. Choose the tracking approach that matches what you want to measure.
 
-Events Booking replaces the following tags with registration and payment details when the code runs.
+## Add Custom Tracking Code
 
-[ID] : The registration record ID.
+1. Go to **Components -> Events Booking -> Configuration**.
+2. On **General**, find **Conversion Tracking Code**.
+3. Enter the complete code required by your tracking integration, including script tags where required, and save.
+4. Complete a test booking and inspect the generated page and the tracking service's test tools.
 
-[TRANSACTION_ID] : The payment transaction ID.
+Events Booking replaces supported placeholders before inserting the code. Common values are:
 
-[TOTAL_AMOUNT] : The amount (before discount, tax)
+| Tag | Value |
+| --- | --- |
+| `[ID]` | Registration record ID. |
+| `[TRANSACTION_ID]` | Payment transaction ID, when recorded. It may be empty before payment confirmation or for an offline booking. |
+| `[TOTAL_AMOUNT]` | Registration amount before discounts and tax. |
+| `[DISCOUNT_AMOUNT]` | Discount amount. |
+| `[TAX_AMOUNT]` | Tax amount. |
+| `[AMOUNT]` | Final registration amount after the price adjustments. For a deposit booking, do not assume this is only the amount collected now. |
+| `[PAYMENT_PROCESSING_FEE]` | Payment processing fee, if configured. |
+| `[ITEM_NAME]` | Payment description. |
 
-[DISCOUNT_AMOUNT] :The discount amount
+The monetary tags above are supplied as numeric amounts for tracking. Other registration/email tags can also be available; see [Email Tags](/email-tags). If a tag inserts a name or other text into JavaScript, ensure your code safely handles quotes and special characters. Use the tracking provider's current official implementation instructions for its required code.
 
-[TAX_AMOUNT] : The tax amount
+You can use [Conditional Text](/basic-setup/conditional-text) to restrict custom output based on a registration value, but a page-based condition does not replace payment confirmation or a later server-side event.
 
-[AMOUNT] : The amount due after discounts and tax.
+## Dedicated Purchase Plugins
 
-[PAYMENT_PROCESSING_FEE] : Payment processing fee (if enabled in the payment plugin)
+Events Booking also includes **Events Booking - Google Analytics Purchase** and **Events Booking - Meta Pixel Purchase**, enabled under **System -> Plugins**. These provide their own purchase code instead of requiring you to construct it in **Conversion Tracking Code**.
 
-[ITEM_NAME] : Description of the payment
+- For Google Analytics, configure **Load GA4 Google tag** and **Measurement ID**. If the Google tag is already loaded on your site, set **Load GA4 Google tag** to **No**. This plugin emits its purchase code on the completion page for **Paid**, fully paid registrations with a positive calculated value; it skips deposit payments.
+- For Meta Pixel, configure **Load Pixel's base code** and **Pixel ID**. Set the loading option to **No** if your site already initializes the pixel. The plugin runs on the completion page; do not assume its purchase event means payment has been independently verified.
 
-You can also use any other tags supported in email messages.
+Avoid recording the same purchase through both custom code and a dedicated plugin. Coordinate tracking with your site's consent controls.
+
+## Check the Result
+
+Test online and offline bookings separately, including delayed payment notifications. If you offer deposits or shopping cart checkout, check the amount and event data for those workflows too.
+
+Verify that the base tracking library is available, placeholders have been replaced, and the browser console has no JavaScript errors. Refreshing or revisiting the completion page can affect tracking counts; check your chosen integration's duplicate handling. Customers who never return from the payment provider may not trigger browser-based completion-page tracking.

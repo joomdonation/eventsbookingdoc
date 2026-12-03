@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/cancel-event'
 title: 'Cancel Event'
 published: true
 ---

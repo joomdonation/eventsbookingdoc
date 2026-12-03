@@ -1,4 +1,5 @@
 ---
+redirect: '/basic-setup/events/send-registrants'
 title: 'Send Registrants'
 published: true
 ---
