@@ -2,26 +2,36 @@
 title: 'Getting Help'
 ---
 
-Use any of these channels to get help setting up or using **Events Booking**.
+Use the documentation for setup instructions, the forum for general questions, and a support ticket for problems that need investigation on your site.
 
-1. Search the [Events Booking forum](https://joomdonation.com/forum/events-booking-general-discussion.html) to see if another user has already asked your question. If you can’t find an answer, open a new topic.
-2. Log in to our website and submit a new ticket to **Events Booking** category: [https://joomdonation.com/support-tickets.html](https://joomdonation.com/support-tickets.html)
-3. Drop us an email to services@joomdonation.com
-4. Use Contact Form at our website: [https://joomdonation.com/contact-us.html](https://joomdonation.com/contact-us.html)
-5. Contact me directly via Skype for urgent support. My Skype nickname is **os.tuanpn**
+## Choose a Support Channel
 
-We aim to respond within 24 hours on weekdays and 48 hours on weekends.
+| Channel | Best for |
+| --- | --- |
+| [Events Booking forum](https://joomdonation.com/forum/events-booking-general-discussion.html) | Questions about features, configuration, and usage. Search existing topics first; the answer may already be available. |
+| [Support tickets](https://joomdonation.com/support-tickets.html) | Suspected bugs, site-specific problems, or requests that need private information. Log in and select the **Events Booking** category. |
+| Email: **services@joomdonation.com** | Questions you need to send by email. |
+| [Contact form](https://joomdonation.com/contact-us.html) | An alternative way to contact us. |
 
->>>>> If you send us an email (to services@joomdonatiom.com or via contact form) but didn't receive our response, it is very likey that we missed your email for some reasons. In that case, please do help by re-sending the email. We never ignore any customers, so it is un-usual that we don't reply your email / support request.
+We aim to respond within **24 hours on weekdays** and **48 hours on weekends**. These are response targets, rather than guaranteed resolution times.
 
-___
+## What to Include
 
->>>>> If we ask for more information in a support ticket, reply in that ticket so we can follow the conversation. We may miss a separate email.
+A clear description helps us reproduce the problem and identify its cause. Where relevant, include:
 
-___
+- Your Joomla, PHP, and Events Booking versions.
+- What you are trying to achieve, what you expected, and what happened instead.
+- The steps needed to reproduce the problem, including the event, menu item, or payment method involved.
+- The URL of the affected page and the exact error message, if any.
+- Screenshots of the relevant settings or result.
+- Any recent changes, such as an extension update or a template change.
 
->>>>> For questions about how the extension works, post in the forum. We’ll reply there so other customers can see the answer.
+For a setup question, explain the result you want, rather than only asking which setting to change. For example: **"I want one person to book five places and enter a name for each attendee."** This helps us recommend the appropriate registration workflow.
 
-___
+If we need administrator or server access to investigate, we will explain what access is required and how to provide it privately. Do not include passwords or payment credentials in a public forum post.
 
->>>>> If your support request is related to a bug in the extension which you found, please submit support ticket, that's the prefered way. When you submit support ticket, you should include super admin account of your site to reduce the time. For a bug fixing support request, it is very likely that we will have to edit code directly on your server, so sending super admin account to us when you submit ticket will save time of both of us
+## Follow Up in the Same Conversation
+
+If we ask for more information in a support ticket, reply in that ticket so the description, investigation, and replies stay together.
+
+If you have not received an email response within the expected time, check your spam folder and follow up. You can also submit a support ticket and mention your earlier email.

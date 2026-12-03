@@ -5,9 +5,27 @@ taxonomy:
         - docs
 ---
 
-**Events Booking** requires a website built with [Joomla CMS](https://joomla.org). Check the Joomla technical requirements for your server at [https://joomla.org/about-joomla/technical-requirements.html](https://joomla.org/about-joomla/technical-requirements.html). Latest version of Events Booking only works with **Joomla 3.9.0+**. If you are using older Joomla version, submit a support ticket asking us sending old version of the extension which works with these old Joomla versions.
+Check the following requirements before installing or updating Events Booking.
 
-In addition to Joomla’s general requirements, **Events Booking** has the following requirements.
+## Joomla and PHP
 
-1.  **PHP 7.2.0+**. If your site is running on older version of PHP, please contact your hosting provider, ask them to change settings for your hosting account to use PHP 7.2.0+. If you cannot use PHP 7.2.0+ for some reasons, submit a support ticket asking us to send you Events Booking 3.17.6 (or older) which only requires PHP 5.4.0+.
-2.  If you use a payment plugin such as PayPal Pro, Authorize.net, Eway, NAB Transact, or Stripe to accept card details directly on your site, **have an SSL certificate installed**. Events Booking can still run without a certificate, but the card details customers submit will travel over the internet without encryption.
+| Requirement | Current minimum |
+| --- | --- |
+| Joomla | **Joomla 4.2.0 or later**. The current Events Booking release supports Joomla 4, Joomla 5, and Joomla 6. |
+| PHP | **PHP 7.4.0 or later**, subject to the requirements of your Joomla version. |
+
+Your server must satisfy both Events Booking's requirements and those of the Joomla version installed on your site. The PHP minimum above does not mean that every supported Joomla version can run on PHP 7.4. See the [Joomla technical requirements](https://joomla.org/about-joomla/technical-requirements.html) for your Joomla version.
+
+The minimum PHP requirement is planned to increase to **PHP 8.1** in a future release. PHP 7.4 remains the current minimum; check the requirements again before a future update and plan any hosting changes accordingly.
+
+## Existing Joomla 3 Sites
+
+The current Events Booking release cannot be installed on Joomla 3. A separate Joomla 3-compatible version is still available: **Events Booking 4.9.7** at the time of writing.
+
+That version is in **maintenance mode** and receives no new features. If you need it for an existing Joomla 3 site, [submit a support ticket](/getting-started/getting-help) to request the appropriate package. This guide describes the current release; some options and screenshots may differ in the Joomla 3 version.
+
+## Administrator Access
+
+You need a Joomla administrator account with permission to install extensions and configure Events Booking. If you manage the site for someone else, arrange that access before starting.
+
+Continue with [Installation & Upgrade](/getting-started/installation).
