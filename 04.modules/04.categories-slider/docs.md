@@ -5,41 +5,53 @@ visible: true
 published: true
 ---
 
-This module displays event categories in a slider. To use it, create an instance of **Events Booking - Categories Slider** and publish it in a module position in your site template.
-
-
-  
-The module has the following parameters.
-
-### Standard Parameters
-
-- **Parent Category: ** Choose a category to display only its subcategories.
-- **Categories**: Choose which subcategories of the selected **Parent Category** to display.
-- **Exclude Categories**: Select the categories you want to hide.
-- **Number Categories**: Enter how many categories to display.
-
-## Display Options
-- **Category Item Layout**: Choose the layout for each category.
-- **Enable Hover Effect**: Choose whether to show an effect when visitors hover over a category. This setting applies only when **Category Item Layout** is set to a layout other than **Overlay**.
-- **Hover Background Color**: Set the background color when a visitor hovers over a category.
-- **Hover Text Color**: Set the text color when a visitor hovers over a category.
-
-## Slider Options
-1. **Theme**: Choose the theme you want to use for the slider.
-2. **Arrows**: Choose whether to show navigation arrows.
-3. **Pagination**: Choose whether to show pagination controls.
-4. **Number Items**: Set how many slides are visible at once.
-5. **Auto Play**: Choose whether the slider advances automatically.
-6. **Speed**: Enter a larger number for faster movement.
-7. **Gap**: Set the space between slides using a CSS value such as 1em.
-
-## Reponsive Paramers
-
-Set how many category slides are visible at different viewport widths.
-
-- **Number Items Extra Small Viewport (less than 576px)**: Set how many slides to show on portrait phones.
-- **Number Items Small Viewport (less than 768px)**: Set how many slides to show on landscape phones.
-- **Number Items Medium Viewport (less than 992px)**: Set how many slides to show on tablets.
-- **Number Items Large Viewport (less than 1200px)**: Set how many slides to show on desktops.
+The **Events Booking - Categories Slider** module displays categories as slides, with their images, so visitors can pick the type of event they want. See [Create a Module](/modules#create-module) to add it to your site.
 
 ![Categories Slider](categories_slider.png "Categories Slider")
+
+## Choose Which Categories Are Shown
+
+| Setting | Purpose |
+| --- | --- |
+| **Parent Category** | Show the direct subcategories of this category. Leave it at the top level to show your main categories. |
+| **Categories** | Show only some of them. Select categories directly under the **Parent Category**. |
+| **Exclude Categories** | Hide the selected categories. |
+| **Number Categories** | The maximum number of categories. The default, 0, shows up to 1,000. |
+
+Categories are shown in their backend ordering, including categories which have no events. Use **Categories** or **Exclude Categories** to hide those. The module is not displayed if no category matches.
+
+## Display Options
+
+| Setting | Purpose |
+| --- | --- |
+| **Category Item Layout** | **Default**, **Overlay**, **Image Top**, or **Image Bottom**. The **Overlay** layout places the name on the image and has no description. |
+| **Enable Hover Effect** | Highlight a category when a visitor points at it. Not available for **Overlay**. |
+| **Hover Background Color** / **Hover Text Color** | Colors of the hover effect. Leave empty to use the default colors. |
+| **Fallback Menu Item** | Used for the category links. See [Shared Settings](/modules#common-settings). |
+
+Upload an image for each [category](/basic-setup/categories) to get an even look. The number of events appears with each category if **Show Number Of Events** is enabled in Configuration.
+
+A category opens at its **Category Detail URL** if it has one. Otherwise, it opens its **Categories** menu item if there is one, or the category page.
+
+## Slider Options
+
+| Setting | Purpose |
+| --- | --- |
+| **Theme** | **Default**, **Sea Green**, or **Skye Blue**. |
+| **Arrows** / **Pagination** | Show the navigation arrows, and the dots below the slider. |
+| **Number Items** | Slides visible at once. The default is 3. |
+| **Auto Play** | Advance the slides automatically, every five seconds. The default is **Yes**. |
+| **Speed** | Duration of the slide transition in milliseconds. The default is 300. A larger number gives a slower transition. |
+| **Gap** | Space between slides, as a CSS value such as `1em`. |
+| **Pre Text** / **Post Text** | Text above and below the slider. |
+
+## Responsive Settings
+
+Set how many slides are visible on smaller screens. With the value 0, the setting of the next larger screen size applies, and finally **Number Items**.
+
+| Setting | Screen width | Suggested value |
+| --- | --- | --- |
+| **Number Items Extra Small Viewport** | Less than 576px (portrait phones) | 1 |
+| **Number Items Small Viewport** | Less than 768px (landscape phones) | 2 |
+| **Number Items Medium Viewport** | Less than 992px (tablets) | 2 |
+| **Number Items Large Viewport** | Less than 1200px (small desktops) | 3 |

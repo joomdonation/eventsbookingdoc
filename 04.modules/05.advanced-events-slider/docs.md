@@ -5,43 +5,64 @@ visible: true
 published: true
 ---
 
-Use this module to display events in a slider. To use it, create an instance of **Events Booking - Events Slider** and publish it in a module position in your site template.
+The **Events Booking - Advanced Events Slider** module displays events as slides, for example featured events on your homepage. See [Create a Module](/modules#create-module) to add it to your site.
+
 ![Advanced Events Slider](advanced_events_slider.png "advanced_events_slider")
-  
-The module has the following parameters.
 
-### Standard Parameters
+Select the **Default** or **Grid** layout with **Layout** on the **Advanced** tab. **Grid** displays each slide as an event card.
 
-1. **Display Event Type**: Choose **Upcoming Events**, **Past Events**, or **All**.
-2. **Show Short Description**: Choose whether to show each event’s short description.
-3. **Only Show Featured Events**: Set to Yes to show only events marked as Featured.
-4. **Categories**: Select which categories to include. Leave this setting blank to include all categories.
-5. **Locations**: Select which locations to include. Leave this setting blank to include all locations.
-6. **Exclude Categories**: If you want to exclude events from certain categories from being displayed, select these categories in this parameter.
-7. **Speakers**: Select speakers to display only events with those speakers.
-8. **Show children events**: Choose whether to show child events in the module.
-9. **Created By**: If you select a user in this parameter, only events created by this user will be displayed.
-10. **Duration Filter**: Select the duration which you want to display events from (Today, Tomorrow....).
-11. **Number Events**: Enter how many events to display. The default is 6.
-12. **Order By**: Choose how to sort the events.
-13. **Order Direction**: Choose ASC (ascending) or DESC (descending).
-14. **Menu Item ID**: Enter the ID of the menu item to use for SEF links to events in this module when Events Booking cannot find a matching menu item. Leave it blank to use the default menu item.
+## Choose Which Events Are Shown
+
+| Setting | Purpose |
+| --- | --- |
+| **Display Event Type** | **Upcoming Events** (default), **Past Events**, or **All**. |
+| **Hide Past Events** | Shown for **All**. Set to **Yes** to leave out past events. With **No**, the global **Hide Past Events** setting in Configuration still applies. |
+| **Categories** / **Exclude Categories** | Show or hide events of the selected categories. Subcategories are not included automatically, so select them too. |
+| **Locations** | Show only events at the selected locations. |
+| **Speakers** / **Created By** | Show only events with the selected speakers, or created by one user. |
+| **Duration Filter** | **All Dates**, **Today**, **Tomorrow**, **This Week**, **Next Week**, **This Month**, or **Next Month**. |
+| **Show Children Events** | Include the child events of [recurring events](/basic-setup/events/recurring-events). The default is **Yes**. |
+| **Only Show Featured Events** | Show featured events only. |
+| **Order By** / **Order Direction** | Order by **Event Date**, **Event Title**, or **Ordering**. For upcoming events, keep **Event Date** and **ASC**. To order them differently, set **Display Event Type** to **All** and **Hide Past Events** to **Yes**. |
+| **Number Events** | The total number of slides. The default is 6. |
+| **Fallback Menu Item** | Used for links to events. See [Shared Settings](/modules#common-settings). |
+
+The module is not displayed if no event matches.
+
+## Display Options
+
+| Setting | Layouts | Purpose |
+| --- | --- | --- |
+| **Thumbnail Width** | Default | **Full Width**, or **Auto (Original Size)**. |
+| **Show Short Description** | Both | Show the short description. |
+| **Short Description Limit (characters)** | Both | Shorten the description. 0 shows it in full. Useful to keep slides at a similar height. |
+| **Event Item Layout** | Grid | Style of the event card. |
+| **Show Category** | Grid | Show the main category on the event image. |
+| **Category Background Color** / **Category Text Color** | Grid | Colors of the category label. |
+| **Use Background Color From Category** / **Use Text Color From Category** | Grid | Use the colors set in each category instead. |
+| **Event Datetime Color** | Grid | Color of the date and time. |
+| **Show Register Buttons** | Grid | Show registration buttons. The default is **Yes**. |
 
 ## Slider Settings
-1. **Theme**: Choose the theme you want to use for the slider.
-2. **Arrows**: Choose whether to show navigation arrows.
-3. **Pagination**: Choose whether to show pagination controls.
-4. **Number Items**: Set how many slides are visible at once.
-5. **Auto Play**: Choose whether the slider advances automatically.
-6. **Speed**: Enter a larger number for faster movement.
-7. **Gap**: Set the space between slides using a CSS value such as 1em.
 
-## Reponsive Paramers
+| Setting | Purpose |
+| --- | --- |
+| **Theme** | **Default**, **Sea Green**, or **Skye Blue**. |
+| **Arrows** / **Pagination** | Show the navigation arrows, and the dots below the slider. |
+| **Number Items** | Slides visible at once. The default is 3. |
+| **Auto Play** | Advance the slides automatically. The default is **Yes**. |
+| **Auto Play Interval (Milliseconds)** | Time between slides. The default is 5000, which is five seconds. |
+| **Speed** | Duration of the slide transition in milliseconds. The default is 300. A larger number gives a slower transition. |
+| **Gap** | Space between slides, as a CSS value such as `1em`. |
+| **Pre Text** / **Post Text** | Text above and below the slider. |
 
-Set how many event slides are visible at different viewport widths.
+## Responsive Settings
 
-- **Number Items Extra Small Viewport (less than 576px)**: Set how many slides to show on portrait phones.
-- **Number Items Small Viewport (less than 768px)**: Set how many slides to show on landscape phones.
-- **Number Items Medium Viewport (less than 992px)**: Set how many slides to show on tablets.
-- **Number Items Large Viewport (less than 1200px)**: Set how many slides to show on desktops.
+Set how many slides are visible on smaller screens. With the value 0, the setting of the next larger screen size applies, and finally **Number Items**.
 
+| Setting | Screen width | Suggested value |
+| --- | --- | --- |
+| **Number Items Extra Small Viewport** | Less than 576px (portrait phones) | 1 |
+| **Number Items Small Viewport** | Less than 768px (landscape phones) | 2 |
+| **Number Items Medium Viewport** | Less than 992px (tablets) | 2 |
+| **Number Items Large Viewport** | Less than 1200px (small desktops) | 3 |

@@ -2,16 +2,60 @@
 title: Modules
 ---
 
-Publish Events Booking modules in your Joomla template’s module positions to display events, offer search, or help visitors browse by category or location.
+Events Booking modules show events, search forms, maps, and browsing lists in the positions of your Joomla template, for example in a sidebar or on the homepage. They are installed together with Events Booking.
 
-- [Upcoming Events](/modules/upcoming-events)
-- [Mini Calendar](/modules/mini-calendar)
-- [Map](/modules/events-map) — Show event locations on a map.
-- [Categories Slider](/modules/categories-slider)
-- [Advanced Events Slider](/modules/advanced-events-slider)
-- [Search](/modules/search) — Let visitors search by keyword, category, or location.
-- [Categories](/modules/categories) — Let visitors browse events by category.
-- [Locations](/modules/locations) — Let visitors browse events by venue.
-- [Cities](/modules/cities) — Let visitors browse events by city.
-- [States](/modules/states) — Let visitors browse events by state.
-- [Cart](/modules/cart) — Show selected events and link to checkout.
+## Choose a Module
+
+| To... | Module name in Joomla | Guide |
+| --- | --- | --- |
+| List upcoming, past, or all events | **Events Booking - Upcoming Events** | [Upcoming Events](/modules/upcoming-events) |
+| Show a small monthly calendar | **Events Booking - Mini Calendar** | [Mini Calendar](/modules/mini-calendar) |
+| Show event locations on a map | **Events Booking - Map** | [Map](/modules/events-map) |
+| Show categories in a slider | **Events Booking - Categories Slider** | [Categories Slider](/modules/categories-slider) |
+| Show events in a slider | **Events Booking - Advanced Events Slider** | [Advanced Events Slider](/modules/advanced-events-slider) |
+| Let visitors search for events | **Events Booking - Search Events** | [Search](/modules/search) |
+| Browse events by category | **Events Booking - Event Categories** | [Categories](/modules/categories) |
+| Browse events by location | **Events Booking - Events By Location** | [Locations](/modules/locations) |
+| Browse events by city | **Events Booking - Events By City** | [Cities](/modules/cities) |
+| Browse events by state | **Events Booking - Events By State** | [States](/modules/states) |
+| Show the contents of the shopping cart | **Events Booking - Cart Module** | [Cart](/modules/cart) |
+| Show the latest registrations in the administrator area | **Events Booking - Latest Registrants** | [Latest Registrants](/modules/latest-registrants) |
+
+To display a whole Events Booking page, such as a full calendar, in a module position, use the [Easy View Module](/advanced-features/easy-view-module).
+
+<a id="create-module"></a>
+
+## Create a Module
+
+1. Go to **Content -> Site Modules** and click **New**.
+2. Select the module, using the names in the table above.
+3. Enter a **Title**, then choose the settings of the module.
+4. Choose a **Position** of your template and set **Status** to **Published**.
+5. On the **Menu Assignment** tab, choose the pages on which the module appears. Check **Access** too.
+6. Click **Save**, then open one of those pages on the frontend.
+
+<a id="common-settings"></a>
+
+## Settings Shared by Several Modules
+
+Not every module has all of these settings.
+
+| Setting | Purpose |
+| --- | --- |
+| **Fallback Menu Item** | The menu item used to build links when no menu item fits better. You can select a **Categories**, **Category**, **Calendar**, **Full Calendar**, **Upcoming Events**, or **Search** menu item. With **Use Default**, Events Booking uses the **Default Menu Item** from its Configuration, or finds a suitable menu item itself. It affects the address of the linked page, and which modules and template style appear there. See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). |
+| **Pre Text** and **Post Text** | Your own text above and below the content of the module. |
+| **Layout** (**Advanced** tab) | Choose one of the layouts of the module, or a layout override of your template. The Search module has its own **Module Layout** setting instead. |
+| **Show On Pages** (**Advanced** tab) | Hide the module on particular Events Booking or other component pages. See below. |
+| **Caching** (**Advanced** tab) | Standard Joomla module caching. Select **No caching** if the content must always be current, or depends on the visitor. |
+
+### Hide a Module on Certain Pages
+
+**Menu Assignment** works with menu items. Use **Show On Pages** when you need to hide a module by the type of page, even if that page has no menu item of its own.
+
+Start the value with `!`, followed by a component and its view names. Separate views with commas, and components with semicolons:
+
+```text
+!com_eventbooking:event,register; com_content:article
+```
+
+This hides the module on Events Booking event details and registration pages, and on Joomla articles. Leave the field empty to show the module on all pages selected in **Menu Assignment**.
