@@ -8,11 +8,15 @@ You can create a menu item that opens a form for submitting a location directly 
 
 ## Permission configuration
 
-Go to Events Booking -> Configuration or any Events Booking page in the administrator area. Click Options in the toolbar, select a user group such as Registered, and set **Front-end Locations Creation** to **Allowed**. Joomla permissions are inherited, so child groups such as Author, Editor, and Publisher also receive this permission.
+Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select a user group such as **Registered**, and set **Front-end Locations Creation** to **Allowed**. Joomla permissions are inherited, so child groups such as Author, Editor, and Publisher also receive this permission.
+
+Give this permission to logged in user groups only. Locations created by guests do not belong to a user account.
 
 ![frontend-location-permission](frontend-location-permission.png "frontend-location-permission")
 
 ## Create menu item
-Create an Events Booking menu item of type **Submit Location**. It opens the form shown below. Users can select the locations they create here when submitting events from the frontend.
+Create an Events Booking menu item of type **Submit Location**. You can add **Intro Text** to be displayed at the top of the form. Guests without permission are asked to log in.
 
 ![submit-location](submit-location.png "submit-location")
+
+After saving, users are taken to the [Manage Locations](/frontend-management/manage-locations) page. A published location can then be selected when they [submit events](/frontend-management/submit-event) from the frontend.

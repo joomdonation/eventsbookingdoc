@@ -46,6 +46,7 @@ The settings below are specific to Events Booking. For Grid Layout, some of them
 | Setting | Layouts | Purpose |
 | --- | --- | --- |
 | **Order By** and **Order Direction** | All | Order categories by **Ordering** (the default), **Title**, or **ID**. |
+| **Hide Children Categories** | All | Hide the list of subcategories on category pages opened from here. |
 | **Hide Children Events** | All | Hide the child events of [recurring events](/basic-setup/events/recurring-events) from the event counts and from the category pages opened from here. |
 | **Intro Text** | All | Text at the top of the page. It is replaced by the category description when you select a **Category** on the Details tab. |
 | **Image Lazy Loading** and **Lazy Loading Start Index** | All | Delay loading of images until visitors scroll to them, starting from the given position in the list. |

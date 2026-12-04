@@ -32,7 +32,7 @@ On the **Details** tab, select a **Category** to display only events from that c
 | **Categories** / **Exclude Categories** | Show or hide events of the selected categories. **Categories** is used only when no **Category** is selected on the Details tab. |
 | **Locations** / **Exclude Locations** | Show or hide events at the selected locations. |
 | **Created By** / **Speakers** | Show only events created by a user, or with the selected speakers. |
-| **City** | Show only events whose location is in this city. |
+| **City** / **State** | Show only events whose location is in this city or state. |
 | **Hide Past Events** | **Yes**, **No**, or **Use Configuration** (the default). |
 | **Hide Children Events** | Hide the child events of [recurring events](/basic-setup/events/recurring-events). The default is **No**. |
 | **Hide Full Events** | Hide events which have reached their capacity. |
@@ -46,7 +46,7 @@ On the **Details** tab, select a **Category** to display only events from that c
 | **Link Event To Registration Form** | Clicking an event opens its registration form while registration is possible. Otherwise, it opens the event details page. |
 | **Show Event Icon** | Show an icon next to event titles. An event image is shown instead when images are enabled in Configuration and the event has one. |
 | **Calendar Legend Position** | Show the category color legend at the **Top** or **Bottom**. |
-| **Override Fallback Menu Item** | See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). On this page, the selected item is also used when visitors change month, so leave it empty unless you need it. |
+| **Override Fallback Menu Item** | See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). |
 | **Intro Text** | Text above the calendar. If you select a category on the Details tab, or exactly one in **Categories**, that category's description is shown instead. |
 
 ## Calendar - Weekly Layout
@@ -65,6 +65,7 @@ On the **Details** tab, select a **Category** to display only events from that c
 | **Category** (Details tab) | Show events of one category. |
 | **Default Daily Start Date** | The day shown when the page opens. Leave it empty for today. |
 | **Categories** / **Exclude Categories** | Filter events by category. |
+| **Locations** | Show only events at the selected locations. |
 
 A fixed start date stays the same until you change it, so leave it empty for a calendar which should follow the current date.
 

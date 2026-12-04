@@ -55,7 +55,7 @@ An event normally stays on the list until both its start date and its cut-off da
 | **From Date** / **To Date** | Show only events whose **Event Date** is within this range. |
 | **Hide Children Events** | Hide the child events of [recurring events](/basic-setup/events/recurring-events). While later dates remain, a parent event which has started shows the date of its next child event. The default is **No**. |
 | **Only Show Featured Events** | Show featured events only. |
-| **Order By** | **Event Date** (the default), **Event Title**, **Cut Off Date**, or **Ordering**. Events are listed in ascending order, so the soonest event comes first when ordered by date. |
+| **Order By** and **Order Direction** | Order events by **Event Date** (the default), **Event Title**, **Cut Off Date**, or **Ordering**. With the default **ASC** direction, the soonest event comes first when ordered by date. Choose **DESC** to reverse the order. |
 | **Number Events** | Number of events per page. |
 | **Override Fallback Menu Item** and **Always Use Override Menu Item for Event Links** | See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). |
 

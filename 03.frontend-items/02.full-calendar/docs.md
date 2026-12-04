@@ -26,7 +26,7 @@ Create an **Events Booking** menu item of type **Full Calendar**. The settings b
 | **Categories** / **Exclude Categories** | Show or hide events of the selected categories. **Categories** is used only when no **Category** is selected on the Details tab. |
 | **Locations** / **Exclude Locations** | Show or hide events at the selected locations. |
 | **Created By** / **Speakers** | Show only events created by a user, or with the selected speakers. |
-| **City** | Show only events whose location is in this city. |
+| **City** / **State** | Show only events whose location is in this city or state. |
 | **Hide Past Events** | **Yes**, **No**, or **Use Configuration** (the default). |
 | **Hide Children Events** | Hide the child events of [recurring events](/basic-setup/events/recurring-events). The default is **No**. |
 | **Hide Full Events** | Hide events which have reached their capacity. |
@@ -39,6 +39,7 @@ Create an **Events Booking** menu item of type **Full Calendar**. The settings b
 | **Link Event To Registration Form** | Clicking an event opens its registration form while registration is possible. Otherwise, it opens the event details page. |
 | **Open Event In New Tab** | Keep the calendar open while visitors read about an event. |
 | **Show Filter Bar** | Let visitors filter by keyword, category, and location. The category list is hidden when a **Category** is selected on the Details tab, and the location list is hidden when the menu item selects locations. |
+| **Override Fallback Menu Item** | See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). |
 | **Intro Text** | Text above the calendar. |
 
 ## Calendar Display Options Tab
@@ -66,8 +67,13 @@ These settings use [Moment.js format codes](https://momentjs.com/docs/#/displayi
 | **Event Time Format** | Time shown with each event. | **HH:mm** (24-hour). Enter **h:mm a** for the 12-hour format. |
 | **Slot Label Format** | Times down the side of time grid views. | **h:mm a** |
 | **Title Format Month** | Calendar title in month view. | **MMMM YYYY** |
+| **Title Format Week** | Calendar title in week view. | **MMM D YYYY** |
 | **Day Header Format Week** | Column headings in week view. | **ddd M/D** |
 | **Title Format Day** | Calendar title in day view. | **MMMM D YYYY** |
+| **List Day Format** | Left side of the day headings in list views. | **dddd** |
+| **List Day Side Format** | Right side of the day headings in list views. | **MMMM D, YYYY** |
+
+While **Title Format Week** or **List Day Side Format** keeps its default value, the calendar formats those dates to suit the visitor's language. Enter a different value to use your own format.
 
 ## Related Configuration
 
