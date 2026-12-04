@@ -45,17 +45,23 @@ Not every module has all of these settings.
 | **Fallback Menu Item** | The menu item used to build links when no menu item fits better. You can select a **Categories**, **Category**, **Calendar**, **Full Calendar**, **Upcoming Events**, or **Search** menu item. With **Use Default**, Events Booking uses the **Default Menu Item** from its Configuration, or finds a suitable menu item itself. It affects the address of the linked page, and which modules and template style appear there. See [Menu Items and Links to Events](/frontend-items#event-links-and-menu-routing). |
 | **Pre Text** and **Post Text** | Your own text above and below the content of the module. |
 | **Layout** (**Advanced** tab) | Choose one of the layouts of the module, or a layout override of your template. The Search module has its own **Module Layout** setting instead. |
-| **Show On Pages** (**Advanced** tab) | Hide the module on particular Events Booking or other component pages. See below. |
+| **Show On Pages** (**Advanced** tab) | Show or hide the module on particular Events Booking or other component pages. See below. |
 | **Caching** (**Advanced** tab) | Standard Joomla module caching. Select **No caching** if the content must always be current, or depends on the visitor. |
 
-### Hide a Module on Certain Pages
+### Show or Hide a Module on Certain Pages
 
-**Menu Assignment** works with menu items. Use **Show On Pages** when you need to hide a module by the type of page, even if that page has no menu item of its own.
+**Menu Assignment** works with menu items. Use **Show On Pages** when you need to show or hide a module by the type of page, even if that page has no menu item of its own.
 
-Start the value with `!`, followed by a component and its view names. Separate views with commas, and components with semicolons:
+Enter a component followed by its view names. Separate views with commas, and components with semicolons. To show the module **only** on those pages, enter for example:
+
+```text
+com_eventbooking:category,event
+```
+
+This shows the module on Events Booking category and event details pages only. To show it everywhere **except** on certain pages, start the value with `!`:
 
 ```text
 !com_eventbooking:event,register; com_content:article
 ```
 
-This hides the module on Events Booking event details and registration pages, and on Joomla articles. Leave the field empty to show the module on all pages selected in **Menu Assignment**.
+This hides the module on Events Booking event details and registration pages, and on Joomla articles. The module can only appear on pages selected in **Menu Assignment**. Leave the field empty to show it on all of them.

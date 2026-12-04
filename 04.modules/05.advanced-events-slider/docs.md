@@ -23,7 +23,7 @@ Select the **Default** or **Grid** layout with **Layout** on the **Advanced** ta
 | **Duration Filter** | **All Dates**, **Today**, **Tomorrow**, **This Week**, **Next Week**, **This Month**, or **Next Month**. |
 | **Show Children Events** | Include the child events of [recurring events](/basic-setup/events/recurring-events). The default is **Yes**. |
 | **Only Show Featured Events** | Show featured events only. |
-| **Order By** / **Order Direction** | Order by **Event Date**, **Event Title**, or **Ordering**. For upcoming events, keep **Event Date** and **ASC**. To order them differently, set **Display Event Type** to **All** and **Hide Past Events** to **Yes**. |
+| **Order By** / **Order Direction** | Order by **Event Date**, **Event Title**, or **Ordering**. For upcoming events, the default of **Event Date** and **ASC** shows the soonest event first. |
 | **Number Events** | The total number of slides. The default is 6. |
 | **Fallback Menu Item** | Used for links to events. See [Shared Settings](/modules#common-settings). |
 

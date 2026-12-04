@@ -26,7 +26,7 @@ Categories are shown in their backend ordering. The module is not displayed if n
 
 | Setting | Purpose |
 | --- | --- |
-| **number_columns** | Number of columns: 2 (default), 3, 4, or 6. |
+| **Number Columns** | Number of columns: 2 (default), 3, 4, or 6. |
 | **Category Item Layout** | **Default**, **Overlay**, **Image Top**, or **Image Bottom**. |
 | **Enable Hover Effect** | Highlight a category when a visitor points at it. Not available for **Overlay**. |
 | **Hover Background Color** / **Hover Text Color** | Colors of the hover effect. |

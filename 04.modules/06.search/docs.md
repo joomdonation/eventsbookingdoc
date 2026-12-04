@@ -35,7 +35,7 @@ Distances are in kilometers or miles, following **Radius Search Distance** in Co
 | **Search Result Order Direction** | **ASC**, **DESC**, or the direction from Configuration. |
 | **Module Layout** | **Default Layout** stacks the fields, for sidebars. **Horizontal Layout** places them in a row, for wide positions. |
 | **Fallback Menu Item** | The results page opens under this menu item. Create a **Search** menu item and select it to control the modules and template style of the results page. |
-| **Pre Text** / **Post Text** | Text above and below the form. Shown in **Default Layout** only. |
+| **Pre Text** / **Post Text** | Text above and below the form. |
 
 Whether past events appear in the results follows **Hide Past Events** in Configuration.
 

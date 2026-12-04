@@ -32,10 +32,10 @@ Select the layout with **Layout** on the **Advanced** tab.
 | **Month** | Show only events starting in one month of the year. |
 | **From Date** / **To Date** | Show only events starting within this period. |
 | **Show Events In Next Number Days** | Shown for **Upcoming Events**. Show events starting from today up to this number of days ahead. It replaces **From Date** and **To Date**. |
-| **Show Children Events** | Include the child events of [recurring events](/basic-setup/events/recurring-events). The default is **Yes**. With **No**, an upcoming parent event which has already started shows the date of its next child event. |
+| **Show Children Events** | Include the child events of [recurring events](/basic-setup/events/recurring-events). The default is **Yes**. With **No**, and upcoming events ordered by **Event Date** and **ASC**, a parent event which has already started shows the date of its next child event. |
 | **Only Show Featured Events** | Show featured events only. |
-| **Only Show User's Registered Events** | Show only events the current user has registered for, including registrations still awaiting offline payment. Set the module's **Access** to **Registered** when you use it. |
-| **Order By** / **Order Direction** | Order by **Event Date**, **Event Title**, **Cut Off Date**, or **Ordering**. For upcoming events, keep **Event Date** and **ASC** so the soonest event comes first. To order them differently, set **Display Event Type** to **All** and **Hide Past Events** to **Yes**. |
+| **Only Show User's Registered Events** | Show only events the current user has registered for, including registrations still awaiting offline payment. Guests see no events, so set the module's **Access** to **Registered** to hide it from them, and select **No caching** because the list depends on the visitor. |
+| **Order By** / **Order Direction** | Order by **Event Date**, **Event Title**, **Cut Off Date**, or **Ordering**. For upcoming events, the default of **Event Date** and **ASC** shows the soonest event first. |
 | **Number Events** | How many events to show. The default is 6. |
 
 If **Display Featured Events On Top** is enabled in Configuration, featured events come first. How long an event counts as upcoming follows your Configuration, as described in [Which Events Are Shown](/frontend-items/upcoming-events#menu-parameters).
@@ -60,7 +60,7 @@ These settings are on the **Display Options** tab.
 | **Show Details Button** | Grid | Add a button which opens the event details. |
 | **Event Item Layout**, **Category Background Color**, **Event Datetime Color** | Grid | Style the event cards. |
 
-**Fallback Menu Item**, **Pre Text**, **Post Text**, and **Show On Pages** are described in [Shared Settings](/modules#common-settings). **Post Text** is not displayed in the **Grid** layout.
+**Fallback Menu Item**, **Pre Text**, **Post Text**, and **Show On Pages** are described in [Shared Settings](/modules#common-settings).
 
 ## Example
 

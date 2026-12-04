@@ -7,7 +7,7 @@ The **Events Booking - Events By State** module lists, in alphabetical order, th
 
 ## Set Up the Module
 
-1. Fill in the **State** of **every** [location](/basic-setup/locations) which has events, and spell each state the same way everywhere. A location without a state produces a blank entry in the list, and different spellings appear as different states.
+1. Fill in the **State** of **every** [location](/basic-setup/locations) which has events, and spell each state the same way everywhere. A location without a state is left out of the list, and different spellings appear as different states.
 2. Make sure your events have a location.
 3. [Create the module](/modules#create-module) **Events Booking - Events By State**.
 
