@@ -4,74 +4,70 @@ published: true
 media_order: 'name_badge_settings.png,event_name_badge_settings.png'
 ---
 
-Use **Events Booking** to design and generate **Name Badges** for registrants attending your events. Follow these steps to set up the feature.
-
-This feature is not yet available on Public Release. I write the documentation here quickly to guide potential customer to use and get feedback from them and we might include this in core package in the future.
+Create printable name badges, for example to show each attendee's name and organization at a conference. Events Booking fills a badge template with registration data and arranges the badges on sheets, which you print from your browser.
 
 ## Enable Name Badge
-Name Badge is disabled by default. If you want to use this feature, please go to Events Booking -> Configuration, look at Name Badge Settings tab, set **Activate Name Badge Feature** config option to **Yes**. You can also setup some other parameters of the name badge such as Name Badge Layout,  Page Format, Page Orientation, Background image....
 
-If the Name Badge layout are the same for all events, you should design **Name Badge Layout**, **Background Image**... in this configuration page and it will be used as default settings for all events.
+1. Go to **Events Booking -> Configuration** and open the **Badge Settings** tab.
+2. Set **Enable Badge Feature** to **Yes**.
+3. Choose your paper and badge sizes, and enter your design in **Badge Template**.
+4. Click **Save**.
 
+| Setting | Purpose |
+| --- | --- |
+| **Paper Size** | A4, A6, or Letter, portrait or landscape. |
+| **Page Margin (mm)** | Margin around the sheet. The default is **10**. |
+| **Badge Size Preset** | **Small Badge (90 x 55 mm)**, **ID Card (85 x 54 mm)**, **Conference Badge (105 x 74 mm)** (the default), **Large Badge (148 x 105 mm)**, or **Custom**. |
+| **Badge Custom Size** | Width and height in millimeters, used with **Custom**. |
+| **Horizontal Gap Between Badges (mm)** and **Vertical Gap Between Badges (mm)** | Space between badges, for example to match perforated badge stock. |
+| **Cut Guide** | **None**, **Dashed Border**, or **Crop Marks**. |
+| **Badge Template** | The content of one badge. |
 
-![name_badge_settings](name_badge_settings.png "name_badge_settings")
+The number of badges on each sheet depends on these sizes. For example, A4 portrait with a 10 mm margin and no gaps holds three Conference Badges, one per row. If a badge cannot fit on the paper, you see an error when exporting; reduce the badge size or margin, or choose larger paper.
 
-## Enable Name Badge For Each Event
-**Name Badge** can be On/Off on individual event basis. If you enable Name Badge in configuration, When you create/edit an event, you will see a tab called Name Badge Settings. Set **Name Badge** parameter to **Yes** if you want to generate Name Badge for registrants of this event. You can also change Name Badge settings for this specific event if you want to override the default global settings above.
+<a id="enable-name-badge-for-each-event"></a>
 
-![event_name_badge_settings](event_name_badge_settings.png "event_name_badge_settings")
+## Customize the template for an event
+
+To give one event a different design, edit it, open the **Badge Settings** tab, and enter its **Badge Template**. Leave the template empty to use the one from Configuration. You don't need to change **Enable Badge Feature** on this tab in order to export badges.
+
+Paper size, margin, badge size, gaps, and cut guide always come from Configuration.
+
+<a id="supported-tags"></a>
 
 ## Supported tags
-Below are list of all the tags which you can use to design your certificate
 
-### Event Information tags
-- [EVENT_TITLE]
-- [EVENT_DATE]
-- [EVENT_DATE_DATE] (event date without the time)
-- [EVENT_DATE_TIME]
-- [EVENT_END_DATE]
-- [EVENT_END_DATE_DATE]
-- [EVENT_END_DATE_TIME]
-- [SHORT_DESCRIPTION]
-- [DESCRIPTION]
-- [EVENT_CAPACITY]
-- [INDIVIDUAL_PRICE]
-- [PRICE_TEXT]
-- [LOCATION]
-- [LOCATION_NAME]
+<a id="event-information-tags"></a>
+<a id="registration-information"></a>
 
-### Registration information
-- [ID] (registration record ID)
-- [FIRST_NAME]
-- [LAST_NAME]
-- [NAME] (first_name and last_name combined)
-- Any custom fields using the syntax [NAME_OF_FIELD_IN_UPPERCASE], for example, if you have a custom field name registration_type, then the tag is [REGISTRATION_TYPE]
-- [COUPONCODE]
-- [USERNAME]
-- [USER_ID]
-- [NUMBER_REGISTRANTS]
-- [GROUP_MEMBERS_NAMES]
-- [INVOICE_NUMBER]
-- [TOTAL_AMOUNT]
-- [DISCOUNT_AMOUNT]
-- [TAX_AMOUNT]
-- [PAYMENT_PROCESSING_FEE]
-- [AMOUNT] (This is the final payment amount users have to pay, amount after discount, tax...)
-- [DEPOSIT_AMOUNT]
-- [DUE_AMOUNT]
-- [PAYMENT_METHOD]
-- [PAYMENT_DATE]
-- [TRANSACTION_ID]
-- [REGISTRATION_STATUS]
-- [TICKET_TYPES] (if you use the Ticket Types feature)
-- [REGISTER_DATE]
+| Tag | Content |
+| --- | --- |
+| **[FIRST_NAME]**, **[LAST_NAME]** | The attendee's name. |
+| **[ORGANIZATION]** | The attendee's organization. |
+| **[EVENT_TITLE]** | The event title. |
+| **[EVENT_DATE]**, **[EVENT_DATE_DATE]**, **[EVENT_DATE_TIME]** | The event date and time, together or separately. |
+| **[LOCATION_NAME]** | The location name. |
+| **[TICKET_NUMBER]** | The [ticket](/advanced-features/tickets-pdf) number, if one has been issued. |
+| **[TICKET_QRCODE]** | QR code for the [built-in or handheld check-in scanner](/advanced-features/check-in-registrants). |
 
+For another registration field, use its **Name** in uppercase inside brackets; a field named `job_title` uses **[JOB_TITLE]**. If a registrant has no value for a custom field, the tag itself can remain on the badge, so check the preview before printing. The badge template supports fewer tags than emails and tickets; for example, use **[FIRST_NAME] [LAST_NAME]** rather than **[NAME]**.
 
-## Download Name Badge For Registrants
-You can go to Events Booking -> Registrants, filter for the Registration Records you want to generate Name  Badge, then click the **Actions -> Download Name Badges** button in the toolbar to generate Name Badges for these filter registrants. If you want to download badges for certain registrants only, select the checkbox next to the registration records you want before clicking on Download Name Badges button.
+<a id="download-name-badge-for-registrants"></a>
 
-## Allow Registrants To Download Name Badge
+## Preview and print badges
 
-If you want to allow registrants to download Name Badges themself, you can insert the tag [DOWNLOAD_NAME_BADGE_LINK] into the email message you want (for example, registration completed email or checked in success email....). Registrants can then click on the link to download the badge themself
+1. Go to **Events Booking -> Registrants** and select an event in the event filter. **Export Badges** appears only when an event is selected and the badge feature is enabled.
+2. Select the checkboxes of the registrations you want badges for. To print badges for the whole event, filter the list to the registrants you want, for example **Paid** ones, show all of them on one page, and check the box in the table header.
+3. Click **Export -> Export Badges**. A print preview opens.
+4. Check the badges, then click **Print Badges**.
+5. In your browser's print dialog, select the same paper size and orientation, print at actual size (100%), and turn off headers and footers. Print a test sheet before using badge stock.
 
-If you use checked in registrants using a QR code feature, you can also insert that tag into checked in success message and download the Name Badge, print it and send to your registrant after they are successfully checked in.
+Always select the registrations first. The filters on the Registrants screen do not limit the export when nothing is selected, so you could get badges for cancelled or unpaid registrations.
+
+When member information is collected, selecting a group billing record prints badges for its members, and the billing record itself gets no badge. Without member information, a group gets only the badge of its billing record.
+
+<a id="allow-registrants-to-download-name-badge"></a>
+
+## Distribute badges
+
+Badges are printed from Registrants Management; there is no badge download link to send to registrants. To send attendees a document they can download themselves, use [PDF tickets](/advanced-features/tickets-pdf) or [certificates](/advanced-features/certificates).

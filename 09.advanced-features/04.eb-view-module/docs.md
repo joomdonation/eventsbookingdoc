@@ -2,7 +2,7 @@
 title: 'EB View Module'
 ---
 
->>>This module is now deprecated and should be used for Events Booking older than 4.1.0 only. From Events Booking 4.1.0, please use [Easy View Module](/advanced-features/easy-view-module) which is much simpler to set up.
+>>>This module is deprecated and is not included in the current Events Booking package. These instructions are for sites running versions older than 4.1.0. From Events Booking 4.1.0, please use [Easy View Module](/advanced-features/easy-view-module), which is much simpler to set up.
 
 
 Use a module to display an Events Booking view on your site without creating a menu item. You can show the Calendar, Full Calendar, Upcoming events, Category, Event Detail, or an event’s Registration Form.

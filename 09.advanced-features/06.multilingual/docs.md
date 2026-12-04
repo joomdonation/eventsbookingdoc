@@ -6,43 +6,61 @@ taxonomy:
         - docs
 ---
 
-**Events Booking** supports multilingual sites. In Joomla, you typically create one record per language for an item, such as an article.
+On a multilingual Joomla site, you typically create one record per language for an item such as an article. **Events Booking** works differently: you create one category, event, location, or registration field, and enter its translations on that same record. You don't need a duplicate event for each language, so registrations and capacity stay together.
 
-In **Events Booking**, create one record. To translate it, open the Translation tab when adding or editing the record.
+## Before you start
 
-To setup **Events Booking** on a multilingual website, you will need to do the translation on a different places below:
+1. Set up your multilingual Joomla site, including the content languages and the **System - Language Filter** plugin.
+2. Open the Events Booking administrator area. Events Booking adds the database fields needed for your additional languages.
+
+The **Translation** tabs have one section for each language other than your site's default frontend language. Enter the default language content in the normal fields.
+
+If the tabs do not appear, check that **Disable Multilingual** is not set to **Yes** in **Events Booking -> Configuration**. If your site has many languages, consider **Activate Simple Multilingual**. It creates fewer translation fields; for example, messages and ticket layouts are then not translated for individual events.
 
 ## Translate language items
 
-To that, go to **Events Booking -> Translation**, translate the language items used in the extension to all languages used on your site
+Interface wording, such as labels and buttons, is translated separately from your content. Go to **Events Booking -> Translation**, select the language, and translate the items. See [Translation](/basic-setup/Translation).
 
 ![translate-language-items](translate-language-items.png "translate-language-items")
 
 ## Translate categories
 
-On Categories Management screen, click on a category to edit. Look at **Translation** tab, translate the category to all other languages (beside default language) used on your site
+Go to **Events Booking -> Setup -> Categories**, edit a category, and fill in its **Translation** tab for each language.
+
 ![Translate Categories](translate-category.png)
 
 ## Translate Events
 
-On Events Management screen, click on an event to edit. Look at **Translation** tab, translate the event to all other languages (beside default language) used on your site.
+Edit an event under **Events Booking -> Events** and fill in its **Translation** tab, including the title and descriptions. You can also translate the event's own messages there. To reuse the default language content for a language, check **Use Data From Default Language** on that language's tab.
 
 ![translate-event](translate-event.png "translate-event")
 
 ## Translate Locations
-On Locations Management screen, click on a location to edit. Look at **Translation** tab, translate the location to all other languages (beside default language) used on your site.
+
+Go to **Events Booking -> Setup -> Locations**, edit a location, and fill in its **Translation** tab.
 
 ![translate-location](translate-location.png "translate-location")
 
 ## Translate Custom Fields
 
-On Custom Fields Management screen, click on a custom field to edit. Look at **Translation** tab, translate the custom field to all other languages (beside default language) used on your site.
+Go to **Events Booking -> Setup -> Custom Fields**, edit a field, and fill in its **Translation** tab, such as the title, description, placeholder, and option values. Keep the field's **Name** unchanged.
 
 ![translate-field](translate-field.png "translate-field")
 
 ## Translate Emails & Messages
-The final part you have to translate is **Emails & Messages**. Access to **Events Booking -> Emails & Messages**, click on each message item to edit and translate these message items to all other languages (beside default language) used on your site.
+
+Go to **Events Booking -> Setup -> Emails & Messages** and enter your messages on the **Translation** tab for each language.
 
 ![translate-message-item](translate-message-item.png "translate-message-item")
 
->>>>>> On a multilingual site, missing database fields can cause an SQL error. To add the required fields, go to **Tools -> Fix Database Schema**.
+## Translate PDF layouts and date formats
+
+The **Translation** tab in **Events Booking -> Configuration** has settings for each language, including date formats, the invoice layout, the [ticket](/advanced-features/tickets-pdf) layout, and the [certificate](/advanced-features/certificates) layout.
+
+A layout entered on an event takes priority over these shared layouts. You can translate an event's ticket layout on the event's **Translation** tab, but an event's certificate layout is used for all languages.
+
+## Check each language
+
+Switch the frontend language and check an event list, an event details page, the registration form, the completion message, and a test registration email. If you use PDF tickets or certificates, check their text and fonts too.
+
+If you get a database error about a missing field after adding a language, back up your database and use [Tools -> Fix Database Schema](/tools). If you get a **Row size too large** error because your site has many languages, follow the instructions on the same page.
