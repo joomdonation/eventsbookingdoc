@@ -9,7 +9,7 @@ media_order: 'field-assignment-options.png,field-assignment-only-categories.png,
 
 Field assignment determines **which events** use a registration field. **Display In** separately determines **which registration forms** show it. Configure both.
 
-Go to **Events Booking -> Configuration** and find **Custom Fields Assignment**. Choose the mode that suits your site, then save Configuration before editing fields.
+Go to **Events Booking -> Configuration**, open the **General** tab, and find **Custom Fields Assignment**. Choose **Both** (the default), **Only Categories**, or **Only Events**, then save Configuration before editing fields.
 
 ![Field Assignment Options](field-assignment-options.png "field-assignment-options")
 
@@ -43,9 +43,15 @@ See [Custom Fields Assignment](/basic-setup/custom-fields/custom-fields-assignme
 
 ## Related Settings
 
-- **Use Custom Fields From Parent Categories:** when enabled, fields assigned to a parent category are also available to events in its child categories in the individual/group workflow. Otherwise, assign fields to the event's actual categories.
-- **Use Custom Fields From Parent Event:** when enabled, child events use the parent event's field assignments in the individual/group workflow.
+- **Use Custom Fields From Parent Categories:** when enabled, fields assigned to a parent category are also available to events in its child categories in individual and group registration. Otherwise, assign fields to the event's actual categories. This setting is offered only when the assignment mode uses categories and shopping cart is not activated.
+- **Use Custom Fields From Parent Event:** when enabled, child events use the parent event's field assignments in individual and group registration, and on shopping cart attendee forms.
 
-Shopping cart checkout gathers matching fields for the events in the cart into one shared form. Use direct category/event assignments for the events being booked and test mixed-event carts. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for checkout visibility.
+## Assignment with Shopping Cart
+
+In shopping cart checkout, the billing form includes every eligible field that matches **any** event in the cart. Attendee forms, when enabled, are built separately for each event, so each one shows only the fields matching that event.
+
+For billing fields, assign the booked events or their categories directly; parent-category and parent-event inheritance do not add fields to the cart billing form. **Exclude Selected Events** is not offered when shopping cart is activated. If you enabled the cart on an existing site, reopen any field that used an exclusion and assign it again. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for which forms each field can appear on.
+
+## Changing the Mode
 
 Changing the assignment mode affects field selection across the site. Review existing fields and test representative events after changing it.

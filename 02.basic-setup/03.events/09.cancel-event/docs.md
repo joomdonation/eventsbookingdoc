@@ -9,7 +9,7 @@ Cancel an event when it will no longer take place and you need to stop registrat
 
 Review the event and its registrants, and prepare any refund arrangements separately. Cancelling an event does not automatically refund payments.
 
-1. Go to **Events Booking -> Emails & Messages** and open **Registration Email Messages**.
+1. Go to **Events Booking -> Setup -> Emails & Messages** and open **Registration Email Messages**.
 2. Configure **Event Cancel Email Subject** and **Event Cancel Email Body**. Explain that the event is cancelled and what attendees should do next, including how you will handle payments where applicable.
 3. Check your wording and email delivery with a test event before using this action for a live event.
 

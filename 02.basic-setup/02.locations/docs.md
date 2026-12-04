@@ -10,10 +10,7 @@ Locations are the venues where your events take place, such as conference center
 
 In **Events Booking**, you can create a location once and select it for any events held at that venue. You can include an address, map coordinates, an image, and a description. Depending on your display settings, visitors can view venue information from event listings and event details pages, and browse other events at the same location. Maps use either Google Maps or OpenStreetMap, as configured for your site.
 
-Open **Locations Management** in either of these two ways.
-
-1. Go to **Components** -> **Events Booking** -> **Locations**.
-2. From any Events Booking page, go to **Setup** -> **Locations**.
+To open **Locations Management**, go to **Events Booking -> Setup -> Locations**.
 
 ![Locations Management](locations.png)
 
@@ -59,7 +56,17 @@ You can add an image, description, and other optional details later. The followi
 
 ### Set the Map Position
 
-The map provider is selected globally in **Events Booking -> Configuration -> General -> Map Settings**, using **Map Provider**. If you select **Google Map**, enter your **Google Map API Key** in the same section.
+Set up the map before adding your first venue. Go to **Events Booking -> Configuration**, open the **General** tab, and find **Map Settings**.
+
+| Setting | What to enter |
+| ------ | ----------- |
+| Map Provider | Choose **Google Map** or OpenStreetMap. This applies to the whole site. |
+| Google Map API Key | Required by Google when you use Google Maps. This field appears only for Google Maps. The location form uses Google's maps and address lookup services, so make sure your key is allowed to use them. |
+| OpenStreetMap Tile Server | Optional. Enter the URL of a custom tile server, containing the **{z}**, **{x}**, and **{y}** placeholders. Leave it blank to use the default OpenStreetMap server. This field appears only for OpenStreetMap. |
+| Center Coordinates | The starting position of the map when you add a new location. Setting it near your usual venues saves time. |
+| Zoom Level | The zoom level used for location maps. |
+
+Click **Save** after changing these settings, then open the location form again.
 
 #### Google Maps
 
@@ -70,7 +77,7 @@ The map provider is selected globally in **Events Booking -> Configuration -> Ge
 #### OpenStreetMap
 
 1. Enter at least three characters in **Address**, then choose a matching search suggestion.
-2. Check the marker's position. Selecting a suggestion fills in **Coordinates** and any available **City**, **State**, and **Zip** values for fields shown on the form.
+2. Check the marker's position. Selecting a suggestion fills in **Coordinates** and any available **City**, **State**, and **Zip** values for fields shown on the form. It also fills in **Name** if you left it empty.
 3. Drag the marker if necessary. This updates **Coordinates** and looks up the address for the new position. Review the address and any other values filled in before saving.
 
 You can also enter **Coordinates** manually if you already know the venue's latitude and longitude. Check that the address and coordinates refer to the same venue.
@@ -85,12 +92,12 @@ See [Multilingual](/advanced-features/multilingual) for the full setup instructi
 
 After saving the location, go to **Events Booking -> Events -> Events** and open the event's add/edit form.
 
-1. Select the venue in **Location**. This field appears when location selection is enabled in your site's backend event form settings.
+1. On the **Basic Information** tab, select the venue in **Location**. This field appears when **Show Location** is set to **Yes** in **Events Booking -> Configuration -> Backend Submit Event Form**. You can also click **Add New Location** next to it to create a venue without leaving the event form.
 2. Click **Save & Close**.
 
 Only published locations are available for selection. You can use the same location for multiple events, keeping the venue information in one place. Changes to that location's details apply wherever those events display its venue information.
 
-Depending on your display settings, visitors can view the venue information and map from event listings or event details pages, and browse the events held at that location.
+Depending on your display settings, visitors can view the venue information and map from event listings or event details pages, and browse the events held at that location. For example, to show the venue's image and description on event details pages, set **Show Location Information On Event Details Page** to **Yes** on the **Themes** tab in Configuration, and add an image or description to the location.
 
 ## Manage Existing Locations
 
@@ -117,4 +124,4 @@ Select the location's checkbox, click **Delete**, and confirm the deletion. Dele
 3. Open the venue information or map where your display settings provide it. Check the marker at a useful zoom level, particularly when a venue has several entrances.
 4. If visitors can browse events at the venue, follow that link and confirm the expected events appear.
 
-If the location is missing from the event form, check that it is published and that location selection is enabled under **Configuration -> Backend Submit Event Form**. If a map or address search does not load, check **Map Provider** and, for Google Maps, **Google Map API Key**. Entering an address alone does not guarantee correct coordinates; always check the saved position.
+If the location is missing from the event form, check that it is published. If the **Location** field itself is missing, check that **Show Location** is set to **Yes** under **Events Booking -> Configuration -> Backend Submit Event Form**. If a map or address search does not load, check **Map Provider** and, for Google Maps, **Google Map API Key**. Entering an address alone does not guarantee correct coordinates; always check the saved position.

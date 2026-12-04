@@ -9,7 +9,7 @@ A mask controls input formatting. It does not replace **Required**, browser vali
 
 ## Add a Pattern Mask
 
-1. Go to **Events Booking -> Custom Fields** and edit a **Text** field.
+1. Go to **Events Booking -> Setup -> Custom Fields** and edit a **Text** field.
 2. Enter the pattern in **Input Mask**. Enter only the pattern, without JavaScript code or surrounding quotes.
 3. Explain the expected format in **Description** or **Place Holder**.
 4. Set **Required** and any validation rules, save, and test the frontend form.

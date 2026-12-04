@@ -10,7 +10,7 @@ Events Booking can generate PDF invoices for registrations and attach them to no
 
 ## Enable and Design Invoices
 
-1. Go to **Components -> Events Booking -> Configuration** and open **Invoice Settings**.
+1. Go to **Events Booking -> Configuration** and open **Invoice Settings**.
 2. Set **Activate Invoice Feature** to **Yes**.
 3. Edit **Invoice Format** for individual/group bookings. Replace the sample logo and business details with your own.
 4. If you use shopping cart checkout, edit **Invoice Format (Shopping Cart)** as well. A cart invoice covers the checkout rather than producing an invoice for each event record.
@@ -31,6 +31,8 @@ For group registration, the invoice belongs to the billing registration, not to 
 | Send Invoice To Administrator | Attach a copy to the administrator's notification. |
 | Delete Invoice After Sending | Remove the generated PDF after sending. The form defaults to **Yes**; do not assume every sent invoice remains on the server. |
 
+With individual/group registration, **Enable Invoice** on the event's **Options** tab can also turn invoices off for that event.
+
 **Always Generate Invoice** takes precedence over the paid-only restriction. For invoices issued only after payment, leave **Always Generate Invoice** at **No** and set **Generate Invoice For Paid Registration Only** to **Yes**.
 
 Generated files use `media/com_eventbooking/invoices`. If you retain PDFs there, account for them in your backup and access arrangements. Downloads can generate the PDF again; use the invoice controls in Events Booking rather than treating the folder as a complete invoice archive.
@@ -38,7 +40,7 @@ Generated files use `media/com_eventbooking/invoices`. If you retain PDFs there,
 ## Numbering and Layout
 
 - **Invoice Start Number** controls the first number; the form uses **1** when unset.
-- **Invoice Prefix** adds text before the number, such as **IV**.
+- **Invoice Prefix** adds text before the number, such as **IV**. You can include **[YEAR]** or **[YEAR_LAST2_DIGITS]** in it; for example, **IV[YEAR]-**.
 - **Invoice Number Length** pads the numeric part with zeros. For example, prefix **IV**, number **1**, and length **4** produce **IV0001**. The form defaults to length **5** when unset.
 - **Reset Invoice Number Every Year** controls yearly numbering resets. Review your existing numbering before changing it.
 - **Page Orientation** and **Page Format** control the PDF page layout.

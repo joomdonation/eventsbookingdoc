@@ -12,7 +12,7 @@ This screen edits language files. Registration emails, thank-you text, event des
 
 ## Change Existing Wording
 
-1. Go to **Components -> Events Booking -> Translation**, or select **Translation** within Events Booking.
+1. Go to **Events Booking -> Translation**.
 2. In **Select Language**, choose the language to edit.
 3. Select the appropriate file:
    - **Frontend Language** for customer-facing wording.
@@ -36,6 +36,8 @@ Add a new item only when a plugin or customization requires a key that is missin
 3. Enter the exact language key in **Key** and its wording in **Translation**.
 4. Click **Save**.
 
+Add and save one new item at a time; adding several before saving does not store their keys correctly.
+
 Creating a key alone does not make it appear on a page; the extension or customization must use that key.
 
 ## Translate into Another Language
@@ -50,8 +52,8 @@ The Translation screen writes the selected language file directly. Keep a copy o
 
 Review the content created in English during installation:
 
-- **Setup -> Custom Fields:** translate each field's **Title**, description, and any visitor-facing option text. Keep internal field names unchanged, and check integrations before changing stored option values.
-- **Setup -> Emails & Messages:** translate subjects, bodies, registration form messages, and completion messages. Keep supported tags intact.
+- **Events Booking -> Setup -> Custom Fields:** translate each field's **Title**, description, and any visitor-facing option text. Keep internal field names unchanged, and check integrations before changing stored option values.
+- **Events Booking -> Setup -> Emails & Messages:** translate subjects, bodies, registration form messages, and completion messages. Keep supported tags intact.
 - Categories, locations, and events: translate their names, descriptions, and event/category message overrides as needed.
 
 For a site offering multiple languages, follow the [Multilingual](/advanced-features/multilingual) guide for content translations and language-specific setup. Editing an interface file alone does not create a multilingual event catalog.

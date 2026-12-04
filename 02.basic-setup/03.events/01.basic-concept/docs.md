@@ -21,6 +21,10 @@ For individual and group registration, **Register (Individual)** books one place
 
 For example, a workshop that accepts both single attendees and company teams can use **Both Individual and Group Registration**. A conference with several separately bookable sessions may suit the cart workflow. The workflow is a site setting; it is not chosen separately for each event.
 
+In the shopping cart workflow, **Collect Members Information In Shopping Cart** controls attendee details. It appears in Configuration when **Activate Shopping Cart** is **Yes** and defaults to **No**, so checkout collects only the booking person's details. Set it to **Yes** to show a separate attendee form for each place booked for each event in the cart. The group registration setting and its event override do not control cart checkout.
+
+For example, if a visitor books two places for one workshop and one place for another, enabling this option asks for details of three attendees.
+
 See [Custom Fields](/basic-setup/custom-fields) to choose the information collected from the booking person and attendees.
 
 ## Common Event Choices
@@ -46,7 +50,7 @@ For example, publish a workshop now so visitors can read about it, but set **Reg
 
 ## Open Events Management
 
-Go to **Components -> Events Booking -> Events**, or choose **Events -> Events** within Events Booking.
+Go to **Events Booking -> Events -> Events**.
 
 ![Events Management](events.png)
 

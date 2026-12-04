@@ -14,10 +14,7 @@ Events Booking creates these **core fields** during installation: **First Name**
 
 ## Open Custom Fields
 
-Open the management page in either of these ways:
-
-1. Go to **Components -> Events Booking -> Custom Fields**.
-2. From an Events Booking page, go to **Setup -> Custom Fields**.
+Go to **Events Booking -> Setup -> Custom Fields**. You can also open it from the Joomla administrator menu: **Components -> Events Booking -> Custom Fields**.
 
 ![Custom Fields Management](fields.png)
 
@@ -30,14 +27,14 @@ Before creating fields, decide:
 3. **Who should answer.** Collect billing information from the person making the booking and attendee information from each participant.
 4. **Whether an answer changes the price or has limited availability.** Configure fees and option quantities separately from display settings.
 
-For example, collect **Company Name** once from the group organizer, but collect **Dietary Requirements** for each attendee. Shopping cart checkout uses a shared billing form instead of separate group member forms. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for the exact form choices.
+For example, collect **Company Name** once from the group organizer, but collect **Dietary Requirements** for each attendee. Shopping cart checkout has one billing form for the whole cart and, if **Collect Members Information In Shopping Cart** is enabled in **Events Booking -> Configuration**, a form for each attendee of each event. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for the exact form choices.
 
 ## Manage Existing Fields
 
 - **Change a label:** open the field, change **Title**, and save. Keep **Name** unchanged after collecting registrations or using the field in formulas or integrations. Core field names are read-only.
 - **Show or hide a field:** change its **Published** status. The core **Email** field is protected from unpublishing.
 - **Require an answer:** set **Required** to **Yes** or **No**.
-- **Add a field:** click **New**, configure it, and click **Save & Close**.
+- **Add a field:** click **New**, configure it (including its event or category assignment), and click **Save & Close**. See [Add New Custom Field](/basic-setup/custom-fields/add-new-custom-field).
 - **Change the order:** sort by the ordering column, then drag the ordering handles. Check the frontend after reordering, especially when using headings or conditional fields.
 
 Prefer unpublishing a custom field when you no longer need it. Deleting a custom field also deletes its stored custom field answers. Core field definitions cannot be deleted.
@@ -56,6 +53,6 @@ Prefer unpublishing a custom field when you no longer need it. Deleting a custom
 
 ## Check the Result
 
-Open a frontend registration form as a visitor and check the order, labels, required answers, and defaults. Test every workflow your site offers, including at least two group members and several events together for shopping cart checkout. Complete a test registration, then check the saved answers in Registrants management.
+Open a frontend registration form as a visitor and check the order, labels, required answers, and defaults. Test every workflow your site offers, including at least two group members and, for shopping cart checkout, several events and attendees together. Complete a test registration, then check the saved answers in Registrants management.
 
-If a field is missing, check **Published**, **Access**, its event/category assignment, **Display In**, and dependencies. If waiting lists are enabled, also check **Show On Registration Type**.
+If a field is missing, check **Published**, **Access**, its event/category assignment (a new field may have no category selected), **Display In**, and dependencies. For attendee questions, also check that member information is collected for group registration or the shopping cart. If waiting lists are enabled, also check **Show On Registration Type**.

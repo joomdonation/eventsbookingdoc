@@ -14,12 +14,12 @@ For real payments, use the PayPal account that should receive your event registr
 
 ## Configure the Events Booking Plugin
 
-Go to **Components -> Events Booking -> Payment Plugins**, open **os_paypal**, and configure the following settings:
+Go to **Events Booking -> Setup -> Payment Plugins**, open **os_paypal**, and configure the following settings:
 
 1. **Environment**: Set to **Sandbox** for test payments or **Live** for real payments.
 2. **PayPal Email**: When **Environment** is **Live**, enter the PayPal ID or email address of the account that will receive payments.
 3. **Sandbox PayPal Email**: When **Environment** is **Sandbox**, enter the PayPal ID or email address of your sandbox account.
-4. **Locale**: Enter the PayPal locale, for example `en_US`.
+4. **Locale**: Enter the PayPal locale, for example `en_US` (the default). If you leave it empty, a multilingual site uses the visitor's current language; other sites use `en_US`.
 5. **Use Custom Certs**: Leave this set to **No** unless our support team asks you to enable it.
 6. **Enable Log**: Leave this set to **No** unless our support team asks you to enable logging for troubleshooting.
 
@@ -27,7 +27,7 @@ Only the PayPal email field for the selected **Environment** is displayed.
 
 Configure **Icon**, **Payment Processing Fee ($)**, and **Payment Processing Fee (%)** if needed. See [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
-Set **Published** to **Yes** and save your changes.
+Check the **Title** and **Access** settings, set **Published** to **Yes**, and save your changes. See [Configure and Publish a Payment Method](/basic-setup/payment-plugins#configure-and-publish-a-payment-method).
 
 ![PayPal payment plugin configuration](os-paypal.png)
 
@@ -35,11 +35,11 @@ Set **Published** to **Yes** and save your changes.
 
 1. Set **Environment** to **Sandbox** and enter the seller's email in **Sandbox PayPal Email**.
 2. Register for a paid event on your website and pay using the sandbox buyer account.
-3. Check the transaction in the sandbox seller account and the registration's payment status under **Components -> Events Booking -> Registrants**.
+3. Check the transaction in the sandbox seller account and the registration's payment status under **Events Booking -> Registrants**.
 
 Check any **PayPal Email** overrides on the event and its main category before testing: these override the plugin's account even in Sandbox mode. Use sandbox seller details for the test, then restore the intended live account details before accepting real payments.
 
-Before going live, set **Environment** to **Live** and enter the real receiving account in **PayPal Email**. Check any event or category overrides again.
+Before going live, set **Environment** to **Live** and enter the real receiving account in **PayPal Email**. Check any event or category overrides again. Do not leave a site that accepts real registrations in **Sandbox** mode.
 
 ## Advanced Settings
 
@@ -68,7 +68,7 @@ In some cases, IPN might be disabled in your PayPal account. If you need to enab
 
 If PayPal payments are not working on your site, our support team may ask you to collect information to help investigate the issue:
 
-1. Log in to your site's administrator area and go to **Events Booking -> Payment Plugins**. Open **os_paypal** and set **Enable Log** to **Yes**, then save your changes.
+1. Log in to your site's administrator area and go to **Events Booking -> Setup -> Payment Plugins**. Open **os_paypal** and set **Enable Log** to **Yes**, then save your changes.
 2. Register for an event and make a payment.
 3. Log in to the PayPal account that receives the payment and open the [IPN History page](https://www.paypal.com/cgi-bin/webscr?cmd=_display-ipns-history).
 4. Find the IPN message for that payment, open its details, and take a screenshot.
@@ -82,14 +82,18 @@ After troubleshooting, set **Enable Log** back to **No** and save your changes.
 - Your site must be in online mode so that PayPal can send payment notifications to Events Booking.
 - Your site's frontend must be accessible without password protection, such as an `.htaccess` password. This protection is sometimes used during development, but it prevents PayPal from sending payment notifications to Events Booking.
 
+<a id="use-paypal-with-none-supported-currency"></a>
+
 ## Use PayPal with an Unsupported Currency
 
 Check that PayPal can accept your chosen currency using its [supported currencies list](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/). If the currency is not in the plugin's supported currency list, Events Booking converts the payment amount to USD before sending it to PayPal. Events Booking uses [Open Exchange Rates](https://openexchangerates.org/) for this conversion. To use the service:
 
 1. [Register for a free Open Exchange Rates account](https://openexchangerates.org/signup/free).
-2. Check your email for the APP ID, or log in and open the [App IDs page](https://openexchangerates.org/account/app-ids). Enter the APP ID in the **Open Exchange Rate APP ID** setting in Events Booking.
+2. Check your email for the APP ID, or log in and open the [App IDs page](https://openexchangerates.org/account/app-ids). Enter the APP ID in **Open Exchange Rate APP ID** under **Events Booking -> Configuration -> General -> Other Settings** and save.
 
 ![Open Exchange Rates APP ID setting](open_exchange_rate_app_id.png "Open Exchange Rates APP ID setting")
+
+In the same section, set **Default Exchange Rate** to the value of 1 USD in your currency. It is used if a current rate cannot be retrieved; without it, a rate of 1 is assumed, which would charge the wrong amount. Make a test registration and check the USD amount shown by PayPal.
 
 ## Extra PayPal Payment Plugins
 

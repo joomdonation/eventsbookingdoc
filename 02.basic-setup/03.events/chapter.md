@@ -9,7 +9,7 @@ taxonomy:
 
 # Events
 
-Create and manage events, choose how visitors register, and configure what the event form displays. Start with the registration workflow and one test event, then add recurring dates, extra information, or bulk management as needed.
+Create and manage events, choose how visitors register, and configure what the event form displays. Start with the registration workflow and one test event, then add recurring dates, extra information, or bulk management as needed. Each event needs a main [category](/basic-setup/categories), so create one before adding your first event.
 
 - [Basic Concept](/basic-setup/events/basic-concept) — Compare event and registration options and find the event management screen.
 - [Add New Event](/basic-setup/events/add-new-event) - Create a workshop, understand the main fields, and verify registration before opening bookings.

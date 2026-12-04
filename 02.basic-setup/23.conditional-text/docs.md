@@ -23,6 +23,8 @@ Replace `[TAG]` with a placeholder supported by the message or document you are 
 | `<` or `lt` | Less than. |
 | `@` | Contains the specified text. |
 
+Comparisons are case-sensitive. Because tags are replaced first, the inserted value must not itself contain `=`, `~`, `>`, `<`, `@`, or the letters `gt` or `lt`: the first of these is read as the operator. For example, a value such as **Adult** or **Default**, or an email address, cannot be used on the left side of a condition reliably.
+
 Use `gt` and `lt` in a visual editor if it changes angle brackets into HTML. The comparison uses the replaced value, so use an unformatted numeric tag when comparing amounts rather than text containing a currency symbol.
 
 ## Payment Method Examples
@@ -77,7 +79,7 @@ Use separate blocks for separate conditions. Nested blocks and compound expressi
 
 ## Add and Test a Condition
 
-1. Open the relevant message in **Setup -> Emails & Messages**, or the invoice format in **Configuration -> Invoice Settings**.
+1. Open the relevant message in **Events Booking -> Setup -> Emails & Messages**, or the invoice format in **Events Booking -> Configuration -> Invoice Settings**.
 2. Insert the block, preserving the opening and closing syntax. Use tags supported by that specific output; see [Email Tags](/email-tags).
 3. Save and generate the actual email, completion page, or invoice with a matching test registration.
 4. Repeat with a nonmatching registration to confirm the text is omitted.

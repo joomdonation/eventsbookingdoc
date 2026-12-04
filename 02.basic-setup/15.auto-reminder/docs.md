@@ -9,7 +9,7 @@ A reminder needs three things: timing on the event, a subject/body, and a proces
 
 ## Set the Event Timing
 
-1. Go to **Components -> Events Booking -> Events** and edit the event.
+1. Go to **Events Booking -> Events -> Events** and edit the event.
 2. On **Basic Information**, configure **Send First Reminder**, **Send Second Reminder**, and **Send Third Reminder** as needed.
 3. For each reminder, enter the interval, choose **Days** or **Hours**, and choose **Before** or **After** the event starts.
 4. Leave unused reminders empty or 0, then save.
@@ -22,7 +22,7 @@ Installations configured for additional reminders can expose fourth, fifth, and 
 
 ## Write the Messages
 
-Under **Setup -> Emails & Messages**, review **First Reminder Email Subject** and **First Reminder Email Body**, then the corresponding second and third reminder messages. Event and main category message overrides take precedence where configured; see [Emails & Messages](/basic-setup/emails-messages).
+Under **Events Booking -> Setup -> Emails & Messages**, review **First Reminder Email Subject** and **First Reminder Email Body**, then the corresponding second and third reminder messages. Event and main category message overrides take precedence where configured; see [Emails & Messages](/basic-setup/emails-messages).
 
 Common placeholders include:
 
@@ -79,6 +79,6 @@ A time range limits eligible runs; it does not start them. Your cron or traffic-
 
 ## Check Delivery
 
-Create a test booking for an event whose reminder is due, run your chosen sending process, and check the destination mailbox. In **Configuration**, select the reminder email type in **Log Emails Types**, then review **Tools -> Emails Logs**.
+Create a test booking for an event whose reminder is due, run your chosen sending process, and check the destination mailbox. To record sent emails, set **Log Emails** to **Yes** in **Events Booking -> Configuration -> General -> Mail Settings**, then review **Events Booking -> Tools -> Emails Log**.
 
 If nothing is sent, check the event interval, subject/body, publication status, registration status, recipient filters, time zone, sending window, and trigger configuration. A reminder already recorded as sent is not resent simply because you edit its message. For balance payment reminders, use the separate [Deposit Payment Reminder](/scheduled-tasks/deposit-payment-reminder) task.

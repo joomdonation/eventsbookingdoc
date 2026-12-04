@@ -9,8 +9,8 @@ Create a registration custom field when the existing core fields do not collect 
 
 ## Create a Basic Field
 
-1. Go to **Components -> Events Booking -> Custom Fields** and click **New**.
-2. Assign the field to the required events or categories. The available controls depend on [Field Assignment Options](/basic-setup/custom-fields/field-assignment-options).
+1. Go to **Events Booking -> Setup -> Custom Fields** and click **New**.
+2. Assign the field to the required events or categories. The available controls depend on [Field Assignment Options](/basic-setup/custom-fields/field-assignment-options). To use the field everywhere, select **All Categories** if the **Category** setting is shown, and keep **All Events** if **Field Assignment** is shown. A new field has no category selected, and if you leave it that way in **Only Categories** or **Both** mode (with **All Events**), it does not appear for any event.
 3. Enter a unique **Name**, such as **dietary_requirements**, and a clear **Title**, such as **Dietary Requirements**.
 4. Choose **Field Type**. For this example, choose **Textarea**.
 5. Choose **Display In** according to who should answer. For an attendee question, select **Both Group Member Form And Individual Registration Form**.
@@ -21,18 +21,18 @@ Start with these settings and leave advanced options at their defaults until nee
 
 ## Display In: Choose Who Answers
 
-Group registration can collect information in two places: the **group member form** collects details for each attendee, while the **group billing form** collects details from the person making the booking. Billing details are not automatically a separate answer for each attendee.
+Group registration and shopping cart checkout can collect information in two places: a **billing form** collects details from the person making the booking, while **member (attendee) forms** collect details for each attendee. Billing details are not automatically a separate answer for each attendee.
 
 The table shows which forms can include a field, provided its assignment, publication, access, and dependency settings also allow it.
 
-| Display In option | Individual form | Group billing form | Group member form | Shopping cart checkout |
-| --- | --- | --- | --- | --- |
-| All | Yes | Yes | Yes | Yes |
-| Individual Registration Form | Yes | No | No | Yes |
-| Group Registration Billing Form | No | Yes | No | Yes |
-| Both Individual And Group Registration Billing Form | Yes | Yes | No | Yes |
-| Group Member Form | No | No | Yes | No |
-| Both Group Member Form And Individual Registration Form | Yes | No | Yes | No |
+| Display In option | Individual form | Group billing form | Group member form | Cart billing form | Cart attendee forms |
+| --- | --- | --- | --- | --- | --- |
+| All | Yes | Yes | Yes | Yes | Yes |
+| Individual Registration Form | Yes | No | No | Yes | No |
+| Group Registration Billing Form | No | Yes | No | Yes | No |
+| Both Individual And Group Registration Billing Form | Yes | Yes | No | Yes | No |
+| Group Member Form | No | No | Yes | No | Yes |
+| Both Group Member Form And Individual Registration Form | Yes | No | Yes | No | Yes |
 
 New custom fields default to **Both Group Member Form And Individual Registration Form**. Review this setting when creating a billing field or a field for shopping cart checkout.
 
@@ -40,10 +40,18 @@ Common choices:
 
 - **Dietary Requirements:** use **Both Group Member Form And Individual Registration Form** to collect an answer from each attendee.
 - **Purchase Order Number:** use **Both Individual And Group Registration Billing Form** to collect it from the person making the booking.
-- **A question for every form:** use **All**. In group registration, it can then appear in both the member and billing forms.
-- **Shopping cart:** **All** is a straightforward choice. Checkout also accepts the three billing-related options shown in the table. It does not use the separate group member form or collect these answers once per ticket.
+- **A question for every form:** use **All**. In group registration and in a cart with attendee forms, it can then appear on both the billing form and each attendee form. Think twice before using this for [fee fields](/basic-setup/custom-fields/custom-fee-fields#discounts-and-registration-forms).
 
-Group member fields only appear when your group registration setup collects member information. See [Events: Basic Concept](/basic-setup/events/basic-concept) for the registration workflows.
+Group member fields only appear when your group registration setup collects member information (the **Collect Members Information In Group Registration** setting, which an event can override). See [Events: Basic Concept](/basic-setup/events/basic-concept) for the registration workflows.
+
+### Shopping Cart Forms
+
+If **Activate Shopping Cart** is enabled in **Events Booking -> Configuration**, checkout shows:
+
+- **One billing form** for the whole cart. It uses the **All** option and the three billing-related options in the table. The answers are saved with the registration for each event in the cart.
+- **A form for each attendee of each event**, only when **Collect Members Information In Shopping Cart** is also enabled (it is off by default). These forms use **All**, **Group Member Form**, and **Both Group Member Form And Individual Registration Form**, with each event's own field assignment. This applies even if only one place is booked.
+
+For example, to ask every attendee for **Dietary Requirements**, enable **Collect Members Information In Shopping Cart** and select **Both Group Member Form And Individual Registration Form**. Without that setting, the field does not appear at cart checkout.
 
 ## Basic Settings
 
@@ -78,7 +86,7 @@ Only the controls relevant to the selected type or feature are shown.
 
 ## Group Member Options
 
-These settings modify a field already assigned to the group member form. They do not add it to that form or affect the billing form.
+These settings modify a field already assigned to the group member form. They do not add it to that form or affect the billing form. They also apply to shopping cart attendee forms, where member 1 means the first attendee of **each event** in the cart.
 
 | Setting | Effect |
 | --- | --- |
@@ -97,7 +105,7 @@ Use a conditional field when a follow-up question is relevant only to certain an
 2. Create **Dietary Details** as a **Textarea** field.
 3. Set **Depend On Field** to **Meal Preference**. The dropdown lists published **List**, **Checkboxes**, and **Radio** fields.
 4. In **Depend On Options**, select **Other**. The dependent field appears when a selected answer matches one of these options.
-5. Give both fields compatible event assignments, **Display In**, and access settings. Put the controlling field before its dependent field in the form order.
+5. Give both fields compatible event assignments, **Display In**, and access settings, so that the two appear on the same form. Put the controlling field before its dependent field in the form order.
 6. Set **Required** to **Yes** if details are necessary when the follow-up field appears, then save and test both matching and nonmatching answers.
 
 For a **Checkboxes** controller, selecting any configured matching option can show the dependent field. Clearing those options hides it again. Hidden dependent fee fields are excluded from fee calculation.
@@ -108,7 +116,7 @@ The existing screenshots illustrate another example: choosing **PHP**, **HTML**,
 
 ![How conditional custom fields work](conditional_custom_fields.png)
 
-The editor also provides **Depend On Ticket Types** and **Payment Method** for specialized forms. Use these only when the question applies to the selected ticket types or payment method, and test the actual registration workflow.
+The editor can also show **Depend On Ticket Types** (when the Ticket Types plugin is enabled) and **Payment Method** (for the billing-related **Display In** options other than **All**). Use these only when the question applies to the selected ticket types or payment method, and test the actual registration workflow.
 
 ## Display and Output Settings
 
@@ -138,4 +146,4 @@ See [Client-side Validation](/basic-setup/custom-fields/validate-field-data-clie
 
 ## Check the Result
 
-Test the field as a visitor, including valid, empty, and invalid answers. For conditional fields, switch the controlling choice several times and check required-field messages and fees. Complete a registration and confirm that the answer is stored against the intended billing or group member record.
+Test the field as a visitor, including valid, empty, and invalid answers. For conditional fields, switch the controlling choice several times and check required-field messages and fees. Open registration for an event that should show the field and one that should not. If your site uses the shopping cart, add at least two events with more than one place and check both the billing form and attendee forms. Complete a registration and confirm in Registrants management that the answer is stored against the intended billing or member record.

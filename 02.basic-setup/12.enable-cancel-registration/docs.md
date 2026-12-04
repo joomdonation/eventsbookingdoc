@@ -7,7 +7,7 @@ Allow self-service cancellation when customers should be able to withdraw from a
 
 ## Allow Cancellation for an Event
 
-1. Go to **Components -> Events Booking -> Events** and edit the event.
+1. Go to **Events Booking -> Events -> Events** and edit the event.
 2. On **Basic Information**, set **Enable Cancel Registration** to **Yes**.
 3. Set **Cancel Before Date** to the last date and time when cancellation is allowed. If it is empty, Events Booking uses the event start date/time.
 4. Save the event.
@@ -22,7 +22,7 @@ Customers with accounts can log in, find their event in the event listing or det
 
 ![Cancel Registration button](cancel_registrationpng.png)
 
-For customers without accounts, add `[CANCEL_REGISTRATION_LINK]` to **User Email Body** and **User Email Body (Offline Payment)** under **Setup -> Emails & Messages**, or to the corresponding event message overrides. This gives access through the registration's private link. Check any cart-specific confirmation message when using shopping cart checkout.
+For customers without accounts, add `[CANCEL_REGISTRATION_LINK]` to **User Email Body** and **User Email Body (Offline Payment)** under **Events Booking -> Setup -> Emails & Messages**, or to the corresponding event message overrides. This gives access through the registration's private link. Check any cart-specific confirmation message when using shopping cart checkout.
 
 The link does not bypass the event's cancellation setting or deadline. Test it using a real registration confirmation, including a guest booking if guests are allowed.
 

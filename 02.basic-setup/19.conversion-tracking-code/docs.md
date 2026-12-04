@@ -9,7 +9,7 @@ Reaching this page is different from a payment provider confirming payment. An o
 
 ## Add Custom Tracking Code
 
-1. Go to **Components -> Events Booking -> Configuration**.
+1. Go to **Events Booking -> Configuration**.
 2. On **General**, find **Conversion Tracking Code**.
 3. Enter the complete code required by your tracking integration, including script tags where required, and save.
 4. Complete a test booking and inspect the generated page and the tracking service's test tools.
@@ -36,7 +36,7 @@ You can use [Conditional Text](/basic-setup/conditional-text) to restrict custom
 Events Booking also includes **Events Booking - Google Analytics Purchase** and **Events Booking - Meta Pixel Purchase**, enabled under **System -> Plugins**. These provide their own purchase code instead of requiring you to construct it in **Conversion Tracking Code**.
 
 - For Google Analytics, configure **Load GA4 Google tag** and **Measurement ID**. If the Google tag is already loaded on your site, set **Load GA4 Google tag** to **No**. This plugin emits its purchase code on the completion page for **Paid**, fully paid registrations with a positive calculated value; it skips deposit payments.
-- For Meta Pixel, configure **Load Pixel's base code** and **Pixel ID**. Set the loading option to **No** if your site already initializes the pixel. The plugin runs on the completion page; do not assume its purchase event means payment has been independently verified.
+- For Meta Pixel, configure **Load Pixel's base code** and **Pixel ID**. Set the loading option to **No** if your site already initializes the pixel. The plugin sends its purchase event on the completion page once per visitor session for each registration, including bookings that are still **Pending**; do not treat that event as verified payment.
 
 Avoid recording the same purchase through both custom code and a dedicated plugin. Coordinate tracking with your site's consent controls.
 

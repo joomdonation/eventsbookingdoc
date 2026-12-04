@@ -7,7 +7,7 @@ Use **Send Registrants** to email an event's registrant list as a spreadsheet to
 
 ## Prepare the Message and Recipients
 
-1. Go to **Events Booking -> Emails & Messages** and open **Registration Email Messages**.
+1. Go to **Events Booking -> Setup -> Emails & Messages** and open **Registration Email Messages**.
 2. Configure **Send Registrants List Email Subject** and **Send Registrants List Email Body**. For example, use **Registrant list: [EVENT_TITLE]** as the subject.
 3. Review **Notification Emails** on the event. If it is empty, this action uses **Notification Emails** from Configuration. Enter the intended addresses explicitly before sending.
 4. If the event creator should also receive the file, set **Send Notification Email To Event Creator** to **Yes** in Configuration and check the event's **Created By** user.

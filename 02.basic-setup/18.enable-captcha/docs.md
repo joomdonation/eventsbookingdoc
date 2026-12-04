@@ -8,7 +8,7 @@ CAPTCHA helps reduce automated submissions to registration, frontend event submi
 
 1. Install a CAPTCHA plugin compatible with your Joomla version and configure it under **System -> Plugins**. Follow that plugin's instructions for any provider account or site keys.
 2. Go to **System -> Global Configuration -> Site** and select the plugin in **Default Captcha**, then save.
-3. Go to **Components -> Events Booking -> Configuration**, set **Enable Captcha** to **Yes**, and save.
+3. Go to **Events Booking -> Configuration**, set **Enable Captcha** to **Yes**, and save.
 
 See Joomla's [CAPTCHA documentation](https://manual.joomla.org/docs/next/general-concepts/forms-fields/standard-fields/captcha/) for how installed plugins provide CAPTCHA to forms. Available plugins vary with Joomla version; do not assume a reCAPTCHA plugin is already installed.
 
@@ -21,7 +21,7 @@ Test while logged out or using an ordinary customer account. Users with administ
 1. Open an individual registration form and complete a test submission.
 2. If you offer group registration, test all steps and the final submission, including returning to an earlier step.
 3. If you use shopping cart checkout, test that form too.
-4. Check frontend event submission and the invitation form if those features are available on your site.
+4. Check frontend event submission, the invitation form, and the balance or requested payment forms if those features are available on your site.
 
 Confirm that the challenge appears or initializes as expected and that invalid/uncompleted challenges are rejected. Invisible CAPTCHA may not show a traditional image or checkbox.
 

@@ -8,10 +8,10 @@ Deposit payments let customers reserve a place by paying part of the registratio
 
 ## Configure an Event
 
-1. Go to **Components -> Events Booking -> Configuration** and set **Activate Deposit Feature** to **Yes**.
+1. Go to **Events Booking -> Configuration** and set **Activate Deposit Feature** to **Yes**.
 2. Edit the event. On **Basic Information**, enter **Deposit Amount** and choose **%** for a percentage or the currency symbol for a fixed deposit.
 3. For a fixed amount, open **Options** and set **Deposit Amount Apply For** to **Each Member** or **Each Registration**.
-4. Optionally set **Deposit Until Date**. After that deadline, new bookings must pay in full. Leave it empty to keep the deposit option available.
+4. Back on **Basic Information**, optionally set **Deposit Until Date**. After that deadline, new bookings must pay in full. Leave it empty to keep the deposit option available.
 5. Save and open the frontend registration form.
 
 ![Event deposit settings](event-deposit-settings.png)
@@ -29,14 +29,14 @@ In shopping cart checkout, deposit eligibility is checked for each event. If the
 Choose the payment methods that suit your process:
 
 - **Online through Registration History:** customers with accounts can log in and click **Make Payment** for an eligible booking.
-- **Online through an email link:** add `[DEPOSIT_PAYMENT_LINK]` to **User Email Body** and **User Email Body (Offline Payment)** in **Setup -> Emails & Messages**, or the corresponding event **Messages** overrides. Review cart confirmation messages if applicable.
-- **In person or by bank transfer:** after receiving the balance, open the booking under **Events Booking -> Registrants** and set **Payment Status** to **Full Payment**.
+- **Online through an email link:** add `[DEPOSIT_PAYMENT_LINK]` to **User Email Body** and **User Email Body (Offline Payment)** in **Events Booking -> Setup -> Emails & Messages**, or the corresponding event **Messages** overrides. Review cart confirmation messages if applicable.
+- **In person or by bank transfer:** after receiving the balance, open the booking under **Events Booking -> Registrants -> Registrants** and set **Payment Status** to **Full Payment**.
 
 ![Make Payment in Registration History](make_payment_from_registration_history.png)
 
 Do not confuse **Payment Status**, which distinguishes a deposit from full payment, with the registration's approval status. A registration can be approved while still having a remaining balance.
 
-Review the **Remaining Payment** messages in **Emails & Messages** to customize the balance payment form, completion message, and emails.
+Review the **Remaining Payment** messages in **Events Booking -> Setup -> Emails & Messages** to customize the balance payment form, completion message, and emails.
 
 ## Remind Customers About the Balance
 

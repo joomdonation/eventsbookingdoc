@@ -5,7 +5,7 @@ taxonomy:
         - docs
 ---
 
-Use **Quantity Field** to limit how many saved registrations for an event can select an option in a **Radio**, **Checkboxes**, or **List** field, including a multiple-select List. For example, limit the number of attendees choosing each workshop session.
+Use **Quantity Field** to limit how many saved registrations for an event can select an option in a **Radio**, **Checkboxes**, or single-select **List** field. For example, limit the number of attendees choosing each workshop session. If registrants may choose several options, use **Checkboxes**: selections in a multiple-select List are not counted correctly against the limits.
 
 This is different from a **Number** input: registrants choose an option, while Events Booking tracks its availability. It also differs from the event's overall capacity. You can combine an option limit with a [fee](/basic-setup/custom-fields/custom-fee-fields), but the quantity limit does not itself add a charge.
 
@@ -13,7 +13,7 @@ This is different from a **Number** input: registrants choose an option, while E
 
 For two workshop sessions with eight places each:
 
-1. Go to **Events Booking -> Custom Fields** and click **New**.
+1. Go to **Events Booking -> Setup -> Custom Fields** and click **New**.
 2. Set **Name** to **workshop_session**, **Title** to **Workshop Session**, and **Field Type** to **Radio**.
 3. Enter **Morning Session** and **Afternoon Session** on separate lines in **Values**.
 4. Set **Quantity Field** to **Yes**.
@@ -34,7 +34,9 @@ The existing screenshot illustrates the same setup using **Gender**, with **Male
 - The calculation counts saved field selections. An answer entered once on a group billing record is not automatically multiplied by the number of group members. Collect a separate answer on each group member form when each attendee uses one place.
 - For multiple-choice fields, each selected option counts against its own limit.
 
-Once an option reaches its limit, it becomes unavailable to new registrants. If every option reaches its limit, Events Booking disables registration for the event.
+Once an option reaches its limit, it is no longer offered on newly opened forms. When no option is left in a Radio or List field, the form shows a warning that there is no available option; reaching these limits does not close registration for the event. To stop bookings at a total number of places, also set the event capacity.
+
+To show registrants how many places remain beside each option, set **Show Available Number For Each Quantity Option** to **Yes** in Configuration.
 
 Keep the option text stable after registrations are collected, since availability is matched against saved answers. Do not use this as a substitute for event capacity or assume it manages a shared stock pool across different events.
 

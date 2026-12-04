@@ -64,6 +64,8 @@ For **checkboxes** and **radio**, define the available choices with child **opti
 
 **Display Event Custom Fields In Separate Tab**, under **Configuration -> Backend Submit Event Form**, controls whether these fields appear in **Extra Information** or within **Basic Information**. Check this setting if the fields are not where you expect them.
 
+Attributes such as **required="true"** are not checked on save unless **Validate Event Custom Fields** in Configuration is set to **Only Frontend**, **Only Backend**, or **Both**. It is set to **No** by default.
+
 ![Extra Information](event-extra-information.png)
 
 The event details and list layouts determine where event information appears. Check the layouts used by your site after adding fields.

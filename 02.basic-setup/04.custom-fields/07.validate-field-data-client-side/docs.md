@@ -9,10 +9,10 @@ Use it for immediate feedback, and add [Server-side Validation](/basic-setup/cus
 
 ## Configure a Rule
 
-1. Go to **Events Booking -> Custom Fields** and edit the field.
+1. Go to **Events Booking -> Setup -> Custom Fields** and edit the field.
 2. Set **Required** to **Yes** or **No**.
 3. Choose **Data Type Validation** to generate **Validation Rules**.
-4. Review the generated rule and replace sample lengths, numbers, dates, or field names with your actual requirements.
+4. Review the generated rule and replace sample lengths, numbers, dates, or field names with your actual requirements. For example, **Max Number Characters** starts at 12, **Past Date** and **Future Date** use the current date, and **Equals** contains the placeholder **FIELD_NAME**. For **Max Integer**, also check the square brackets: the generated rule can contain one closing bracket too many, so make it match the example in the table below.
 5. Save the field and test both accepted and rejected answers on the frontend.
 
 Changing **Required** or **Data Type Validation** regenerates **Validation Rules** and can replace manual edits. Make those selections before customizing the rule, then review it again after any later changes.

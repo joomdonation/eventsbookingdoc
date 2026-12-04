@@ -49,7 +49,7 @@ To collect a donation in addition to the event price:
 1. Set **Name** to **donation_amount** and **Title** to **Donation Amount**.
 2. Choose **Text** for **Field Type**.
 3. Set **Fee Field** to **Yes**.
-4. Enter **[FIELD_VALUE]** in **Fee Formula**.
+4. Enter **[FIELD_VALUE]** in **Fee Formula**. (For **Text**, **Number**, and **Range** fee fields, an empty formula also charges the entered number.)
 5. Set **Data Type Validation** to **Number**. Add **numeric|min:0** to **Server Validation Rules** so negative or nonnumeric submitted values are rejected.
 
 Entering 10 adds 10; entering 20 adds 20. The editor removes **eb_** from newly entered field names, so the older screenshot's name may differ from the name you save now.
@@ -88,14 +88,28 @@ A field referenced by a formula must be available on the same form. If a separat
 
 **Discountable** controls whether the field's fee contributes to discount calculations. Set it to **No** for an extra that should not receive coupon or member discounts.
 
-Choose [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) carefully. An extra selected by each group member is different from an extra selected once by the billing contact. Shopping cart checkout collects shared answers rather than a separate answer for every ticket. Test the full fee calculation with the group sizes or cart combinations your site offers.
+Choose [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) carefully, because it determines how many times an extra can be charged:
+
+| Where the fee field is answered | How the fee is added |
+| --- | --- |
+| Individual registration form | Once for the registration. |
+| Group billing form | Once for the group. |
+| Group member forms | For each member, according to that member's answer. |
+| Shopping cart billing form | Once for the whole checkout, however many events or attendees are in the cart. It is recorded with the first event in the cart, so that event's tax rate applies to it. |
+| Shopping cart attendee forms | For each attendee of each event, according to that attendee's answer. These forms require **Collect Members Information In Shopping Cart**. |
+
+For a per-person extra such as a meal, use **Both Group Member Form And Individual Registration Form** and make sure member information is collected. For a one-time extra such as a donation, use a billing-related option. A fee field set to **All** can appear on both the billing form and the attendee forms, and each selection is charged.
+
+To charge a group billing extra per person without asking each member, use **[NUMBER_REGISTRANTS]** in the calculation, for example a **Fee Values** entry of **[NUMBER_REGISTRANTS] * 10**. On the shopping cart billing form, use **[CART_NUMBER_REGISTRANTS]** for the total number of places in the cart, or **[CART_NUMBER_EVENTS]** for the number of events.
+
+Test the full fee calculation with the group sizes or cart combinations your site offers.
 
 ## Check the Calculation
 
 1. Test every single-choice option, several multiple-choice combinations, and an empty optional field.
 2. For entered amounts, test zero, a normal amount, a decimal where allowed, and invalid or negative input.
 3. For conditional extras, select the extra, then change the controlling answer so it is hidden. Confirm its fee is removed.
-4. Repeat with multiple group members or a mixed-event cart, as applicable.
+4. Repeat with multiple group members or a cart containing several events and attendees, as applicable.
 5. Complete a test registration and compare the displayed total with the saved amount and confirmation details.
 
 See [Server-side Validation](/basic-setup/custom-fields/validate-field-data-server-side) for numeric rules and [Custom Field Quantity](/basic-setup/custom-fields/custom-field-quantity) for limited option availability.

@@ -30,7 +30,7 @@ For Joomla's standard profile fields, also enable and configure **User - Profile
 ## Map Registration Fields
 
 1. Go to **System -> Plugins** and enable the chosen Events Booking profile plugin.
-2. Go to **Components -> Events Booking -> Custom Fields** and open a registration field.
+2. Go to **Events Booking -> Setup -> Custom Fields** and open a registration field.
 3. In **Fields Mapping**, select the matching field supplied by the integration and save.
 4. Repeat for each field you want to populate. For example, map the registration phone field to the profile's phone field.
 5. Log in as a test user whose profile already contains values, then open the event registration form.
@@ -46,6 +46,10 @@ These plugin settings default to **Yes**:
 - **Events Booking - Easy Profile:** **Save Registration Data To Easy Profile**.
 
 Set the relevant option to **No** if you only want to fill the form from the profile. When enabled, saving registration data can change mapped values on an existing profile, not only a newly created profile. Test with an account whose profile can safely be changed.
+
+### Update Existing Registrations When a Profile Changes
+
+The [User - Events Booking plugin](/plugins/user-events-booking) can also copy later profile edits into registrations already linked to the account. Enable it together with **Events Booking - Userprofile**, then set **Synchronize Data** to **Yes**, or to **Only To Registrations Of Upcoming Events**. It defaults to **No**. This concerns Joomla user custom field data, so test with one account and check which registration values change before enabling it on a live site.
 
 Membership Pro, EasySocial, and Contact Enhanced integrations read existing profile information; they do not create or update those extensions' profile records from registration answers.
 

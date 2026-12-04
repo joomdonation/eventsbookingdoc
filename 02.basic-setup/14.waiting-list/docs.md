@@ -8,7 +8,7 @@ A waiting list lets visitors express interest when an event reaches capacity. Ev
 
 ## Enable the Waiting List
 
-1. Go to **Components -> Events Booking -> Configuration** and set **Activate Waiting List Feature** to **Yes**.
+1. Go to **Events Booking -> Configuration** and set **Activate Waiting List Feature** to **Yes**.
 2. Edit the event and set a positive **Capacity**. A capacity of 0 means unlimited places.
 3. On **Options**, choose **Enable Waiting List**:
    - **Use Global** follows **Activate Waiting List Feature**.
@@ -18,7 +18,7 @@ A waiting list lets visitors express interest when an event reaches capacity. Ev
 
 ![Event waiting list setting](event-enable-waiting-list.png)
 
-Review **Waiting List Form Message**, **Waiting List Complete Message**, the applicant's confirmation email, and the administrator notification under **Setup -> Emails & Messages**. These are separate from the email offering a place after cancellation.
+Review **Waiting List Form Message**, **Waiting List Complete Message**, the applicant's confirmation email, and the administrator notification under **Events Booking -> Setup -> Emails & Messages**. These are separate from the email offering a place after cancellation.
 
 Waiting list registration uses the event's individual/group forms rather than adding a waiting booking to the cart. With shopping cart mode enabled, the group waiting list button is not offered. The individual waiting list button still depends on the event's **Registration Type** allowing individual registration. A disabled-registration event offers neither button. Check the full-event buttons when using cart mode.
 
@@ -28,13 +28,15 @@ Choose how you want to manage released places.
 
 ### Notify Waiting List Applicants
 
-Configure **Registrant Waiting List Notification Email Subject** and **Registrant Waiting List Notification Email Body** under **Emails & Messages**. When a registration is cancelled, Events Booking can email waiting list applicants so they can act on the available place. See [Notify Waiting List Email](/email-tags/notify-waiting-list) for the supported link and tags.
+Configure **Registrant Waiting List Notification Email Subject** and **Registrant Waiting List Notification Email Body** under **Events Booking -> Setup -> Emails & Messages**. When a registration is cancelled, Events Booking can email waiting list applicants so they can act on the available place. See [Notify Waiting List Email](/email-tags/notify-waiting-list) for the supported link and tags.
+
+If you rely on these notifications, keep **Activate Waiting List Feature** set to **Yes** in Configuration, even for events that enable their own list: cancellations made by an administrator check this global setting. Applicants who already hold a registration for the event are skipped.
 
 This notification is not an exclusive reservation for one person. Do not promise a place to everyone receiving it. To disable it, clear the subject, including applicable translated subjects.
 
 ### Request Payment from a Selected Applicant
 
-Go to **Events Booking -> Registrants**, filter by **Waiting List**, select the booking, and use **Request Payment**. First review **Payment Request Email Subject** and **Request Payment Email Body** in **Emails & Messages**. Check the available capacity and group size before sending a request.
+Go to **Events Booking -> Registrants -> Registrants**, filter by **Waiting List**, select the booking, and use **Request Payment**. First review **Payment Request Email Subject** and **Request Payment Email Body** in **Events Booking -> Setup -> Emails & Messages**. Check the available capacity and group size before sending a request.
 
 Alternatively, arrange payment directly, then change the booking from **Waiting List** to **Paid** after accepting it. Review the resulting emails and associated group records.
 

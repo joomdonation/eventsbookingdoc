@@ -10,7 +10,7 @@ Events Booking stores editable messages for registration forms, completion pages
 
 ## Find and Edit a Message
 
-1. Go to **Components -> Events Booking -> Emails & Messages**, or **Setup -> Emails & Messages** within Events Booking.
+1. Go to **Events Booking -> Setup -> Emails & Messages**.
 2. Search by message key, English title, or words in the saved message. Use the group filter to narrow the list.
 3. Open the message, edit its text, and click **Save** or **Save & Close**.
 4. Repeat for the corresponding subject or body where these are separate items.
@@ -19,7 +19,45 @@ Events Booking stores editable messages for registration forms, completion pages
 
 Use the **Available Tags** shown beside the editor to insert supported placeholders. Keep their square brackets and spelling intact. For example, `[EVENT_TITLE]` inserts the event title and `[REGISTRATION_DETAIL]` inserts registration details where supported. See [Email Tags](/email-tags) for message-specific guidance.
 
-**Tools -> Legacy Emails & Messages** opens the older interface, which groups messages on tabs. Instructions referring to those tabs can also be followed by searching for the message in the current interface.
+**Events Booking -> Tools -> Legacy Emails & Messages** opens the older interface, which groups messages on tabs. Instructions referring to those tabs can also be followed by searching for the message in the current interface.
+
+## Who Receives Registration Emails
+
+Joomla's mail configuration must work first. Then check **Mail Settings** on the **General** tab of **Events Booking -> Configuration**. See [Configuration](/getting-started/configuration) for recommended starting values.
+
+### Choose the Recipients
+
+**Send Notification Emails** controls the emails sent for a new registration:
+
+| Option | Registrant (and group members) | Administrators |
+| --- | --- | --- |
+| **Enable** | Yes | Yes |
+| **Only To Admin** | No | Yes |
+| **Only To Registrants** | Yes | No |
+| **Disable** | No | No |
+
+An event can override this on its **Options** tab. Leave **Use Global** selected to follow Configuration.
+
+- **Registrant:** the confirmation goes to the email address entered on the registration form. It also goes to the address entered in any custom field that has **Receive Confirmation Email** set to **Yes**.
+- **Group members:** each member also receives an email when **Send Confirmation Email To All Group Members** is set to **Yes**. You need to collect an email address for each member, and the **Group Member Email Subject** and **Group Member Email Body** must not be empty.
+- **Administrators:** Events Booking uses the event's **Notification Emails** (on its **Advanced Settings** tab), then the main category's **Notification Emails**, then the global **Notification Emails**. Only the first one filled in is used; the lists are not combined. If all are empty, the notification goes to the sender address.
+- **Event creator:** when **Send Notification Email To Event Creator** is set to **Yes**, the user who created the event also receives the notification.
+
+For example, enter **events@example.com** globally and **training@example.com** in your training category. Registrations for training events then notify the training address instead of the global one. If both should receive them, enter both in the category, separated by a comma.
+
+### Set the Sender and Reply Address
+
+| Setting | How it is used |
+| --- | --- |
+| **From Name** / **From Email** | An event's own values (on its **Advanced Settings** tab) come first, then the global values, then the sender in Joomla's Global Configuration. At each level, enter both a name and a valid email address; otherwise the pair is skipped. |
+| **Reply To Email** | Where replies from registrants should go. An event's value takes precedence over the global one. For registration emails, if the event has none and **Send Notification Email To Event Creator** is **Yes**, replies go to the event creator instead of the global address. |
+
+Replying to the administrator notification for a new registration can reach the registrant, because their address is added as a reply address.
+
+### Other Mail Options
+
+- **Send Attachments To Admin:** attaches files uploaded on the registration form to the administrator notification.
+- **Use Joomla Mail Template:** wraps emails in Joomla's mail template layout instead of the Events Booking layout. It requires Joomla 5.2 or later, and the setting is shown only when the HTML mail template layout is enabled in the options of Joomla's Mail Templates.
 
 ## Review the Main Registration Messages
 
@@ -63,6 +101,19 @@ Editing text does not enable its associated feature or schedule delivery. Config
 
 ## Check the Result
 
-Complete a test registration and inspect the actual completion page and delivered emails. Test free, online, offline, group, and cart bookings where your site offers them. Check placeholder replacement, links, recipient addresses, and translated content.
+1. In Joomla's **System -> Global Configuration -> Server** tab, use **Send Test Mail** to confirm your site can send email.
+2. In **Events Booking -> Configuration -> General -> Mail Settings**, set **Log Emails** to **Yes**.
+3. Complete a test registration, using an email address you can check. Test free, online, offline, group, and cart bookings where your site offers them. For online payments, complete the payment.
+4. Inspect the completion page and the emails received by the registrant and administrator. Check placeholder replacement, links, recipient addresses, and translated content.
+5. Open **Events Booking -> Tools -> Emails Log** to see the recorded emails. You can filter by recipient (**Admin** or **Registrants**) and email type, and open an entry to read its content.
 
-If an old message still appears, check the event and main category overrides. If email is missing, check the relevant notification settings and Joomla mail configuration. In **Configuration**, use **Log Emails Types** to select the email types to record, then inspect **Tools -> Emails Logs**. An email log helps inspect generated content; verify receipt in the destination mailbox too.
+### Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| An old message still appears | Check the event and main category overrides, and the translation for the registrant's language. |
+| No email appears in the log | Check **Log Emails**, **Send Notification Emails** (including the event's override), the recipient addresses, and that the message subject and body are not empty. For online payments, confirm that the payment was completed. |
+| The email is logged but not received | A log entry does not prove delivery. Check the spam folder, run Joomla's test mail again, try clearing custom **From Name** and **From Email** values, and ask your hosting provider to check the mail server. |
+| The wrong administrator receives notifications | Check **Notification Emails** on the event, then its main category, then Configuration, and **Send Notification Email To Event Creator**. |
+
+See [Notification Email Doesn't Work](/troubleshootings/notification-email-doesnt-work) for more help. The log stores a copy of each email, so see [Clean Emails Log](/scheduled-tasks/clean-emails-log) if you want old entries removed automatically.

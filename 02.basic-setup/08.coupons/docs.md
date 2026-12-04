@@ -10,10 +10,7 @@ Coupons let registrants enter a code to receive a discount when booking an event
 
 A coupon can offer a percentage discount, a fixed amount, or a voucher balance. You can assign it to events or categories and limit who can use it, when it is valid, and how often it can be used.
 
-Open the Coupons management page in either of these ways:
-
-1. Go to **Components -> Events Booking -> Coupons**.
-2. From an Events Booking page, go to **Coupons -> Coupons**.
+To open the Coupons management page, go to **Events Booking -> Coupons -> Coupons**.
 
 ![coupons-management](coupons-management.png "coupons-management")
 
@@ -21,7 +18,7 @@ Open the Coupons management page in either of these ways:
 
 ### Enable Coupons
 
-1. Go to **Components -> Events Booking -> Configuration**.
+1. Go to **Events Booking -> Configuration**.
 2. On the **General** tab, set **Enable Coupon** to **Yes** and save.
 3. Open the event under **Events Booking -> Events -> Events**. On the **Options** tab, check **Enable Coupon**.
 
@@ -45,7 +42,7 @@ Shopping cart checkout has different rules; see [Shopping Cart Checkout](#shoppi
 
 For a simple 10% promotion available to everyone:
 
-1. Open **Coupons -> Coupons** and click **New**.
+1. Open **Events Booking -> Coupons -> Coupons** and click **New**.
 2. Enter **WELCOME10** in **Code**.
 3. Enter **10** in **Discount** and select **%** beside it.
 4. Set **Categories** to **All Categories** and **Events Assignment** to **All Events**.
@@ -206,7 +203,7 @@ A recognized code can pass checkout validation without discounting any item if n
 
 ## Export Coupons
 
-Go to **Coupons -> Export**, or use **Export Coupons** on the Coupons management page. Clear list filters first if you want the complete list; export uses the list's current filters and exports all matching rows, rather than just the current page.
+Go to **Events Booking -> Coupons -> Export**, or use **Export Coupons** on the Coupons management page. Clear list filters first if you want the complete list; export uses the list's current filters and exports all matching rows, rather than just the current page.
 
 The file format follows the configured export data format: CSV or XLSX. CSV files use the configured CSV delimiter. Export a small selection to see your installation's current columns.
 
@@ -216,7 +213,7 @@ Export includes coupon settings and assignment IDs, but is not a complete vouche
 
 ## Import Coupons
 
-Go to **Coupons -> Import** to upload a CSV or XLSX file. Use the exact column names in the first row. For CSV, use the site's configured CSV delimiter and quote cells containing lists of IDs, such as `"12,15"` in a comma-separated file.
+Go to **Events Booking -> Coupons -> Import** to upload a CSV or XLSX file. Use the exact column names in the first row. For CSV, use the site's configured CSV delimiter and quote cells containing lists of IDs, such as `"12,15"` in a comma-separated file.
 
 ### Prepare the File
 
@@ -265,7 +262,7 @@ Import matches existing records by **id**, not by **code**. Without an ID, impor
 
 ### Run the Import
 
-1. Go to **Coupons -> Import**.
+1. Go to **Events Booking -> Coupons -> Import**.
 2. In **CSV/Excel File**, choose the prepared file.
 3. Click **Import Coupons** in the toolbar.
 4. Open several imported coupons and check their discount types, assignments, dates, publication, limits, and voucher balances.
@@ -277,7 +274,7 @@ Import a small sample first. Retain your original file and check the resulting r
 
 Use batch generation to create many codes with the same discount and restrictions, such as one-use codes for a marketing campaign.
 
-Go to **Coupons -> Batch Generation** to open **Batch Coupons Generation**.
+Go to **Events Booking -> Coupons -> Batch Generation** to open **Batch Coupons Generation**.
 
 ![batch-coupons-generation](batch-coupons-generation.png "batch-coupons-generation")
 
@@ -299,7 +296,7 @@ Go to **Coupons -> Batch Generation** to open **Batch Coupons Generation**.
 
 Enter a positive **Coupon Length** explicitly. Keep the complete code, including its prefix, within **20 characters**, the coupon code column length in the supplied database schema. Use a sufficiently large character set and length: generation does not check for duplicate codes or retry collisions.
 
-Click **Generate Coupons**, then review the generated records under **Coupons -> Coupons**. Export them if you need a list to distribute. The batch form does not offer **User**, **Access**, or **Max Usages Per User**; edit individual coupons afterward if you need those restrictions.
+Click **Generate Coupons**, then review the generated records under **Events Booking -> Coupons -> Coupons**. Export them if you need a list to distribute. The batch form does not offer **User**, **Access**, or **Max Usages Per User**; edit individual coupons afterward if you need those restrictions.
 
 ## Limitations and Troubleshooting
 

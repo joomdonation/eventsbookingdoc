@@ -43,7 +43,10 @@ The reference below includes the template columns and optional fields you can ad
 
 For image imports, Events Booking can generate a thumbnail when the referenced file exists. You can use **images/com_eventbooking** as in the example; the path must match the actual uploaded file.
 
-For updates, distinguish a column you omit from a cell you leave empty: an included empty value can clear an existing setting. Check category assignments and event custom fields particularly carefully. If event custom fields are enabled, review their values after an import, including fields absent from your file.
+For updates, distinguish a column you omit from a cell you leave empty: an included empty value can clear an existing setting. There are two exceptions to take care with:
+
+- **Event custom fields:** when they are enabled, include a column with the current value for every defined event field. Any event field missing from the file is cleared on each imported event.
+- **category:** keep this column in update files and fill it on every row with the intended main category. An empty cell can remove the main category assignment.
 
 For example, to create two new workshops, use two rows with empty **id** values, an existing **category**, different **event_date** values, **individual_price** of **100.00**, and **event_capacity** of **20**. To update only existing workshops, retain and verify their original IDs.
 

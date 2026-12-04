@@ -8,7 +8,7 @@ Events Booking can calculate tax on event registrations using a rate entered dir
 
 ## Choose a Tax Method
 
-The **Activate Simple Tax** option in **Components -> Events Booking -> Configuration**, under **General -> General Settings**, selects the method for the whole site.
+The **Activate Simple Tax** option in **Events Booking -> Configuration**, under **General -> General Settings**, selects the method for the whole site.
 
 | Your requirement | Recommended setup |
 | ------ | ----------- |
@@ -24,12 +24,12 @@ Enter percentages as numbers: for example, enter **10** for 10%.
 
 Use Simple Tax when the rate depends on the event rather than the registrant's country, state, or VAT number.
 
-1. Open **Components -> Events Booking -> Configuration**.
+1. Open **Events Booking -> Configuration**.
 2. Under **General -> General Settings**, set **Activate Simple Tax** to **Yes** and save.
-3. Open **Events**, edit an event, and enter **Tax Rate** on its **General** tab.
+3. Open **Events Booking -> Events**, edit an event, and enter **Tax Rate** on its **Basic Information** tab. The field is available when Simple Tax is active.
 4. Save the event and check the tax shown on its registration form.
 
-To share a rate across several events, edit their main category under **Setup -> Categories** and enter its **Tax Rate** instead.
+To share a rate across several events, edit their main category under **Events Booking -> Setup -> Categories** and enter its **Tax Rate** on the **General** tab instead.
 
 Events Booking uses the event's rate when it is **greater than 0**. Otherwise, it uses the main category's rate. Additional categories do not supply the rate.
 
@@ -41,7 +41,7 @@ For an event with no tax, both the event rate and its main category's rate must 
 
 Use Tax Rules to maintain rates centrally, or to select a rate using the registrant's address. First set **Activate Simple Tax** to **No** in Configuration and save.
 
-Open **Components -> Events Booking -> Tax Rules**, or select **Setup -> Tax Rules** from an Events Booking page.
+Go to **Events Booking -> Setup -> Tax Rules**.
 
 ![Tax Rules management](tax-rules.png)
 
@@ -99,12 +99,12 @@ To turn off tax in Tax Rules mode, unpublish all tax rules. In Simple Tax mode, 
 
 ## Prices With or Without Tax
 
-In **Configuration -> General -> Registration Settings**, review these settings before entering prices:
+In **Events Booking -> Configuration -> General -> Registration Settings**, review these settings before entering prices:
 
 | Setting | Purpose |
 | ------ | ----------- |
 | Show Price Including Tax | Controls tax-inclusive price display on event list and detail pages. Enable it if visitors should see prices including tax before opening the registration form. |
-| Setup Price | Tells Events Booking whether the prices you enter are **Without tax** or **Tax Already Included**. This selector appears when **Show Price Including Tax** is set to **Yes**. |
+| Setup Price | Tells Events Booking whether the prices you enter are **Without tax** or **Tax Already Included**. This selector appears when **Show Price Including Tax** is set to **Yes**. The saved choice still applies to calculations while the selector is hidden. |
 
 With **Without tax**, tax is added to the registration price. For example, a price of **100** at **20%** tax gives **20** tax and **120** payable, before discounts or other charges.
 
@@ -118,9 +118,9 @@ Use this section when you need the extension's built-in country and VAT-number-b
 
 ### Configure the Registration Fields
 
-1. Under **Setup -> Custom Fields**, publish the core **country** field, make it required, and ensure it appears on the registration forms you use.
+1. Under **Events Booking -> Setup -> Custom Fields**, publish the core **country** field, make it required, and ensure it appears on the registration forms you use.
 2. Create and publish a **Text** custom field for the VAT number. Leave it optional so registrants without a VAT number can register. Assign it to the relevant events and registration forms.
-3. Open **Configuration -> General -> General Settings**. Set **Activate Simple Tax** to **No** and set **Default Country** to your business's home country, which must be a country supported by the EU VAT setup.
+3. Open **Events Booking -> Configuration -> General -> General Settings**. Set **Activate Simple Tax** to **No** and set **Default Country** to your business's home country, which must be a country supported by the EU VAT setup.
 4. Open the **EU Tax Rules** tab and configure the following options.
 5. Save the configuration before running the builder.
 

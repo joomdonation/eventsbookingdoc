@@ -15,12 +15,12 @@ For a single course attended over several days with one booking, use an event wi
 1. **Daily**: Events recur **every X days**.
 2. **Weekly**: Events recur on **selected days of the week every X weeks**.
 3. **Monthly By Days In Month**: Events recur on specific dates, such as the 15th and 17th, every X months.
-4. **Monthly By Day In Week**: Events recur on a **First**, **Second**, **Third**, **Forth** or **Fifth** weekday (Sunday, Monday, Tuesday...) every X months.
+4. **Monthly By Day In Week**: Events recur on a **First**, **Second**, **Third**, **Forth**, **Fifth** or **Last** weekday (Sunday, Monday, Tuesday...) every X months.
 
 Before you create a recurring event, review the following settings.
 
 1. Go to **Events Booking -> Configuration** and set **Activate Recurring Events** to **Yes**.
-2. Set the start date and time to the first intended occurrence. For weekly or monthly patterns, make sure that date matches the selected weekday or date pattern.
+2. Create a new event. The **Recurring Settings** section is on the **Basic Information** tab, and **Repeat Type** is **No Repeat** until you choose a pattern. The section is not offered when you edit an existing single event or a child event. Set the start date and time to the first intended occurrence. For weekly or monthly patterns, make sure that date matches the selected weekday or date pattern.
 3. Choose a positive **Interval** and one stopping rule: **Repeat Until** for a last date, or **Repeat Count** for the total number of occurrences. **Repeat Count** takes precedence if both are entered. For example, a daily event with **Repeat Count** set to **3** creates three occurrences in total, including the first date.
 4. Each child event has its own settings and registrants. Editing one child event does not affect the others. Review the update guidance below before applying parent changes to children.
 
@@ -62,11 +62,11 @@ Choose this option to repeat on particular dates every X months, such as the 10t
 
 ## Create Monthly By Day In Week Recurring Events
 
-Choose this option to repeat on a **First**, **Second**, **Third**, **Forth**, or **Fifth** weekday of the month at the interval you set.
+Choose this option to repeat on a **First**, **Second**, **Third**, **Forth**, **Fifth**, or **Last** weekday of the month at the interval you set.
 
 1. **Repeat Type**: Select **Monthly By Day In Week**.
 2. **Interval**: Enter an integer to set how often the event repeats. Enter 1 to repeat every month, 2 to repeat every two months, and so on.
-3. In **On**, choose the occurrence (**First**, **Second**, **Third**, **Forth**, or **Fifth**) and the weekday in the two dropdowns.
+3. In **On**, choose the occurrence (**First**, **Second**, **Third**, **Forth**, **Fifth**, or **Last**) and the weekday in the two dropdowns.
 4. As with other recurrence types, select a date for **Repeat Until** or enter a positive integer in **Repeat Count**.
 
 The example below repeats on the first Wednesday of every second month from the event start date through 27 Feb 2025.
@@ -75,9 +75,19 @@ The example below repeats on the first Wednesday of every second month from the 
 
 ## Update Information Of Children Events
 
-Use **Update Children Events** to copy supported settings, such as the title, description, price, and capacity, from the parent to its children. This can overwrite changes made to individual children, including their settings and dates relative to the start time. Leave the checkbox unselected when you want to keep child-specific changes.
+Use **Update Children Events** to copy supported settings from the parent to its children. These include:
 
-Changing the recurrence pattern while updating children can also create new occurrences and remove dates no longer in the pattern. Some existing registrations prevent a child from being deleted, so do not assume the resulting series exactly matches the new pattern. Review the existing dates and bookings first, particularly for a series already accepting registrations.
+- Title, descriptions, image, location, main and additional categories, and published state.
+- Price, price text, tax rate, group registration rates, capacity, and group size limits.
+- Registration type, access levels, payment methods, and currency.
+- Coupon, waiting list, member information, and duplicate registration choices.
+- Sender and notification addresses, and registration messages.
+
+Each child keeps its own date but takes the parent's start time. Its end date, registration start date, cut-off date, publication dates, and other deadlines such as **Cancel Before Date** are recalculated from the parent's dates, and its alias is generated again. This overwrites changes you made to those settings on individual children. Leave the checkbox unselected when you want to keep child-specific changes.
+
+Not every setting is copied. For example, **Featured**, **Hidden**, **Event Password**, **Private Booking Count**, **Fixed Group Price**, **Late Fee Amount**, and the terms and conditions settings on existing children are not updated. Edit those on each child that needs the change.
+
+Changing the recurrence pattern while updating children can also create new occurrences and remove dates no longer in the pattern. A child is kept if it has registrations other than incomplete online payments, including offline payment registrations that are still Pending, so do not assume the resulting series exactly matches the new pattern. Review the existing dates and bookings first, particularly for a series already accepting registrations.
 
 To apply a shared change:
 
@@ -86,7 +96,7 @@ To apply a shared change:
 3. Select the **Update Children Events** checkbox.
 4. Click **Save** in the toolbar.
 
-Events Booking copies the supported settings to matching child events and adjusts the series according to the recurrence pattern. The screenshot below shows where to find **Update Children Events**.
+Events Booking copies the supported settings to child events whose dates match and adjusts the series according to the recurrence pattern. The screenshot below shows where to find **Update Children Events**.
 
 ![Update children events](update-children-events.png)
 

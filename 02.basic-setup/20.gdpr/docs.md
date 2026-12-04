@@ -8,7 +8,7 @@ Events Booking provides privacy policy acceptance, an optional newsletter checkb
 ## Show the Privacy Policy
 
 1. Create and publish the Joomla article containing your privacy policy.
-2. Go to **Components -> Events Booking -> Configuration** and find **Privacy Policy (GDPR) Settings**.
+2. Go to **Events Booking -> Configuration** and find **Privacy Policy (GDPR) Settings**.
 3. Set **Show Privacy Policy Checkbox** to **Yes**.
 4. Select **Privacy Policy Article**, or enter **Privacy URL** if the policy is on another page. A **Privacy URL** takes precedence over the selected article.
 5. Save and open a registration form as a visitor.

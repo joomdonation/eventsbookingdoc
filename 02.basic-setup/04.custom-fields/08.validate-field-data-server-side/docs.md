@@ -6,7 +6,7 @@ Server-side validation checks answers in PHP when the registration form is submi
 
 ## Configure Server Validation
 
-1. Go to **Events Booking -> Custom Fields** and edit the field.
+1. Go to **Events Booking -> Setup -> Custom Fields** and edit the field.
 2. Set **Required** to **Yes** if an answer is mandatory. Events Booking also applies this requirement during server validation.
 3. Enter the rules in **Server Validation Rules**.
 4. Enter a clear **Validation Error Message**, then save and test a registration.

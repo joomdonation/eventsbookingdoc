@@ -13,10 +13,7 @@ Categories help you organize your event calendar so visitors can easily browse r
 
 In **Events Booking**, you can create categories and subcategories at any depth. Categories can also provide shared settings, such as payment methods and registration messages, so you do not have to configure the same options for every event.
 
-Open the Categories management page in either of these two ways.
-
-1. Go to **Components -> Events Booking -> Categories**.
-2. From any Events Booking page, go to **Setup -> Categories**.
+To open the Categories management page, go to **Events Booking -> Setup -> Categories**.
 
 ![Categories](categories.png)
 
@@ -90,11 +87,11 @@ Use the **Metadata** tab to customize the category page's title, heading, and me
 
 ### Messages
 
-Use the **Messages** tab to customize registration messages and emails for events in this category. Leave a field blank to use its global value from **Events Booking -> Emails & Messages**. For each message, Events Booking uses the first available value in this order:
+Use the **Messages** tab to customize registration messages and emails for events in this category. Leave a field blank to use its global value from **Events Booking -> Setup -> Emails & Messages**. For each message, Events Booking uses the first available value in this order:
 
 1. The message configured for the event.
 2. The message configured for the event's main category.
-3. The global message configured in **Events Booking -> Emails & Messages**.
+3. The global message configured in **Events Booking -> Setup -> Emails & Messages**.
 
 | Property | Description |
 | ------ | ----------- |

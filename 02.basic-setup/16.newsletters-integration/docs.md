@@ -30,6 +30,8 @@ Create the audiences, groups, and tags you need in your Mailchimp account before
 
 ![Mailchimp integration settings](mailchimp-integration.png)
 
+Cancelling a registration does not remove the contact from Mailchimp, so manage unsubscribing there if your process requires it.
+
 The plugin's **Default Lists** accepts comma-separated audience IDs as a fallback when an event has no audience selection. With shopping cart checkout, the Mailchimp integration combines assignments from the events in that checkout.
 
 Set **Double opt-in** to **Yes** if Mailchimp should require an email confirmation before subscribing the contact. It defaults to **No**. **Add Group Members To Newsletter?** also defaults to **No**; enable it only when your process should include individual members and their email addresses are collected.
@@ -55,3 +57,5 @@ For AcyMailing, field synchronization can be configured through the registration
 Use a new test address, register with the checkbox selected, and inspect the selected lists/audiences, groups, and tags. Repeat without selecting the checkbox. For double opt-in, check the confirmation email and the contact's status in Mailchimp.
 
 If no assignment occurs, check that the plugin is enabled, AcyMailing is installed or the Mailchimp key is valid, the event/default assignments are populated, the registration reached the appropriate workflow stage, and newsletter choice was recorded. Test group and cart bookings separately when offered.
+
+When a Mailchimp request fails, the plugin can record the error in `plugins/eventbooking/mailchimp/mailchimp_api_errors.txt`. This file may contain registrant details; restrict web access to it and delete it after troubleshooting.

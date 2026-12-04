@@ -19,6 +19,12 @@ Go to **Events Booking -> Events -> Events** and click **New**, or click an exis
 - Choose the [registration workflow](/basic-setup/events/basic-concept). The example below uses individual/group registration with **Activate Shopping Cart** set to **No**.
 - For a paid event, check currency, tax, and [payment plugins](/basic-setup/payment-plugins) before taking bookings.
 
+## Required Fields and Defaults
+
+To save an event, you must enter **Title**, select **Category**, and enter **Event Start Date**. A recurring event also needs its [recurrence settings](/basic-setup/events/recurring-events). If your site has only one category, it is selected automatically on a new event.
+
+New events take several starting values from Configuration, including **Published** (from **Default Event Status**), **Registration Type**, **Access**, and **Registration Access**. **Default Event Status** is **Unpublished** unless you change it, so check **Published** before expecting a new event to appear on your site.
+
 ## Create a Typical Workshop
 
 For example, create a two-hour workshop with 20 places and a price of 100 per person in your configured currency.
@@ -62,6 +68,8 @@ The **Basic Information** tab contains the event details, group rates, recurrenc
 | **Short Description** | Summary for event lists, such as category and upcoming events pages. |
 | **Description** | Full details for the event page. If empty, Events Booking uses the short description. |
 
+The **Basic Information** tab can also show reminder fields, such as **Send First Reminder**. See [Setup Reminder](/basic-setup/auto-reminder) before using them.
+
 ![Basic Information](basic_information.png)
 
 ### Capacity and Available Places
@@ -102,7 +110,7 @@ Test the group sizes immediately below and at a rate boundary to confirm the int
 | **Min Number Of Registrants For Group Registration** | Minimum group size; the fallback is **2**. |
 | **Max Number Of Registrants For Group Registration** | Maximum group size. Leave empty for no separate group-size limit; event capacity still applies. |
 | **Free Events Registration Status** | **Paid** accepts free registrations immediately; **Pending** requires approval. Available with individual/group registration. |
-| **Enable Cancel Registration** | Allow registrants to cancel their bookings. Set **Cancel Before Date** to the deadline. See [Enable Cancel Registration](/basic-setup/enable-cancel-registration). |
+| **Enable Cancel Registration** | Allow registrants to cancel their bookings. Set **Cancel Before Date** to the deadline; if you leave it empty, the event start date and time are used. See [Enable Cancel Registration](/basic-setup/enable-cancel-registration). |
 | **Publish Up** / **Publish Down** | Optional dates and times controlling the event's publication window. These are separate from registration opening and closing dates. |
 
 ![Misc settings](misc.png)
@@ -134,7 +142,25 @@ Use **Browser Page Title**, **Page Heading**, **Keywords**, **Meta Description**
 
 ## Options
 
-Use **Options** for event-specific choices such as **Enable Coupon**, **Collect Members Information In Group Registration**, **Send Notification Emails**, duplicate registration prevention, and waiting lists. Where a selector offers **Use Global**, leave it selected to follow Configuration; choose another value only when this event needs different behavior.
+Use **Options** for event-specific registration choices. Where a selector offers **Use Global**, leave it selected to follow Configuration; choose another value only when this event needs different behavior. For a first event, you can usually keep the defaults.
+
+| Property | Description |
+| --- | --- |
+| **Enable Invoice** | Keep **Yes** unless this event should not have invoices. Shown when the invoice feature is activated and the shopping cart is off. |
+| **User Registration Integration** | Let visitors enter a username and password on the registration form to create a site account. Shown when the shopping cart is off. |
+| **Enable Coupon** | Follow the global setting, allow coupons for individual registration, group registration, or both, or disable them. See [Coupons](/basic-setup/coupons). |
+| **Deposit Amount Apply For** | Apply the deposit to **Each Member** or **Each Registration**. Shown when the deposit feature is activated and the shopping cart is off. |
+| **Enable Waiting List** | Override the global waiting list setting. See [Waiting List](/basic-setup/waiting-list). |
+| **Collect Members Information In Group Registration** | Choose whether group bookings collect details for each member. With the shopping cart on, use the cart setting described in [Basic Concept](/basic-setup/events/basic-concept). |
+| **Prevent Duplicate Registration** | Override the global duplicate registration setting. |
+| **Send Notification Emails** | Follow the global setting, enable notifications, send them only to the administrator or only to registrants, or disable them. |
+| **Enable Terms and Conditions For This Event** | Choose whether registrants must accept terms and conditions, or follow the global setting. |
+| **Terms And Conditions** | The Joomla article containing the terms for this event. |
+| **Generate ICS file** | Send registrants a calendar (ICS) file with their registration email. |
+| **Reduce Registration Process** | Shorten registration for free events: logged-in users can register individually by clicking the register button, and group registration skips the group billing step. |
+| **Enable Countdown** | Show a countdown timer on the event details page. |
+
+Some of these fields can be hidden through **Backend Submit Event Form** in Configuration.
 
 For example, enable member information for a training course that needs each attendee's name, even if other events only collect the booking person's details. See [Custom Fields](/basic-setup/custom-fields) to choose the fields each attendee completes.
 
@@ -151,6 +177,7 @@ Use **Advanced Settings** when this event needs different payment, sender, or cu
 | **PayPal Email** | Recipient account for the PayPal payment plugin. If empty, use the main category's PayPal email, then the plugin account. This is not a general override for every PayPal integration. |
 | **Notification Emails** | Comma-separated administrator recipients. Overrides the main category and global recipients; leave empty to follow those defaults. |
 | **From Name** / **From Email** | Custom email sender for this event. Configure both together and use an address your mail service permits. Otherwise, retain the configured sender defaults. |
+| **Reply To Email** | Address that receives replies to the emails sent by the system for this event. |
 | **Currency** / **Currency Symbol** | Override the event's currency and displayed symbol. Check provider support and test checkout; these settings do not convert entered prices. |
 
 ![Event Advanced Settings](event-advanced-settings.png "event-advanced-settings")
@@ -167,7 +194,16 @@ For example, enter special arrival instructions for one workshop and leave other
 
 ![Event Messages](event-messages.png "event-messages")
 
-Other tabs can appear for event custom fields, translations, tickets, certificates, badges, and enabled plugins. Configure those only when the event needs them.
+## Other Tabs
+
+These tabs appear only when the related feature is in use. Configure them only when the event needs them.
+
+| Tab | When it appears |
+| --- | --- |
+| **Extra Information** | **Enable Event Custom Fields** is **Yes** in Configuration. It holds your [event custom fields](/basic-setup/events/event-custom-fields). If **Display Event Custom Fields In Separate Tab** is **No** under **Backend Submit Event Form**, the fields appear on **Basic Information** instead. |
+| **Tickets Settings**, **Certificate Settings**, **Badge Settings** | The corresponding ticket, certificate, or badge feature is activated. |
+| **Event Custom Settings** | Your site has a custom settings layout added to the event form. A standard installation does not need this tab. |
+| Translation and plugin tabs | Your site is multilingual, or an enabled plugin adds its own event settings. |
 
 ## Check the Event Before Accepting Registrations
 

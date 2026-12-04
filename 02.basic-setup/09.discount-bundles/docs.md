@@ -12,7 +12,7 @@ You can also discount a shopping cart containing a minimum number of different e
 
 ## Create a Bundle for Specific Events
 
-1. Go to **Components -> Events Booking -> Discount Bundles**, or **Setup -> Discount Bundles** within Events Booking.
+1. Go to **Events Booking -> Setup -> Discount Bundles**.
 2. Click **New** and enter a descriptive **Title**, such as **Three-workshop series**.
 3. Enter **Discount Amount**. With individual/group registration, this is a fixed amount. In shopping cart mode, choose the currency symbol for a fixed amount or **%** for a percentage.
 4. In **Event**, select every event the customer must book. In shopping cart mode, leave **Number Events** empty or 0 for this type of bundle.
@@ -27,6 +27,8 @@ You can also discount a shopping cart containing a minimum number of different e
 - **Individual and group registration:** the customer must log in. Events Booking checks registrations associated with that account and applies the discount to the qualifying registration that completes the bundle. Earlier registrations are not repriced.
 - **Shopping cart:** guests qualify by placing all required events in one checkout. For logged-in customers, Events Booking checks both the cart and earlier registrations associated with the account.
 - Earlier registrations count when their status is **Paid**, or **Pending** with an offline payment method. Cancelled registrations and waiting list entries do not qualify.
+
+**Times Used** increases when a registration or checkout receiving the discount is saved, even if payment is not yet complete. It does not go down automatically if that booking is cancelled or never paid, so review it for limited offers.
 
 The requirement concerns different events, not the number of people booked for one event. Several matching event-specific bundles can contribute discounts. Avoid overlapping promotions unless you intend to combine them, and test the final total with any member discounts, early bird discounts, and coupons you also offer. See [Tax](/basic-setup/tax-rules) for tax calculation settings.
 
