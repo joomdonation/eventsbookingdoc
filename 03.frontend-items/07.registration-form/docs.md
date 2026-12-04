@@ -6,38 +6,56 @@ media_order: 'individual_registration_form.png,group_registration_number_members
 The **Registration Form** page lets visitors enter their details and pay if required to register for an event. There are two types of registration form.
 
 ## Individual Registration Form
-Use this form to register one person. Visitors can open it using the Register (Individual) button on the events list or event details page, or from a menu item.
+Use this form to register one person. Visitors can open it using the registration button on the events list or event details page, or from a menu item.
 
-To give visitors a direct link to this page, create an **Events Booking** menu item of type **Individual Registration Form**. The settings below are specific to Events Booking.
+To give visitors a direct link to this page, create an **Events Booking** menu item of type **Individual Registration Form** and choose the **Event** you want users to register for.
 
-- **Event**: Choose the event you want users to register for when they click on this menu item.
 ![Individual Registration Form](individual_registration_form.png)
 
+If **Reduce Registration Process** is enabled, a logged-in user who clicks the individual registration button for a free event without ticket types or fee fields is registered immediately, without filling in the form.
+
 ## Group Registration Form
-The **group registration form** lets visitors register one or more people together. Visitors can open it using the Register (Group) button on the events list or event details page, or from a menu item.
+The **group registration form** lets visitors register several people together. Visitors can open it using the group registration button on the events list or event details page, or from a menu item.
 
-To give visitors a direct link to this page, create an **Events Booking** menu item of type **Group Registration Form**. The settings below are specific to Events Booking.
-
-- **Event**: Choose the event you want users to register for when they click on this menu item.
+To give visitors a direct link to this page, create an **Events Booking** menu item of type **Group Registration Form** and choose the **Event** you want users to register for.
 
 Group registration typically involves the following three steps.
 
-1. Number Members
-Enter the number of people to register.
+1. **Number of members.** Enter the number of people to register.
 ![Number Members](group_registration_number_members.png)
 
-2. Members Information
-Enter the details of each group member.
+2. **Members information.** Enter the details of each group member.
 ![Members Information](group_registration_members_information.png)
 
-3. Billing information
-Enter the billing information, choose a payment method, and complete the registration.
+3. **Billing information.** Enter the billing information, choose a payment method, and complete the registration.
 ![Billing Information](group_registration_billing_information.png)
+
+Some steps can be skipped:
+
+- The first step is skipped when the event's minimum and maximum group sizes are the same.
+- The members information step is skipped when **Collect Member Information** is set to **No** for the event, or globally.
+- The billing step can be skipped for free events when member information is collected. Set **Show Billing Step For Free Events** to **Yes** if you always want it.
+
+If the event doesn't set a minimum group size, **Default Min Number Of Registrants For Group Registration** is used, or 2 if that is empty too.
+
+## When the Form Cannot Be Opened
+
+The event's **Registration Type** must allow the kind of registration you link to. Before displaying the form, Events Booking also checks that the visitor can register:
+
+- Guests who don't have the required access level are asked to log in.
+- Visitors enter the event password first, if the event has one.
+- If registration hasn't started, has closed, or the event is full without a waiting list, the visitor sees a message and returns to the event page.
+- If the event is full and its [waiting list](/basic-setup/waiting-list) is enabled, the visitor can join the waiting list.
+
+If your site uses the shopping cart, the registration buttons add events to the cart, and visitors complete them together at checkout.
 
 ## Customize Registration Form
 The registration form in Events Booking is fully customizable.
 
-1. **User registration integration**: If you want to allow your registrants to enter username and password to register for an account on your website when they register for your event, you can go to **Events Booking -> Configuration**, find the config option **User registration integration**, set it to **Yes**.
-2. **Show/Hide, Require/Not require form fields**: If you want to make a field on registration form to be showed/hided or required/not required, please go to Events Booking -> Custom Fields, publish/unpublish or mark it as required/not required.
-3. **Change title of the custom fields**: Sometimes, you might want to change title of the custom field (for example, change it from Organization to Company). In this case, just go to **Events Booking -> Custom Fields**, click on the custom field you want to change and edit it, change the title to suit your needs.
-4. **Add more custom fields to registration form**: When you first install **Evens Booking**, the extension auto generate a list of pre-defined custom fields which we call Core Fields. They are **First Name, Last Name**......If you want to collect more information of registrants, you can go to **Events Booking -> Custom Fields** and create any extra custom fields you want. With custom fee field feature, you can even config it so that the registration price will be changed based on what options users choose on registration form.
+1. **User registration integration**: To let registrants create an account on your site while registering, go to **Events Booking -> Configuration** and set **User Registration Integration** to **Yes**.
+2. **Show or require fields**: Go to the [Custom Fields](/basic-setup/custom-fields) management page to publish or unpublish a field, or mark it as required.
+3. **Change field titles**: Edit a custom field to change its title, for example from **Organization** to **Company**.
+4. **Add fields**: Events Booking creates a set of core fields, such as **First Name** and **Last Name**, when you install it. Add your own custom fields to collect more information. With fee fields, the registration price can depend on what the registrant selects.
+5. **Different fields per event**: Use [custom fields assignment](/basic-setup/custom-fields/custom-fields-assignment) to show fields only for certain events or categories.
+
+Submit a test registration after changing the form, and check the price, emails, and registration record.

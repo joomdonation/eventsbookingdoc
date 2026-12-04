@@ -6,41 +6,66 @@ taxonomy:
         - docs
 ---
 
-Follow these steps to display an event’s registrant list on the frontend.
+You can display who has registered for an event on the frontend, for example the attendees of a members' meeting.
 
-## Enable viewing registrants list
+<a id="enable-viewing-registrants-list"></a>
 
-1. Go to **Events Booking -> Configuration**, look at **Themes** tab, find the config option **Show List Of Registrants**, set it to **Yes**.
-2. **Permission configuration**: Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select the user group, and set **View Registrant List** to **Allowed**. Joomla permissions are inherited. For example, if you grant this permission to **Public**, child groups such as Registered, Editor, and Publisher receive it too.
+## Give Permission to View the List
+
+Go to **Events Booking -> Configuration** (or another Events Booking page in the administrator area), click **Options** in the toolbar, open the permissions, select the user group, and set **View Registrants List** to **Allowed**. Joomla permissions are inherited. For example, if you grant this permission to **Public**, child groups such as Registered, Editor, and Publisher receive it too.
 
 ![view-registrants-list-permission](view-registrants-list-permission.png "view-registrants-list-permission")
 
-## Control what information is displayed on registrants list
-Events Booking displays **First Name, Last Name, Number Registrants, Registration Date** by default. To show another field, go to Events Booking -> Custom Fields, edit the field, and set **Show On Public Registrants List** to Yes.
+Without the permission, guests who open the list are asked to log in, and logged-in users see nothing.
 
-If you use group registration on your site, go to **Events Booking -> Configuration**, look at **Theme** tab, **Public Registrants List** section and change the following settings to suit your needs if needed:
+**Think about privacy before you allow the public to view registrants.** The permission applies to the lists of all events.
 
-- **Include Group Billing Records In Public Registrants List**: Set to Yes to display group billing records.
-- **Include Group Members Records In Public Registrants List**: Set to Yes to display group member records.
+## How Users Can View the Registrants List of an Event
 
-From **Public Registrants List**, you can also choose to Show/Hide the following columns: **Registration Date**, **Ticket Type**, **Registration Status**.
+### From the Event Properties
 
-## Sort Registrants List
-Events Booking sorts the registrant list by **ID** in **Descending Order**, so the latest registrations appear first. To change the order, go to Events Booking -> Configuration, open the Themes tab, and find **Public Registrants List**.
-- **Order By**: Here you can choose to order registrants list by ID or by any core custom fields like first_name, last_name, email.... If you want order by a custom field which you created (not a core field), you will need to use this tool [http://eventbookingdoc.joomservices.com/tools#make-field-sort-and-searchable](http://eventbookingdoc.joomservices.com/tools#make-field-sort-and-searchable) to make that field search and sortable first. After that, the field will be displayed to allow you to choose.
-- **Order Direction**: ASC or DESC.
+Go to **Events Booking -> Configuration**, open the **Themes** tab, and set **Show List Of Registrants** to **Yes**. Users with permission can then click **[View List]** next to the number of registered users, for example on the event details page. The number itself must be displayed, which is controlled by **Show Number Registered Users**.
 
-## How users can view registrants list of an event
+### From a Menu Item
 
-1. **From events list and event details page**
-When visitors browse your events, they can click **[View List]** next to the number of registered users to see who has registered for that event.
+Create an Events Booking menu item of type **Registrants List** and choose the **Event**. With **Registration Status** you can limit the list:
+
+| Value | Records listed |
+| --- | --- |
+| **All** | Paid registrations and pending offline payment registrations. |
+| **Paid** | Paid registrations only. |
+| **Pending** | All pending registrations, including those where an online payment was not completed. |
 
 ![Public Registrants List](registrants-list.png)
 
-2. **From menu item**
+### At the Bottom of the Event Details Page
 
-To show registrants for a specific event, create an Events Booking menu item of type **Registrants list**. Choose the event in **Select Event**. Visitors can then open that menu item to see the list.
+Enable the [Events Booking - Registrant List plugin](/plugins/registrants-list).
 
-3. **At the bottom of event details page**
+Apart from a menu item with a **Registration Status** selected, these lists contain paid and pending offline payment registrations.
 
-Go to Extensions -> Plugins and enable **Events Booking - Registrant list** to display the list at the bottom of the event details page.
+## Control What Information Is Displayed
+
+To show a field, go to **Events Booking -> Custom Fields**, edit the field, and set **Show On Public Registrants List** to **Yes**. On a new installation, **First Name** and **Last Name** are shown. The field's **Access** level applies too.
+
+Other settings are in **Events Booking -> Configuration**, **Themes** tab, **Public Registrants List** section:
+
+| Setting | Purpose |
+| --- | --- |
+| **Include Group Billing Records In Public Registrants List** | Whether the person who made a group registration is listed. It can be excluded only when group members are included. |
+| **Include Group Members Records In Public Registrants List** | List each group member. |
+| **Show NUM** | Number the rows. |
+| **Show Number Registrants** | Show the number of places of each registration. If not set to Yes or No, the column appears when a registration has more than one place. |
+| **Show Registration Date** | Show when the person registered. |
+| **Show Ticket Types** | Show the tickets purchased. |
+| **Show Registration Status** | Show the status of each registration. |
+| **Registrants Per Page** | Number of records per page. |
+
+<a id="sort-registrants-list"></a>
+
+## Sort the Registrants List
+
+The latest registrations appear first. To change the order, use these settings in the **Public Registrants List** section:
+
+- **Order By**: Order by ID, registration date, registration status, a core field such as first name, or a searchable custom field. To make your own custom field available here, use the [Make field sort and searchable](/tools#make-field-sort-and-searchable) tool.
+- **Order Direction**: Ascending or descending.
