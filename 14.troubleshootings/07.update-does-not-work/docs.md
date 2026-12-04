@@ -3,14 +3,11 @@ title: 'Update Does Not Work'
 visible: true
 ---
 
-If you get the following error messages while trying to update to latest version of Membership Pro of your site:
+If Joomla cannot download the Events Booking update package, check download access and the site's Download ID first.
 
-> Error
-> Failed to download package. Download it and install manually from https://www.joomdonation.com/index.php?option=com_dms&task=download_update_package&document_id=56.
-> 
+1. Open **Events Booking -> Configuration**, enter the site's **Download ID** and save. Follow [Update Through Joomla](/getting-started/installation#update).
+2. Log in to [My Downloads](https://joomdonation.com/my-downloads.html) and confirm that your account can download Events Booking. Contact us if the entitlement shown is unexpected.
+3. Use a unique Download ID for this website. If the current ID belongs to another installation, generate one for this site from [Download IDs](https://joomdonation.com/download-ids.html).
+4. Retry the update under **System -> Update -> Extensions**.
 
-- First, please make sure you are having an active subscription of the extension (subscription will be valid one year when you purchase). If your subscription is expired, please renew it.
-
-- Check and make sure you already configured Download ID as described at [https://membershipprodoc.joomservices.com/getting-started/installation#use-joomla-update](https://membershipprodoc.joomservices.com/getting-started/installation#use-joomla-update)
-
-- If you already configured Download ID, maybe that Download ID was used on a different website already (could be on dev version of your site). In this case, log in to your account on our website, access to https://joomdonation.com/download-ids.html , generate a new Download ID and use that new generated Download ID for your website
+If downloading still fails, use the [manual update procedure](/getting-started/installation#update-manually). Install the Events Booking package over the existing installation; do not uninstall it first. Keep the exact Joomla error if support is needed. Do not use an update URL or package intended for another extension.

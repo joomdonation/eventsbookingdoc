@@ -4,21 +4,21 @@ published: true
 media_order: 'plugin_params.png,data_mapping.png'
 ---
 
-This plugin uses the Billit API (https://www.billit.eu/) to generate Peppol-compliant invoices. After a registration payment succeeds, it sends the registration and payment details to Billit, which creates an invoice in your account.
+This plugin uses the [Billit API](https://www.billit.eu/) to generate Peppol-compliant invoices. After a registration payment succeeds, it sends the registration and payment details to Billit, which creates an invoice in your account.
 
-If you are using Events Booking in a country which requires Peppol invoices, please purchase the plugin at https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html (look at Paid Add-ons tab), install, and enable **Events Booking - Billit** plugin.
+The plugin is available separately from the **Paid Add-ons** tab on the [Events Booking product page](https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html). Install the package, then configure **Events Booking - Billit** before enabling it.
 
-After installing the plugin, please go to System -> Plugins, find the plugin Events Booking - Billit , click on it to edit, enter necessary parameters below before enabling to have it works properly
+Go to **System -> Plugins**, open **Events Booking - Billit**, and enter the settings described below.
 
 ## Basic Information
 
 ![plugin_params](plugin_params.png "plugin_params")
 
-Follow instructions at [https://docs.billit.be/docs/partyid-and-key](https://docs.billit.be/docs/partyid-and-key), find API Key and Party ID of your Billit account, enter it into plugin parameter. Also, set **Environment** to paramter to Sandbox or Live.
+Follow the [Billit API Key and Party ID instructions](https://docs.billit.be/docs/partyid-and-key), then enter your account's **API Key** and **Party ID** in the plugin. Set **Environment** to **Sandbox** or **Live** as appropriate.
 
 ## Data Mapping
 
-Beside basic data such as First Name, Last Name, Address...., Billts also requires VAT Number and Street Number of registrants. You will need to create custom fields to collect these data and then choose these fields in Data Mapping parameters so that the plugin knows where to get data for VAT Number and Street Address.
+In addition to the standard name and address fields, configure registration custom fields for the registrant's **VAT Number** and **Street Number**. Select these fields in the plugin's **Data Mapping** parameters so it can read the corresponding values.
 
-After these basic setup, the plugin will be ready to use.
+After completing the setup, enable the plugin and save your changes.
 

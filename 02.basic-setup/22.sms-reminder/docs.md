@@ -16,7 +16,9 @@ Email and SMS reminders share the event's reminder timing settings, but have sep
 
 ![Event SMS settings](sms-reminder-settings.png)
 
-For group member reminders, collect a phone number for each member. Shopping cart checkout uses the shared registration contact details; it does not collect separate contact details for every attendee.
+For attendee reminders, collect a phone number for each attendee. For group registration, enable **Collect Members Information In Group Registration** and include **Phone** on the member form. For shopping cart checkout, enable **Collect Members Information In Shopping Cart** to collect attendee details for each place booked, and include **Phone** on those member forms. Without attendee information, checkout collects the booking person's shared contact details.
+
+Match the reminder process's **Send to group billing** and **Send to group members** settings to the people you want to contact. These filters also apply to cart bookings with attendee records. Test both the booking person's number and an attendee's number if you intend to remind both.
 
 <a id="configure-sms-reminder-messages"></a>
 

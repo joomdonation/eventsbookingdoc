@@ -3,34 +3,35 @@ title: 'Remaining Payment Email'
 visible: true
 ---
 
-Events Booking emails the administrator and the registrant when the registrant pays the remaining balance on a registration they started with a deposit.
+Events Booking emails the registrant and administrators when the remaining payment for a deposit registration is completed. These messages describe the remaining payment transaction, rather than the original deposit.
 
-## Email sent to administrator
-- Go to Events Booking -> Emails & Messages, look at **Remaining Payment Messages** tab, find and change the two items **Remaining Payment Admin Email Subject** and **Remaining Payment Admin Email Body** to suit your needs.
+## Configure the Messages
 
-The following tags are supported:
-- Any custom fields show on payment form can be inserted into email message using syntax [NAME_OF_FIELD_IN_UPPERCASE] . For example [FIRST_NAME], [LAST_NAME], [ORGANIZATION], [ADDRESS], [CITY], [STATE], [COUNTRY], [PHONE], [FAX]
+Go to **Components -> Events Booking -> Emails & Messages** and search for:
 
-[PAYMENT_METHOD]
-[AMOUNT] : The remaining payment amount which users pay
-[REGISTRANT_ID]: ID of the registration record
-[TRANSACTION_ID] : Transaction ID for the payment
+| Recipient | Subject | Body |
+| --- | --- | --- |
+| Administrator | **Remaining Payment Admin Email Subject** | **Remaining Payment Admin Email Body** |
+| Registrant | **Remaining Payment User Email Subject** | **Remaining Payment User Email Body** |
 
-- Event Information Related Tags listed at:
+The keys are `deposit_payment_admin_email_subject`, `deposit_payment_admin_email_body`, `deposit_payment_user_email_subject`, and `deposit_payment_user_email_body`. In **Tools -> Legacy Emails & Messages**, they are on the **Remaining Payment Messages** tab.
 
-[Event Information](/email-tags/common-tags#event-information-tags)
+## Supported Tags
 
-[Category Information](/common-tags#category-information)
+Use this payment-specific set instead of assuming that every registration tag is available:
 
-[Location Information](/email-tags/common-tags#location-information)
+| Tag | Content |
+| --- | --- |
+| `[REGISTRATION_ID]` | ID of the original registration record. |
+| `[PAYMENT_METHOD]` | Title of the payment method used for the remaining payment. |
+| `[TRANSACTION_ID]` | Transaction ID of the remaining payment. |
+| `[AMOUNT]` | Remaining balance before any processing fee for this payment. |
+| `[PAYMENT_AMOUNT]` | Remaining balance including its payment processing fee. |
+| `[DUE_AMOUNT]` | Outstanding balance; zero when full payment is recorded. |
+| `[INVOICE_NUMBER]` | Formatted invoice number, where assigned. |
 
-[Event Creator Information](/email-tags/common-tags#event-creator-information)
+You can also use fields collected on the remaining payment form, such as `[FIRST_NAME]`, `[LAST_NAME]`, and `[EMAIL]`. This does not make every registration custom field available.
 
-[Event Custom Fields Information](/email-tags/common-tags#event-custom-fields-information)
+Event-related tags are described under [Event Information](/email-tags/common-tags#event-information-tags), [Category Information](/email-tags/common-tags#category-information), [Location Information](/email-tags/common-tags#location-information), [Event Creator Information](/email-tags/common-tags#event-creator-information), [Event Custom Fields Information](/email-tags/common-tags#event-custom-fields-information), and [Speakers Information](/email-tags/common-tags#speakers-information). Capacity totals are conditional, as explained in the reference.
 
-[Speakers Information](/email-tags/common-tags#speakers-information)
-
-
-## Email Sent To Registrant
-- Go to Events Booking -> Emails & Messages, look at **Remaining Payment Messages** tab, find and change the two items **Remaining Payment User Email Subject** and **Remaining Payment User Email Body** to suit your needs.
-- Supported Tags: Same with email sent to administrator listed above
+Complete a test remaining payment and check that the ID, amount, method, and transaction ID describe that payment correctly. For the earlier request to pay the balance, see [Remaining Payment Reminder Email](/email-tags/deposit-payment-reminder-email).

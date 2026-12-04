@@ -17,18 +17,22 @@ Authorized users can manage registrants from the frontend of your site. Most tas
 Follow these steps to enable frontend registrant management.
 
 ## Permission Configuration
-Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select the user group, such as **Author**, and set **Front-end Registrants Management** to **Allowed**. Joomla permissions are inherited, so child groups such as Editor and Publisher also receive this permission.
+Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select the user group, such as **Author**, and set **Front-end Registrants Management** to **Allowed**. Check the effective permission for the user's groups and test with an account in the intended group; inherited permissions and an explicit denial can affect access.
 
 ## Create menu item
 Create an **Events Booking** menu item of type **Manage Registrants**. Users can open it to manage registrants.
 
 ## Important Settings
-If users submit their own events, you can restrict them to managing registrants for those events. Go to **Events Booking** -> **Configuration** and set **Only show registrants of events owner** to **Yes**. Set it to **No** to let users manage registrants for all events.
+If users submit their own events, you can restrict them to managing registrants for those events. Go to **Events Booking -> Configuration** and set **Only Show Registrants Of Events Owner** to **Yes**. Set it to **No** to let users with registrant-management permission manage registrants for all events. Users with **Configure ACL & Options** permission in Events Booking are not restricted to their own events.
+
+For delegated event staff, see [Additional Event Managers](/plugins/additional-event-managers). Test the actions each staff account needs as well as the records it can see.
+
+The **Manage Registrants** menu item also lets you set **Default Category**, **Show Registrants Of Past Events**, **Number Registrants Per Page**, and **Hide Buttons**. Hiding a button changes the screen presentation; it does not grant permissions.
 
 ## Customization Options
-- Go to **Events Booking** -> **Configuration**, look at **Themes** tab, **Registrants Management** section, you can:
-+ Change the default sort order. The default sorts by ID in descending order, so the latest records appear first.
-+ Choose to show/hide some columns from there
-- To show or hide a custom field, go to Events Booking -> Custom Fields and edit the field. Set Show On Registrants Management to Yes or No.
+- In **Events Booking -> Configuration -> Themes -> Registrants Management**, change **Order By** and **Order Direction**, or choose which columns to display. The default order is ID, descending, so the latest records appear first.
+- To show or hide a custom field, go to **Events Booking -> Setup -> Custom Fields**, edit the field, and set **Show On Registrants Management** to **Yes** or **No**.
 
 ![registrants-management-settings](registrants-management-settings.png "registrants-management-settings")
+
+Before handing access to an organizer, log in as that user and check two events owned by different users. Verify the event filter, visible records, exports and intended management actions.

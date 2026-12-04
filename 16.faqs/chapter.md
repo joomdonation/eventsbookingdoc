@@ -2,7 +2,7 @@
 title: FAQs
 ---
 
-Find answers about licensing, support, payment plugins, and common event and registration settings.
+Find short answers about licensing, support, checkout choices and common setup questions. For detailed procedures, follow the linked setup or troubleshooting guide. Historical compatibility pages explain their version scope rather than offering general core-file patches.
 
 - [Do I have to pay for the extension every year?](/faqs/do-i-have-to-pay-every-year)
 - [Can I use the extension on multiple websites?](/faqs/can-i-use-events-booking-on-multiple-websites)

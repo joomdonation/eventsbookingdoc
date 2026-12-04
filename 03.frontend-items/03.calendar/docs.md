@@ -3,28 +3,51 @@ title: Calendar
 media_order: 'calendar.png,calendar_parameters.png'
 ---
 
-The Calendar menu item displays your events on a calendar. Visitors can browse by month, week, or day.
+The Calendar layouts display events by month, week, or day. They are separate from [Full Calendar](/frontend-items/full-calendar), which has its own interactive view and formatting settings.
 
 ![Calendar](calendar.png)
 
-Create an **Events Booking** menu item of type **Monthly Calendar**. The settings below are specific to Events Booking.
+<a id="details-tab"></a>
 
-### Details tab
-- **Category**: Select a category to display only events from that category.
+## Choose a Menu Item Type
 
-### Options tab
+| Events Booking menu item type | Use |
+| --- | --- |
+| **Calendar - Monthly Layout** | Open a month calendar. |
+| **Calendar - Weekly Layout** | Open a weekly schedule. |
+| **Calendar - Daily Layout** | Open a daily schedule. |
+
+Create the required menu item, optionally select **Category** on **Details**, and save. Leave Category empty when events should not be restricted to that one category. Then review the settings available for the chosen layout.
+
+For the monthly calendar, a **Category** selected on Details takes precedence over the **Categories** multi-selection. Leave Details empty when using a set of categories under Options.
+
+<a id="options-tab"></a>
+
+## Monthly Layout
 
 ![Calendar menu parameters](calendar_parameters.png)
 
-- **Categories**: Select the categories whose events you want to display.
-- **Exclude Categories**: Select the categories whose events you want to hide.
-- **Location**: Select a location to display only events at that location.
-- **Default Month**: Choose which month to show when the calendar opens. Select **Current Month** to show the current month.
-- **Default Year**: Enter the year to show when the calendar opens, or leave it blank to show the current year.
-- **Hide Past Events**: Select **Yes** to hide events dated before today or **No** to show both past and future events. Select **Use Global Configuration** to use the **Hide Past Events** setting in Events Booking configuration.
-- **Hide Children Events**: Select **Yes** to hide child events created through additional dates or recurrence. The default is **No**, which displays both parent and child events.
-- **Link Event To Registration Form**: Select Yes to open the event’s Registration Form when visitors click its title. Select No to open the event details page.
-- **Show Event Icon**: If set to Yes, there will be an icon displayed next to event title on the calendar.
-- **Hide Full Events**: If set to Yes, full events won't be displayed in the calendar.
-- **Override Menu Item ID**: By default, links to event details use the calendar’s menu item as the active menu item. Enter another menu item’s ID if you want those links to use that item, such as when the calendar is your homepage. Leave this setting blank to use the default.
-- **Intro Text**: Enter the text you want to display at the top of the page.
+| Setting | Purpose |
+| --- | --- |
+| **Categories** / **Exclude Categories** | Include or exclude selected event-category assignments. |
+| **Locations** / **Exclude Locations** | Include or exclude selected venues. |
+| **Created By** / **Speakers** | Restrict events by creator or speaker assignments. |
+| **City** / **State** | Filter by venue address. Test with known matching events. |
+| **Default Month** / **Default Year** | Set the opening month/year. Use **Current Month** and leave the year empty for the current period. |
+| **Start Year** | Choose the starting year for the calendar's year selector. |
+| **Hide Past Events** | Choose **Yes**, **No**, or **Use Configuration**. The site's event start/end/cut-off display settings also affect the past-event boundary. |
+| **Hide Children Events** | Hide separate child-event entries created by recurring/additional dates. |
+| **Hide Full Events** | Omit full events. Leave them visible if visitors need to find their details or waiting-list option through this calendar. |
+| **Link Event To Registration Form** | Link event titles to registration rather than details where supported by the event's workflow. |
+| **Show Event Icon** | Show an icon beside the event title. |
+| **Calendar Legend Position** | Place the legend at the top or bottom. |
+| **Override Fallback Menu Item** | Select the fallback menu context for event links; see [Event Links and Menu Routing](/frontend-items#event-links-and-menu-routing). |
+| **Intro Text** | Introduce the calendar above the events. |
+
+## Weekly and Daily Layouts
+
+These menu types have a smaller set of options. Set **Default Week Start Date** or **Default Daily Start Date** when the page should open at a particular date. Use **Categories**, **Exclude Categories**, and **Locations** for the available filters. Do not expect all monthly-layout controls to appear on these menu types.
+
+## Check the Calendar
+
+Open the page as an ordinary visitor, navigate to another period, and follow an event link. Check date/time display, location/category filters, multi-day events, and mobile presentation. An event must be published, visible to the visitor, and included by the filters. Hiding past/full events changes the calendar display; it does not change registration deadlines or event capacity.

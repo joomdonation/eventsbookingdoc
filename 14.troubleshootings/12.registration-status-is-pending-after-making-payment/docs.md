@@ -3,19 +3,18 @@ title: 'Registration status is Pending after making payment'
 visible: true
 ---
 
-If a test registration stays Pending after payment through PayPal instead of changing to Active, check the settings below.
+A customer returning from PayPal does not by itself confirm payment to Events Booking. For **os_paypal**, the site also needs to receive and verify PayPal's payment notification before the registration becomes **Paid**.
 
-1. First, please make sure your site is public accessible, so:
+## Check the Payment and Plugin
 
-- If your site runs on localhost, move it to a live server that is accessible over the internet.
-- In System - Global Configuration, set Offline to No so PayPal can reach your site.
-- If the frontend is password-protected, for example through .htaccess or your server settings, turn off that protection so PayPal can reach the site.
+1. Confirm the transaction's status in the receiving PayPal account. Record its transaction ID and compare it with the registration.
+2. Under **Events Booking -> Setup -> Payment Plugins -> os_paypal**, check **Environment** and the corresponding **PayPal Email** or **Sandbox PayPal Email**. Test and live accounts must match the chosen environment. Also review an event-specific PayPal recipient if one is configured.
+3. Confirm that PayPal can reach the callback URL on your site. Localhost, password protection, maintenance/offline responses, a firewall or a server error can block notifications. Make the callback accessible without weakening unrelated site protections.
 
-2. Make sure PayPal IPN is enabled in your PayPal account (the one which receives payment)
+## Check Notifications
 
-By default, PayPal IPN is turned on in your PayPal account. Each time a payment processed, PayPal will send an IPN message to Events Booking to notify this payment. If for some reason, PayPal IPN is turned off on your PayPal account, Membership Pro won't work and you will need to turn it on.
+Events Booking supplies a notification URL for each payment. Review the transaction's IPN delivery history in PayPal and compare its destination and response with the plugin's callback. Follow PayPal's [IPN listener setup reference](https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup) if notification settings need attention; the site homepage is not a replacement listener URL.
 
-- Follow the instructions at [https://www.jotform.com/help/276-How-to-Enable-IPN-for-Paypal](https://www.jotform.com/help/276-How-to-Enable-IPN-for-Paypal) to enable PayPal IPN in the PayPal account which receive payment on your site. PayPal will ask for IPN URL, simply enter URL of your site into that parameter
-- Go to Events Booking -> Payment Plugins, click on os_paypal payment plugin to edit, set Log IPN Messages parameter to Yes. 
+If support requests diagnostic logging, enable **Enable Log** in the PayPal plugin, reproduce the problem and then disable it again. Supply the registration ID, transaction ID, environment and any callback/server error through a private ticket.
 
-After that, try to register again, make payment. If it still doesn't work, submit a support ticket sending us super admin account of your site so that we can check and correct it for you
+Do not mark a registration Paid solely because the customer reached the completion page. Verify receipt of payment first. Other gateways have their own notification or webhook setup; see [Payment Plugins](/basic-setup/payment-plugins).

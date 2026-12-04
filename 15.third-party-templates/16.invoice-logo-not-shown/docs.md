@@ -2,4 +2,6 @@
 title: 'Invoice Logo not shown'
 ---
 
-If the logo is missing from an invoice, try changing the image format from PNG to JPG or JPEG and generating the invoice again.
+This address is retained for existing links. For the current Events Booking instructions, see [Invoice Logo Not Shown](/troubleshootings/invoice-logo-not-shown).
+
+The maintained guide replaces the older instructions previously copied here.

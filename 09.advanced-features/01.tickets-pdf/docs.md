@@ -3,74 +3,85 @@ title: 'Tickets PDF'
 media_order: 'ticket-settings.png,event-ticket-settings.png'
 ---
 
-Design and generate PDF tickets to send to registrants when they sign up for an event. They can print the ticket and bring it to the event for check-in.
+PDF tickets give registrants a document to print or show at the event. Include a QR code if staff will use [QR-code check-in](/advanced-features/check-in-registrants). A PDF ticket is separate from an invoice or certificate.
 
 ## Enable Tickets PDF feature
-PDF tickets are disabled by default. To enable them, go to Events Booking -> Configuration, open **Tickets Settings**, and set **Activate Tickets PDF** to Yes. You can also set the Page Format, Page Orientation, and Background image.
 
-![ticket-settings](ticket-settings.png "ticket-settings")
+1. Go to **Events Booking -> Configuration -> Tickets Settings**.
+2. Set **Activate Tickets PDF** to **Yes**.
+3. Choose **Page Format** and **Page Orientation**, and design **Default Ticket Layout**. Add a background image if needed.
+4. Review **Ticket Number Length** and **Send Tickets Via Email**, then save.
+
+Keep the bundled **Events Booking - System (DO NOT UNPUBLISH)** plugin enabled. It assigns ticket codes and numbers during the registration payment/approval workflow.
+
+![Ticket configuration](ticket-settings.png)
+
+Start with the event title, attendee name, date, ticket number, and the QR code required by your scanner. Use a PDF font that supports your language under **Configuration -> PDF Settings**.
 
 ## Enable Tickets PDF for each event
-Tickets PDF feature can be On/Off on individual event basis. If you enable Tickets PDF in configuration, When you create/edit an event, you will see a tab caled Tickets Settings. Set **Activate Tickets PDF** parameter to **Yes** if you want Events Booking to generate PDF tickets for this event. You can also control some other parameters such as **Tickets Start Number**, **Tickets Prefix**, select **Background Image** (if you don't select, the background in Configuration will be used), design **Ticket Layout** (if you don't design ticket layout for the event, the default ticket layout in Configuration will be used)
 
-![event-ticket-settings](event-ticket-settings.png "event-ticket-settings")
+Edit the event and open **Tickets Settings**. Set **Activate Tickets PDF** to **Yes** for events that need tickets.
+
+| Setting | Purpose |
+| --- | --- |
+| **Ticket Start Number** | Starting number for tickets issued for this event. Existing assigned numbers are not renumbered by changing it. |
+| **Ticket Prefix** | Text before the number, such as `TK`. Together with **Ticket Number Length**, this can produce `TK00001`. |
+| **Ticket Background Image** | An event-specific background. Leave it empty to use the configured default image. |
+| **Ticket Layout** | An event-specific design. Leave it empty to use the default ticket layout. |
+
+Check the background size and position if your design uses a preprinted-style image. Global paper size and orientation still apply.
+
+![Event ticket settings](event-ticket-settings.png)
 
 ## Supported tags
-Below are list of all the tags which you can use to design your ticket
+
+Ticket layouts use event and registration information. For a member ticket, attendee values come from that member's record; use billing-prefixed tags when the booking contact's information is needed instead.
 
 ### Event Information tags
-- [EVENT_TITLE]
-- [EVENT_DATE]
-- [EVENT_DATE_DATE] (event date without the time)
-- [EVENT_DATE_TIME]
-- [EVENT_END_DATE]
-- [EVENT_END_DATE_DATE]
-- [EVENT_END_DATE_TIME]
-- [SHORT_DESCRIPTION]
-- [DESCRIPTION]
-- [EVENT_CAPACITY]
-- [INDIVIDUAL_PRICE]
-- [PRICE_TEXT]
-- [LOCATION]
-- [LOCATION_NAME]
+
+Use tags such as **[EVENT_TITLE]**, **[EVENT_DATE]**, **[EVENT_END_DATE]**, **[EVENT_DATE_DATE]**, **[EVENT_DATE_TIME]**, **[LOCATION_NAME]**, **[SHORT_DESCRIPTION]**, and **[DESCRIPTION]**. See [Common Tags](/email-tags/common-tags) for descriptions of event information.
 
 ### Registration information
-- [ID] (registration record ID)
-- [FIRST_NAME]
-- [LAST_NAME]
-- [NAME] (first_name and last_name combined)
-- Any custom fields using the syntax [NAME_OF_FIELD_IN_UPPERCASE], for example, if you have a custom field name registration_type, then the tag is [REGISTRATION_TYPE]
-- [COUPONCODE]
-- [USERNAME]
-- [USER_ID]
-- [NUMBER_REGISTRANTS]
-- [GROUP_MEMBERS_NAMES]
-- [INVOICE_NUMBER]
-- [TOTAL_AMOUNT]
-- [DISCOUNT_AMOUNT]
-- [TAX_AMOUNT]
-- [PAYMENT_PROCESSING_FEE]
-- [AMOUNT] (This is the final payment amount users have to pay, amount after discount, tax...)
-- [DEPOSIT_AMOUNT]
-- [DUE_AMOUNT]
-- [PAYMENT_METHOD]
-- [PAYMENT_DATE]
-- [TRANSACTION_ID]
-- [REGISTRATION_STATUS]
-- [TICKET_TYPES] (if you use the Ticket Types feature)
+
+Useful tags include **[ID]**, **[FIRST_NAME]**, **[LAST_NAME]**, **[NAME]**, **[NUMBER_REGISTRANTS]**, **[REGISTER_DATE]**, and **[REGISTRATION_STATUS]**. Available registration custom fields use the field **Name** in uppercase inside brackets; for example, `registration_type` uses **[REGISTRATION_TYPE]**.
+
+Registration amount tags such as **[TOTAL_AMOUNT]**, **[DISCOUNT_AMOUNT]**, **[TAX_AMOUNT]**, **[AMOUNT]**, **[DEPOSIT_AMOUNT]**, and **[DUE_AMOUNT]** refer to the record used for that ticket. A member ticket is not a substitute for the booking's invoice. To show the billing contact's first name, for example, use **[BILLING_FIRST_NAME]**.
 
 ### Tickets information
-- [TICKET_NUMBER]
-- [REGISTER_DATE]
+
+| Tag | Content |
+| --- | --- |
+| **[TICKET_NUMBER]** | Ticket prefix and formatted number. |
+| **[REGISTER_DATE]** or **[REGISTRATION_DATE]** | Formatted registration date. |
+| **[TICKET_QRCODE]** | QR code containing the unique ticket value for the built-in or handheld scanner. |
+| **[QRCODE]** | QR code containing a browser check-in link. |
+
+Use the QR-code tag appropriate to your [check-in method](/advanced-features/check-in-registrants#choose-the-correct-qr-code-tag). Check actual member and billing values in a generated PDF before accepting bookings.
 
 ## How Tickets PDF is generated
 
-1. Tickets will be generated when status of the registration record is Paid. That mean it will be generated when users register and paid for the registration. In case they use offline payment, tickets will only be generated when admin receive payment and approve the registration.
-2. For Individual registration, the system will generate one ticket. For group registration, the system will generate one ticket for each group member
-3. If you use shopping cart, users can register for multiple events. For each event they register, the system will generate one ticket.
+Ticket assignment is part of the successful payment or approval workflow, rather than a guarantee that every submitted registration immediately receives a ticket. For an offline registration left Pending, confirm payment and approve the registration before expecting the normal ticket-delivery flow. Free events can use Paid status without a monetary payment.
+
+The ticket content depends on the records collected:
+
+| Booking | Ticket result |
+| --- | --- |
+| Individual registration | One ticket for that registrant. |
+| Group registration with member records | A ticket for each member; the billing contact can download the group's tickets together. |
+| Group registration without member records | One ticket based on the group billing details, rather than a separately named ticket for each place. |
+| Shopping cart | Tickets are prepared for each event with tickets enabled. With **Collect Members Information In Shopping Cart** enabled, stored attendee records provide member tickets for that event. Without attendee records, the event booking uses its shared registration details. |
+
+If you need individually named tickets, collect the attendee details before registration. Entering a quantity alone does not supply separate attendee names.
 
 ## Deliver PDF tickets to registrants
-1. Go to Events Booking -> Configuration, look at Tickets Settings tab, find the config option **Send tickets via email**, set it to **Yes** and tickets will be generted and send to registrant's email
-2. If you don't want to deliver the ticket via email, you can edit the email message which is sent to registrants, insert **[DOWNLOAD_TICKET_LINK]** . Then registrants can click on the link to download the ticket
-3. If registrants have an account on your website, they can log in, access to Registration History to see their registration history and download PDF ticket from there
-4. You can configure the system to send [reminder email ](/basic-setup/auto-reminder) to your registrants. In the email, you can insert **[DOWNLOAD_TICKET_LINK]** tag to send link to download ticket to registrant 
+
+- Set **Send Tickets Via Email** to **Yes** to attach tickets to the relevant registration email. Ensure the registration email itself is enabled and test the payment/approval path you use.
+- Insert **[DOWNLOAD_TICKET_LINK]** in an applicable registration or [reminder email](/basic-setup/auto-reminder) to offer a download link.
+- Account holders can use a [Registration History](/frontend-items/registration-history) menu item to download their tickets when available.
+- Administrators can [export tickets](/registrants-management/export-tickets) from Registrants Management.
+
+Registrant self-download requires the registration not to be Pending and the full-payment status to be complete. If you use deposits, check the ticket/download behavior after the initial payment and after the remaining balance is paid; a Paid registration status alone does not mean its full balance has been paid.
+
+## Check the result
+
+Complete an individual registration, then a group or cart test if those workflows are enabled. Check the email attachment or link, names, ticket numbers, QR-code readability, paper size, background, and any non-English text. Scan a test ticket using the staff account and device intended for check-in. Repeat after offline approval or remaining payment where applicable.

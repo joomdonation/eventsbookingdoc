@@ -6,35 +6,75 @@ taxonomy:
 media_order: eventsbooking-custom-css.png
 ---
 
-Use the options below to customize page layouts in **Events Booking**.
+Use custom CSS for changes to colors, spacing, and typography. Use a template override when you need to change the HTML or the information displayed in a layout. These options keep your customizations separate from the files replaced by an Events Booking update.
 
 ## Customize CSS
-To add custom CSS, go to **Events Booking**->**Configuration** and enter your CSS on the Custom CSS tab. This keeps your changes separate from the extension’s CSS files.
+
+1. Go to **Events Booking -> Configuration** and open the **Custom CSS** tab.
+2. Enter your CSS and save the configuration.
+3. Open the affected frontend page and check the result at desktop and mobile widths.
 
 ![eventsbooking-custom-css](eventsbooking-custom-css.png "eventsbooking-custom-css")
 
-If you don't see **Custom CSS** tab, please go to **System -> Plugins**, find and publish the plugin **Editor - CodeMirror**, after that, the tab will be available.
+The tab uses a code editor when one is available, or a plain text area otherwise. Enabling Joomla's **Editor - CodeMirror** plugin provides a code editor; it is not required to use the tab.
 
 ## Customize layout
-If you want to customize the layouts in the extension, please use **Template Override** so that it won't be lost when upgrade your site to newer version of the extension. Below are  detailed instruction for common layouts which you might want to customize:
 
-1. If you want to customize the **Calendar** page, take a copy of the file **components/com_eventbooking/themes/default/calendar/default_calendar.php**, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/calendar** folder and do any customization from there.
-2. If you want to customize the **events list** page, depend on the layout you are using (default, table, timeline, columns), you will need to get a copy of one of the file (**events_default_layout.php**, **events_table_layout.php**, **events_timeline_layout.php**, **events_columns_layout.php**) in folder **components/com_eventbooking/themes/default/common**, **place** it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/common** folder, then do any customization you want in that file
-3. If you want to customize the **event detail** page, take a copy of the file **components/com_eventbooking/themes/default/event/default.php**, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/event** folder and do any customization from there.
-4. If you want to customize the **registration form** (individual registration, group registration, cart registration)page, take a copy of all the fields in  **components/com_eventbooking/themes/default/register** folder, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/register** folder and do any customization from there.
+Create overrides inside the Joomla template used by the affected page. In the examples below, `templates/YOUR_TEMPLATE` means that template's folder, relative to the Joomla site root. Keep the original filenames.
 
-- For Individual Registration Form, the starting file is **components/com_eventbooking/themes/default/register/default.php**
-- For Group Registration Form, the start file is components **/com_eventbooking/themes/default/register/group.php** . Each part of the registration form is from different file: **components/com_eventbooking/themes/default/register/number_members.php**, **components/com_eventbooking/themes/default/register/group_members.php**, **components/com_eventbooking/themes/default/register/group_billing.php**
-- If you are using shopping cart, the start file is **components/com_eventbooking/themes/default/register/cart.php**2
+1. Identify the layout that produces the part of the page you want to change.
+2. Create its destination folder under `templates/YOUR_TEMPLATE/html/com_eventbooking`.
+3. Copy only the PHP files you need to change, using the paths below.
+4. Edit the copies and test the affected pages. If a change does not appear, check that the page uses the template and layout you selected.
 
-5. If you want to customize the email layouts, the main file is **components/com_eventbooking/themes/default/emailtemplates/email.php**, it contains basic css and basic email layout structure. Each registration type has it own email layout:
+An Events Booking theme can supply different layouts. When using a theme other than the default theme, check its corresponding files under `components/com_eventbooking/themes/THEME_NAME` before copying the default files.
 
-- For individual registration, the file is **components/com_eventbooking/themes/default/emailtemplates/email_individual_detail.php**
-- For group registration, the file is **components/com_eventbooking/themes/default/emailtemplates/email_group_detail.php**
-- For shopping cart, the file is **components/com_eventbooking/themes/default/emailtemplates/cart.php**
+### Calendar and event pages
 
-Once the change is done, copy the modified files to PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/emailtemplates folder.
+| Page or part | Original file under `components/com_eventbooking/themes/default/` | Destination under `templates/YOUR_TEMPLATE/html/com_eventbooking/` |
+| --- | --- | --- |
+| Calendar | `calendar/default_calendar.php` | `calendar/default_calendar.php` |
+| Event lists | `common/events_default_layout.php`, `events_table_layout.php`, `events_timeline_layout.php`, `events_columns_layout.php`, `events_grid_layout.php`, or `events_list_layout.php` | `common/`, with the same filename as the selected layout |
+| Event details | `event/default.php` | `event/default.php` |
 
-6. The override file for the frontend event submission form depends on the layout you choose in Events Booking -> Configuration, under **Frontend event submission form layout** on the Themes tab.
-* If you use Simple layout, take a copy of the file **components/com_eventbooking/themes/default/event/simple.php**, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/event** folder and do any customization from there
-* If you use Default layout, take a copy of one of the follow files form.php, form_discount_settings.php, form_fields.php, form_general.php, form_group_rates.php, form_misc.php, form_recurring_settings.php from **components/com_eventbooking/themes/default/event/** folder, place it inside **PATH_TO_YOUR_SITE_TEMPLATE/html/com_eventbooking/event** folder and do any customization from there
+Choose the event-list file that matches the layout used by your menu item or module. A common layout can affect more than one page, so check other places that use it after changing it.
+
+### Registration forms
+
+Copy the relevant files from `components/com_eventbooking/themes/default/register` to `templates/YOUR_TEMPLATE/html/com_eventbooking/register`.
+
+| Registration form | Starting file | Related files |
+| --- | --- | --- |
+| Individual registration | `default.php` | Shared `register_*.php` files for individual sections of the form |
+| Group registration | `group.php` | `number_members.php`, `group_members.php`, and `group_billing.php` |
+| Shopping cart checkout | `cart.php` | `cart_items.php`, `cart_tickets.php`, and the shared form sections used by the checkout |
+
+Start with the file for the affected form and follow its calls to sublayouts. Copy a sublayout only when that part also needs changing. Test the registration workflow you use, including any member-information steps and payment selection.
+
+### Email layouts
+
+For changes to the message wording, use [Emails & Messages](/basic-setup/emails-messages). Use a layout override to change the surrounding HTML or the registration-details presentation.
+
+Copy the relevant files from `components/com_eventbooking/themes/default/emailtemplates` to `templates/YOUR_TEMPLATE/html/com_eventbooking/emailtemplates`.
+
+| Purpose | File |
+| --- | --- |
+| Shared email wrapper and CSS | `email.php` |
+| Individual registration details | `email_individual_detail.php` |
+| Group registration details | `email_group_detail.php` |
+| Cart registration details | `cart.php` |
+
+Email layouts can include further sublayouts. Check the file you are changing and test a newly generated email for each affected registration type.
+
+### Frontend event submission
+
+Go to **Events Booking -> Configuration** and find **Frontend Event Submission Form Layout** on the **General** tab. The selected layout determines which files to override.
+
+- **Simple**: copy `event/simple.php` from the default theme to `templates/YOUR_TEMPLATE/html/com_eventbooking/event/simple.php`. Copy related sublayouts only if needed.
+- **Default**: copy the relevant files from the theme's `event` folder to `templates/YOUR_TEMPLATE/html/com_eventbooking/event`. The main file is `form.php`; sections include `form_general.php`, `form_discount_settings.php`, `form_fields.php`, `form_group_rates.php`, `form_misc.php`, and `form_recurring_settings.php`.
+
+### Maintain overrides after updates
+
+An override continues to use your copied PHP file after the extension is updated. Compare it with the new original when updating Events Booking, and bring across changes needed for compatibility or new features. Keep a backup or version-control history of your customizations.
+
+For changes to PHP behavior rather than presentation, see [Code customization (override)](/developer-documentation/code-customization-override).

@@ -4,29 +4,56 @@ media_order: task-eventsbooking-offline-payment-handle.png
 published: true
 ---
 
-Use this task if you enable the [**Offline Payment**](/basic-setup/payment-plugins/offline-payment) plugin. It can remind registrants to pay if you have not received payment after a set number of days. It can also cancel registrations that remain unpaid after the interval you configure.
+Use this task with [Offline Payment](/basic-setup/payment-plugins/offline-payment) to remind customers about unpaid bookings and, optionally, cancel bookings that remain unpaid. It processes **Pending** offline billing/individual registrations. Mark a registration **Paid** after receiving payment so it is no longer eligible.
 
-1. Go to **System -> Plugins** and make sure the **Task - Events Booking** plugin is enabled.
-2. Go to **System -> Scheduled Tasks**, click **New** in the toolbar to create a new scheduled task for **Events Booking - Offline Payment Handle** task type.
-3. Set the required parameters and save the task.
+Start with reminders only. Enable automatic cancellation after checking your payment instructions, deadlines, and cancellation messages.
 
+Before enabling cancellation, use **Events** to select the paid events you intend to manage. Free-event bookings awaiting approval can also be stored as Pending offline registrations and become eligible for cancellation. Check those approval workflows separately instead of assuming this task only affects bookings with money outstanding.
+
+## Create and Configure the Scheduled Task
+
+1. Enable **Task - Events Booking** under **System -> Plugins**.
+2. Go to **System -> Scheduled Tasks**, click **New**, and choose **Events Booking - Offline Payment Handle**.
+3. Configure the parameters below, choose a schedule, and save with the task enabled.
+
+The task replaces the older offline-payment system plugin. Use one configured process for this work rather than keeping a legacy trigger active alongside it.
 
 ## Task Basic Fields
-Run this task several times a day. Each run processes 10 to 15 registrants. Use the following values under **Basic Fields**.
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: Set to the number you want, for example, if you set it to 1, the task will be run every 1 hour.
+An hourly schedule is a reasonable starting point: choose **Execution Rule -> Interval, Hours** and set **Interval in Hours** to **1**. Ensure Joomla's scheduler is configured to execute enabled tasks automatically; see [Scheduled Tasks](/scheduled-tasks#running-and-checking-tasks).
+
+**Number Registrants** limits reminder emails per run. Automatic cancellation processes all eligible registrations and is not limited by that reminder batch size.
 
 ## Task Parameters
-- **Number Days To Send Reminder**: Enter number of days into this parameter (for example, 7 days). Then if users choose to use offline payment and did not send payment to you within 7 days (after registration/before event date), the system will send reminder email to them.
-- **Number Days To Cancel Registration**: It is 0 by default, mean the system won't cancel registration, even if no payment received. If you want the system to cancel registration automatically if payment is not received within certain number of days (after registration/before event date), enter the number here (for example, set it to 10 days after registration or 3 days before event date).
-- **Number Registrants**: Number of registrants the system will process each time the task is executed. You should not set it to a high number to avoid timeout, set it to 10 to 20 should be enough.
-- **Events**: If you only want to handle this process for certain events only, choose these events here. Otherwise, registrants from all events will be processed.
-- **Send Reminder and Cancel Registration Base On**:  Choose how the system will get list of registrants to process base on **Registration Date** or **Event Date**
+
+| Setting | How to use it |
+| --- | --- |
+| **Number Days To Send Reminder** | Default **7**. In Registration Date mode, remind after this many calendar days; in Event Date mode, remind within this many days before the event. Set **0** to disable reminders. |
+| **Number Days To Cancel Registration** | Default **0**, which disables cancellation. Enter a positive value only when unpaid bookings should be cancelled automatically. It uses the same date basis as reminders. |
+| **Number Registrants** | Maximum reminder records processed per run; default **15**. Use a modest positive batch size and a frequent enough schedule to reach all customers. |
+| **Events** | Restrict processing to selected events, or leave empty for all events. |
+| **Send Reminder and Cancel Registration Base On** | **Registration Date** measures from the booking date. **Event Date** uses a pre-event window. |
+
+### Registration Date
+
+For example, set reminders to **7** and cancellation to **10** to remind after seven calendar days and cancel after ten. This mode processes a booking only while its event date or registration cutoff is on a future calendar day.
+
+The reminder and cancellation checks run during the same execution. If both deadlines have already passed, a customer can receive a reminder and have the booking cancelled in that run. Schedule the task regularly and leave a suitable interval between the two deadlines.
+
+### Event Date
+
+For example, remind within **7** days before the event and cancel within **3** days. Cancellation applies only to bookings made before that cancellation window; a booking made inside the three-day window is not automatically cancelled by that rule. These are date-based checks, not precise hourly deadlines.
+
+A reminder is processed once for a registration, not every day it remains unpaid. Cancellation changes its status to **Cancelled**, updates group members when applicable, and follows the usual cancellation hooks and messages. It does not delete the booking. See [Cancel Registrations](/registrants-management/cancel-registrations).
 
 ## Setup Email Subject and Email Body
 
-Go to **Events Booking -> Emails & Messages**, find and change the following message items to customize the subject and body of the email if needed:
+Under **Events Booking -> Emails & Messages**, find **Offline Payment Reminder Email Subject** and **Offline Payment Reminder Email Body**. Their message keys are `offline_payment_reminder_email_subject` and `offline_payment_reminder_email_body`.
 
-- **offline_payment_reminder_email_subject**
-- **offline_payment_reminder_email_body**
+Explain how to pay and who to contact. See [Offline Payment Reminder Email](/email-tags/offline-payment-reminder-email) for supported tags. Check cancellation messages separately before enabling cancellation.
+
+## Check the Result
+
+Test reminders with a disposable Pending offline booking whose date makes it eligible. Run the task, check the recipient's inbox and **Emails Log** if enabled, and confirm that another run does not repeat that reminder. Test a Paid record and an event outside your **Events** selection too.
+
+Test automatic cancellation separately on a copy of the site with disposable bookings. Confirm the resulting status, group records and messages before enabling it for real registrations.

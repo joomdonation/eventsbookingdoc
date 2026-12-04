@@ -17,6 +17,8 @@ Choose the workflow in **Events Booking -> Configuration** before setting up you
 | Individual and group registration | Visitors book one event at a time. | Leave **Activate Shopping Cart** set to **No**. Choose the allowed **Registration Type** for each event. |
 | Shopping cart | Visitors book places for several events and pay in one checkout. | Set **Activate Shopping Cart** to **Yes**. Review **Collect Members Information In Shopping Cart** if you need details for each attendee. |
 
+The cart has a shared billing form for the booking person. With **Collect Members Information In Shopping Cart** enabled, it also displays an attendee form for each place booked, grouped by event. For example, booking two places for each of two workshops produces four attendee forms plus one shared billing form. Configure registration fields separately for billing and attendees using **Display In**; attendee fee fields can add a charge for each attendee's selection.
+
 For individual and group registration, **Register (Individual)** books one place and **Register (Group)** books several places for the same event. Group registration can collect each attendee's details or just the booking person's details and the number of places. Review **Collect Members Information In Group Registration**, including the override on the event's **Options** tab.
 
 For example, a workshop that accepts both single attendees and company teams can use **Both Individual and Group Registration**. A conference with several separately bookable sessions may suit the cart workflow. The workflow is a site setting; it is not chosen separately for each event.

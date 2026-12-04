@@ -26,7 +26,7 @@ Use Simple Tax when the rate depends on the event rather than the registrant's c
 
 1. Open **Components -> Events Booking -> Configuration**.
 2. Under **General -> General Settings**, set **Activate Simple Tax** to **Yes** and save.
-3. Open **Events**, edit an event, and enter **Tax Rate** on its **General** tab.
+3. Open **Events**, edit an event, and enter **Tax Rate** on its **Basic Information** tab.
 4. Save the event and check the tax shown on its registration form.
 
 To share a rate across several events, edit their main category under **Setup -> Categories** and enter its **Tax Rate** instead.

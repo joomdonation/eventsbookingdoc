@@ -19,4 +19,6 @@ If you use the [Certificates Feature](/advanced-features/certificates), you can 
 
 If one of the selected records is not eligible, an error message is displayed and the records after it are not sent. Select only eligible registrants, for example by using the check-in status filter.
 
+If customer certificate downloads are restricted until after the event ends, that restriction does not delay this manual action. Review the selected registrations' status and attendance before sending certificates; the customer download link's conditions are not a substitute for that review.
+
 ![registrants-send-certificates-button](registrants-send-certificates-button.png "registrants-send-certificates-button")

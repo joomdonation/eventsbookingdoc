@@ -30,7 +30,7 @@ Before creating fields, decide:
 3. **Who should answer.** Collect billing information from the person making the booking and attendee information from each participant.
 4. **Whether an answer changes the price or has limited availability.** Configure fees and option quantities separately from display settings.
 
-For example, collect **Company Name** once from the group organizer, but collect **Dietary Requirements** for each attendee. Shopping cart checkout uses a shared billing form instead of separate group member forms. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for the exact form choices.
+For example, collect **Company Name** once from the group organizer, but collect **Dietary Requirements** for each attendee. Shopping cart checkout has a shared billing form and can also collect attendee details for each place booked when **Collect Members Information In Shopping Cart** is enabled. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for the exact form choices.
 
 ## Manage Existing Fields
 

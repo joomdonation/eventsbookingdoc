@@ -23,25 +23,28 @@ Start with these settings and leave advanced options at their defaults until nee
 
 Group registration can collect information in two places: the **group member form** collects details for each attendee, while the **group billing form** collects details from the person making the booking. Billing details are not automatically a separate answer for each attendee.
 
-The table shows which forms can include a field, provided its assignment, publication, access, and dependency settings also allow it.
+Shopping cart checkout has one shared billing form. When **Collect Members Information In Shopping Cart** is set to **Yes** in Configuration, it also displays attendee forms for each event: booking three places for one event produces three attendee forms for that event. These use the same **Display In** choices as group member forms.
 
-| Display In option | Individual form | Group billing form | Group member form | Shopping cart checkout |
-| --- | --- | --- | --- | --- |
-| All | Yes | Yes | Yes | Yes |
-| Individual Registration Form | Yes | No | No | Yes |
-| Group Registration Billing Form | No | Yes | No | Yes |
-| Both Individual And Group Registration Billing Form | Yes | Yes | No | Yes |
-| Group Member Form | No | No | Yes | No |
-| Both Group Member Form And Individual Registration Form | Yes | No | Yes | No |
+The table shows which forms can include a field, provided its assignment, publication, access, and dependency settings also allow it. Attendee columns apply only when the corresponding member collection setting is enabled.
 
-New custom fields default to **Both Group Member Form And Individual Registration Form**. Review this setting when creating a billing field or a field for shopping cart checkout.
+| Display In option | Individual form | Group billing form | Group member form | Cart billing form | Cart attendee form |
+| --- | --- | --- | --- | --- | --- |
+| All | Yes | Yes | Yes | Yes | Yes |
+| Individual Registration Form | Yes | No | No | Yes | No |
+| Group Registration Billing Form | No | Yes | No | Yes | No |
+| Both Individual And Group Registration Billing Form | Yes | Yes | No | Yes | No |
+| Group Member Form | No | No | Yes | No | Yes |
+| Both Group Member Form And Individual Registration Form | Yes | No | Yes | No | Yes |
+
+New custom fields default to **Both Group Member Form And Individual Registration Form**. Review this setting when creating a billing field; this default includes cart attendee forms when enabled, but not the shared cart billing form.
 
 Common choices:
 
 - **Dietary Requirements:** use **Both Group Member Form And Individual Registration Form** to collect an answer from each attendee.
 - **Purchase Order Number:** use **Both Individual And Group Registration Billing Form** to collect it from the person making the booking.
 - **A question for every form:** use **All**. In group registration, it can then appear in both the member and billing forms.
-- **Shopping cart:** **All** is a straightforward choice. Checkout also accepts the three billing-related options shown in the table. It does not use the separate group member form or collect these answers once per ticket.
+- **Cart billing:** use **Both Individual And Group Registration Billing Form** for a question answered once by the booking person. The table shows the other choices accepted by this shared form.
+- **Cart attendees:** enable **Collect Members Information In Shopping Cart**, then use **Group Member Form** or **Both Group Member Form And Individual Registration Form** for attendee questions. Choose **All** only when the question should also appear on the billing form.
 
 Group member fields only appear when your group registration setup collects member information. See [Events: Basic Concept](/basic-setup/events/basic-concept) for the registration workflows.
 
@@ -78,7 +81,7 @@ Only the controls relevant to the selected type or feature are shown.
 
 ## Group Member Options
 
-These settings modify a field already assigned to the group member form. They do not add it to that form or affect the billing form.
+These settings modify a field already assigned to the group member form, including optional cart attendee forms. They do not add it to that form or affect the billing form. In a cart, the first-member rules apply separately to the first attendee for each event.
 
 | Setting | Effect |
 | --- | --- |
@@ -138,4 +141,4 @@ See [Client-side Validation](/basic-setup/custom-fields/validate-field-data-clie
 
 ## Check the Result
 
-Test the field as a visitor, including valid, empty, and invalid answers. For conditional fields, switch the controlling choice several times and check required-field messages and fees. Complete a registration and confirm that the answer is stored against the intended billing or group member record.
+Test the field as a visitor, including valid, empty, and invalid answers. For conditional fields, switch the controlling choice several times and check required-field messages and fees. Complete a registration and confirm that the answer is stored against the intended billing or group member record. For a cart with attendee collection enabled, book at least two places for each of two events and check both the shared billing answers and each event's attendee answers.

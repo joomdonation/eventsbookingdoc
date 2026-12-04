@@ -3,39 +3,75 @@ title: 'Full Calendar'
 media_order: full_calendar.png
 ---
 
-Full Calendar displays events using FullCalendar (https://fullcalendar.io). Visitors can browse events by month, week, or day.
+Full Calendar displays events in an interactive calendar. Visitors can browse dates and switch between the views you enable. Choose it when users need to explore a schedule visually; the separate [Calendar](/frontend-items/calendar) menu types provide another set of monthly, weekly, and daily layouts.
 
 ![Full Calendar](full_calendar.png)
 
-Create an **Events Booking** menu item of type **Full Calendar**. The settings below are specific to Events Booking.
+<a id="details-tab"></a>
 
-### Details tab
-- **Category**: Select a category to display only events from that category.
+## Create the Calendar
 
-### Options tab
+1. Create an **Events Booking -> Full Calendar** menu item.
+2. On **Details**, optionally select **Category** to restrict the events.
+3. Under **Options**, set any additional event filters and the opening month/year.
+4. Under **Calendar Display Options**, enable the required view buttons and choose **Default View**.
+5. Save, open the page, change dates, and follow an event link.
 
-- **Categories**: Select the categories whose events you want to display.
-- **Exclude Categories**: Select the categories whose events you want to hide.
-- **Location**: Select a location to display only events at that location.
-- **Default Month**: Choose which month to show when the calendar opens. Select **Current Month** to show the current month.
-- **Default Year**: Enter the year to show when the calendar opens, or leave it blank to show the current year.
-- **Hide Past Events**: Select **Yes** to hide events dated before today or **No** to show both past and future events. Select **Use Global Configuration** to use the **Hide Past Events** setting in Events Booking configuration.
-- **Hide Children Events**: Select **Yes** to hide child events created through additional dates or recurrence. The default is **No**, which displays both parent and child events.
-- **Link Event To Registration Form**: Select Yes to open the event’s Registration Form when visitors click its title. Select No to open the event details page.
-- **Hide Full Events**: If set to Yes, full events won't be displayed.
-- **Override Menu Item ID**: By default, links to event details use the calendar’s menu item as the active menu item. Enter another menu item’s ID if you want those links to use that item, such as when the calendar is your homepage. Leave this setting blank to use the default.
-- **Intro Text**: Enter the text you want to display at the top of the page.
+<a id="options-tab"></a>
 
-### Calendar Display Options
-- **Show Today Button**: Select Yes to display the Today button.
-- **Show Month button**: Select Yes to let visitors switch to the monthly view.
-- **Show Week button**: Select Yes to let visitors switch to the weekly view.
-- **Show Day button**: Select Yes to let visitors switch to the daily view.
-- **Default View**: Choose whether to open the calendar in Month, Week, or Day view.
-- **Show Weekends**: Set to Yes to include **Saturday/Sunday columns** in any of the calendar views.
-- **Hidden Days**: Choose which days of the week to hide.
-- **Show None Current Dates**: Choose whether the current month’s view includes events from the previous and next months.
-- **Slot Min Time**: Set the first time slot to display each day.
-- **Slot Max Time**: Set the last time slot to display each day.
-- **Time Format Month**: Set the event time format in the calendar. The default is the 12-hour format (h:mm a). Enter **HH:mm** for the 24-hour format. See [https://momentjs.com/docs/#/displaying/](https://momentjs.com/docs/#/displaying/) for supported format parameters.
-- **Other parameters** control the calendar’s date and time formats. For supported parameters, see [https://momentjs.com/docs/#/displaying/](https://momentjs.com/docs/#/displaying/).
+## Event Selection and Links
+
+| Setting | Purpose |
+| --- | --- |
+| **Categories** / **Exclude Categories** | Include or exclude events with the selected category assignments. |
+| **Locations** / **Exclude Locations** | Include or exclude selected venues. |
+| **Created By** / **Speakers** | Filter by event creator or speaker assignments. |
+| **City** / **State** | Filter by venue address. Test the selected restriction against known events. |
+| **Default Month** / **Default Year** | Choose the initial period. **Current Month** and an empty year use the current month/year. |
+| **Hide Past Events** | Choose **Yes**, **No**, or **Use Configuration**. Past-event visibility also follows the site's start/end/cut-off display settings. |
+| **Hide Children Events** | Hide separate child-event entries from recurring/additional dates. |
+| **Hide Full Events** | Omit events that have reached capacity. This can also remove the route visitors would otherwise use to find a full event's waiting list. |
+| **Show Filter Bar** | Let visitors filter the calendar by keyword, category, and location. |
+| **Link Event To Registration Form** | Open a registration form instead of event details when the event supports that route. Test with your event's registration workflow. |
+| **Open Event In New Tab** | Open the event link in a new browser tab. |
+| **Override Fallback Menu Item** | Choose a fallback menu context for event links. See [Event Links and Menu Routing](/frontend-items#event-links-and-menu-routing). |
+| **Intro Text** | Add introductory content above the calendar. |
+
+The calendar displays only events available to the visitor under the active filters, publication, language, and viewing-access rules. Event display and permission to register are separate.
+
+On this calendar, a **Category** selected on Details takes precedence over the **Categories** multi-selection. Leave the Details selection empty when using a set of categories under Options.
+
+<a id="calendar-display-options"></a>
+
+## Calendar Views
+
+| Setting | Choices / use |
+| --- | --- |
+| **Show Today Button** | Offer a quick return to the current date. |
+| **Show Year Button** | Enable the year view. **Number Months Per Row** controls its month arrangement. |
+| **Show Month Button** / **Month View Format** | Offer **Day Grid** or **List** for the monthly view. |
+| **Show Week Button** / **Week View Format** | Offer **Time Grid**, **Day Grid**, or **List** for the weekly view. |
+| **Show Day Button** / **Day View Format** | Offer **Time Grid**, **Day Grid**, or **List** for the daily view. |
+| **Default View** | Choose Month, Week, Day, or Year as the starting view. Keep the corresponding view enabled and check the opening result after changing its format. |
+| **Show Weekends** / **Hidden Days** | Control which weekdays appear. |
+| **Show None Current Dates** | Control the neighboring-month dates shown in the month grid. |
+| **Show All Day Slot** | Show the all-day area in time-grid views. |
+
+Use a list view for a compact schedule, or a time grid when the times within each day matter. Review the chosen views on a narrow screen as well as desktop.
+
+## Date and Time Formatting
+
+The calendar's **Event Time Format** uses calendar/Moment-style tokens. Its menu default is **HH:mm** for a 24-hour clock; **h:mm a** gives a 12-hour clock. This differs from the PHP-style **H:i** used by the main Events Booking date/time settings.
+
+- **Slot Label Format** controls time labels on the time-grid axis; its default is **h:mm a**.
+- **Slot Min Time** and **Slot Max Time** define the displayed time range, for example **08:00:00** to **18:00:00**. These are time values, not display-format patterns.
+- **Title Format Month** controls the month heading, for example **MMMM YYYY**.
+- **Day Header Format Week** controls weekday headings in weekly grid views, for example **ddd M/D**.
+
+Showing event times also depends on **Show Event Time** in Configuration. Check actual headings and event times in every enabled view after changing format fields; formats and settings used by one view do not necessarily control another.
+
+## Check the Result
+
+Test an event with a start/end time, a multi-day event, a full event, and any recurring dates. Check the initial view, navigation, filters, times, language, and event links. Test again while logged out.
+
+If changed events appear stale, **Disable Browser Cache** adds a changing value to event-fetch requests. Check Joomla/template caching as well; this option is specific to the calendar's event requests.

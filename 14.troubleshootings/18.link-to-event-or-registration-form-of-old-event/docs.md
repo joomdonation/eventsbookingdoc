@@ -3,8 +3,10 @@ title: 'Link To Event Or Registration Form Of Old Event'
 published: true
 ---
 
-If the Details or Register button opens an old or deleted event, the Events Booking router may be reusing a URL. Use one of these methods to correct the link.
+If an event link opens the wrong or deleted event, inspect its destination and the menu used to build it.
 
-1. Go to Events Booking -> Configuration and open the SEF Router Settings tab. Set Insert Event ID to Yes. The router adds each event’s ID to its URL so it doesn’t reuse a URL from an old or deleted event.
-2. To keep event IDs out of URLs, go to Events Booking, then Tools -> Purge URLs to clear the cached URLs. Reopen the page listing the events and click the button again.
+1. Go to **Events Booking -> Tools -> Purge URLs**, reopen the event list and test the link again.
+2. Under **Configuration -> SEF Router Settings**, review **Insert Event ID**. Including the ID helps distinguish events with the same name/alias. Changing this setting changes event URLs, so review existing links when applying it.
+3. Review the event/category menu items and their fallback routing settings. A fallback menu item and an always-use override serve different purposes; see [Event Links and Menu Routing](/frontend-items#event-links-and-menu-routing).
 
+If the problem remains, provide both the incorrect URL and the intended event ID. See [Tools](/tools#purge-urls) for URL-cache maintenance.

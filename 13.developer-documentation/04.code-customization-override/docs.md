@@ -2,187 +2,146 @@
 title: 'Code customization (override)'
 ---
 
-Since version 2.10.2, Events Booking has supported code overrides for static methods and model, view, and controller classes. Overrides let you customize the extension while keeping your changes through updates.
+Use code overrides when a configuration option, [layout override](/developer-documentation/customize-layout), or [plugin hook](/developer-documentation/dev-plugin) cannot provide the required change. These overrides extend Events Booking classes while keeping custom files separate from the supplied implementation.
+
+The examples target Events Booking 5.12.0. Keep a copy of your custom files, test on a development site, and compare overridden methods with the new source after each update. Separate files protect your changes from being replaced by an extension update; they do not make copied code automatically compatible with future versions.
 
 ## Override static methods (helper methods)
 
-Events Booking helper classes are in components/com_eventbooking/helper. You can override the following static methods.
+Helper classes are in `components/com_eventbooking/helper`. A helper override is used only where the running code explicitly checks `isMethodOverridden()` or calls `EventbookingHelper::callOverridableHelperMethod()`. Defining a same-named static method is not a universal replacement for every direct call to the original helper.
 
-1. EventbookingHelper::formatCurrency
-2. EventbookingHelper::formatInvoiceNumber
-3. EventbookingHelper::downloadCertificates
-4. EventbookingHelper::generateInvoicePDF
-5. EventbookingHelperData::prepareRegistrantsExportData
-6. EventbookingHelperData::excelExport
-7. EventbookingHelperCart::addEvents
-8. EventbookingHelperCart::updateCart
-9. EventbookingHelperData::calculateDiscount
-10. EventbookingHelperMail::sendEmails
-11. EventbookingHelperMail::sendRegistrationApprovedEmail
-12. EventbookingHelperMail::sendRegistrationCancelledEmail
-13. EventbookingHelperMail::sendWaitinglistEmail
-14. EventbookingHelperMail::sendWaitingListNotificationEmail
-15. EventbookingHelperMail::sendDepositPaymentEmail
-16. EventbookingHelperMail::sendNewEventNotificationEmail
-17. EventbookingHelperMail::sendReminder
-18. EventbookingHelperMail::sendSecondReminder
-19. EventbookingHelperMail::sendDepositReminder
-20. EventbookingHelperMail::sendRequestPaymentEmail
-21. EventbookingHelperJquery::validateForm()
-22. EventbookingHelperRegistration::buildTags
-23. EventbookingHelperRegistration:calculateCartRegistrationFee
-24. EventbookingHelperRegistration:calculateRegistrationFees
-25. EventbookingHelperRegistration::calculateIndividualRegistrationFees
-26. EventbookingHelperRegistration::calculateGroupRegistrationFees
-27. EventbookingHelperRegistration::getFormFields
-28. EventbookingHelperRegistration::getRegistrationRate
-29. EventbookingHelperRegistration::userRegistrationCB
-30. EventbookingHelperRegistration::needInvoice
-31. EventbookingHelperRegistration::getInvoiceNumber
-32. EventbookingHelperRegistration::buildDepositPaymentTags
-33. EventbookingHelperRegistration::calculateRemainderFees
+Before overriding a method, inspect its current definition and the code that calls it. Confirm the override dispatch, exact arguments, defaults, return value, and required validation. For example, `formatCurrency()` explicitly checks `EventbookingHelperOverrideHelper::formatCurrency()`, while several invoice/export calls use the shared dispatch helper. Use the installed source rather than an old list of method signatures.
 
+### File and class names
 
-To customize a method in one of these classes, please folow the steps below:
+Create the `override` subfolder under `components/com_eventbooking/helper` and use the original helper filename:
 
-1. Create folder **override** under components/com_eventbooking/helper folder 
-2. Create a php file (same name with the php file which contains the method you want to override, for example **helper.php**, **mail.php**, **jquery.php**, **data.php**, **registration.php**
+| Original class | Override file, relative to the Joomla root | Override class and parent |
+| --- | --- | --- |
+| `EventbookingHelper` | `components/com_eventbooking/helper/override/helper.php` | `EventbookingHelperOverrideHelper extends EventbookingHelper` |
+| `EventbookingHelperMail` | `components/com_eventbooking/helper/override/mail.php` | `EventbookingHelperOverrideMail extends EventbookingHelperMail` |
+| `EventbookingHelperJquery` | `components/com_eventbooking/helper/override/jquery.php` | `EventbookingHelperOverrideJquery extends EventbookingHelperJquery` |
+| `EventbookingHelperRegistration` | `components/com_eventbooking/helper/override/registration.php` | `EventbookingHelperOverrideRegistration extends EventbookingHelperRegistration` |
+| `EventbookingHelperData` | `components/com_eventbooking/helper/override/data.php` | `EventbookingHelperOverrideData extends EventbookingHelperData` |
 
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **EventbookingHelper** compare to the original class name and extends the original class. For example:
+Insert **Override** after **EventbookingHelper** and extend the corresponding original class. For example, the starting class in `helper/override/data.php` is:
 
 ```php
-/**
- * EventbookingHelperOverrideHelper class
- *
- * This class can be used to override some common methods used in EventbookingHellper class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Events Booking
- */
+<?php
+
+defined('_JEXEC') or die;
+
+class EventbookingHelperOverrideData extends EventbookingHelperData
+{
+    // Add only the supported methods you need to override.
+}
+```
+
+### Example: currency spacing
+
+The following example adds a space between the currency symbol and amount while retaining the configured decimal separators and symbol position. Save it as `components/com_eventbooking/helper/override/helper.php`:
+
+```php
+<?php
+
+defined('_JEXEC') or die;
+
 class EventbookingHelperOverrideHelper extends EventbookingHelper
 {
-}
+    public static function formatCurrency($amount, $config, $currencySymbol = null)
+    {
+        $formatted = number_format(
+            (float) $amount,
+            isset($config->decimals) ? (int) $config->decimals : 2,
+            $config->dec_point ?? '.',
+            $config->thousands_sep ?? ','
+        );
+        $symbol = $currencySymbol ?: $config->currency_symbol;
 
-
-/**
- * EventbookingHelperOverrideMail class
- *
- * This class can be used to override some common methods used in EventbookingHellperMail class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Events Booking
- */
-class EventbookingHelperOverrideMail extends EventbookingHelperMail
-{
-
-}
-
-
-/**
- * EventbookingHelperOverrideJquery class
- *
- * This class can be used to override some common methods used in EventbookingHelperOverrideJquery class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Events Booking
- */
-class EventbookingHelperOverrideJquery extends EventbookingHelperJquery
-{
-}
-
-
-/**
- * EventbookingHelperOverrideRegistration class
- *
- * This class can be used to override some common methods used in EventbookingHelperOverrideJquery class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Events Booking
- */
-class EventbookingHelperOverrideRegistration extends EventbookingHelperRegistration
-{
-}
-
-
-/**
- * EventbookingHelperOverrideData class
- *
- * This class can be used to override some common methods used in EventbookingHelperOverrideJquery class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Events Booking
- */
-class EventbookingHelperOverrideData extends EventbookingHelperRegistration
-{
-}
-
-```
-
-4. Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class.
-
-Also, if in the code of original method has code to check if method support override like this, you will have to remove it from copied code, otherwise, you will get error
-
-```php
-if (EventbookingHelper::isMethodOverridden('EventbookingHelperOverrideMail', 'sendEmails'))
-{
-	EventbookingHelperOverrideMail::sendEmails($row, $config);
-
-	return;
+        return $config->currency_position
+            ? $formatted . ' ' . $symbol
+            : $symbol . ' ' . $formatted;
+    }
 }
 ```
 
+When copying another method, preserve its parameter signature and return contract, then make only the intended changes. If the original starts by dispatching back to the override, remove that dispatch block from the copied method. Otherwise it can call itself repeatedly. Calling `parent::method()` is also unsafe when the parent method immediately dispatches back to the override.
 
-You can see the skeleton of the override code for these methods here https://github.com/joomdonation/eventbooking-override-skeleton/tree/master/helper/override
+The [helper override skeleton](https://github.com/joomdonation/eventbooking-override-skeleton/tree/master/helper/override) shows the naming pattern. Compare any skeleton with your installed source before using it.
 
 ## Override method in a controller class
 
-If you need to override a method inside a controller, please follow the steps below:
+Controller overrides are selected by the Events Booking controller factory for the relevant application.
 
-1. Create folder **override** under components/com_eventbooking/controller folder (or under  administrator/components/com_eventbooking/controller if you want to override a backend controller)
-2. Create a php file (same name with the php file which contains the method you want to override, for example **register.php**, **event.php**, **registrant.php**)
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **EventbookingController** compare to the original class name and extends the original class. For example:
+1. Find the original controller in `components/com_eventbooking/controller` for frontend code, or `administrator/components/com_eventbooking/controller` for administrator code.
+2. Create an `override` subfolder there and use the original filename. For the frontend registration controller, create `components/com_eventbooking/controller/override/register.php`.
+3. Insert **Override** after **EventbookingController** and extend the original class:
 
 ```php
-/**
- * EventbookingControllerOverrideRegister class
- *
- * This class is used to show you how to override a controller class in Events Booking.
- */
+<?php
+
+defined('_JEXEC') or die;
+
 class EventbookingControllerOverrideRegister extends EventbookingControllerRegister
 {
-
+    // Add the controller methods you need to customize.
 }
 ```
-4. Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/controller/override/register.php for sample of controller override
+
+4. Copy only the required method, keeping its visibility, arguments, permission checks, request-token validation, and return behavior. Test the actual frontend or administrator action that uses it.
+
+Use the [controller skeleton](https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/controller/override/register.php) for the structure, then check the installed controller's current implementation.
 
 ## Override method in a model class
 
-If you need to override a method inside a model, please follow the steps below:
+Model overrides are selected by the Events Booking model factory.
 
-1. Create folder **override** under components/com_eventbooking/model folder (or under  administrator/components/com_eventbooking/model if you want to override a backend model)
-2. Create a php file (same name with the php file which contains the method you want to override, for example **register.php**, **list.php**, **categories.php**)
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **EventBookingModel** compare to the original class name and extends the original class. For example:
+1. For frontend code, create an `override` folder under `components/com_eventbooking/model`; for administrator code, use `administrator/components/com_eventbooking/model/override`.
+2. Match the original filename. For the frontend registration model, create `components/com_eventbooking/model/override/register.php`.
+3. Insert **Override** after **EventbookingModel** and extend the original model:
 
 ```php
-/**
- * EventbookingModelOverrideRegister class
- *
- * This class is used to show you how to override a model class in Events Booking.
- */
-class EventBookingModelOverrideRegister extends EventBookingModelRegister
-{
+<?php
 
+defined('_JEXEC') or die;
+
+class EventbookingModelOverrideRegister extends EventbookingModelRegister
+{
+    // Add the model methods you need to customize.
 }
 ```
-4. Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/model/override/register.php for a sample of override model classs.
+
+4. Keep the current method signature and data contract. Check validation, related records, payment processing, and plugin events affected by your change.
+
+See the [model skeleton](https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/model/override/register.php). An empty subclass demonstrates loading; it does not change registration behavior.
 
 ## Override method in a view class
 
-If you need to override a method inside a view, please follow the steps below:
+Use a view-class override to change the PHP logic preparing a page. Use a [layout override](/developer-documentation/customize-layout) when you only need to change the rendered HTML.
 
-1. Create folder **override** under components/com_eventbooking/view folder (or under  administrator/components/com_eventbooking/view if you want to override a backend model)
-2. Create a new folder - the name of this folder must be the same with name of the view you want to override, for example **register**, **registrants**, **search**...
-3. Create a php file - same name with the php file which contains the method you want to override, usually html.php, put it into the above folder
-4. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after EventbookingView compare to the original class name and extends the original class. For example:
+1. Find the original view class, for example `components/com_eventbooking/view/register/html.php`.
+2. Create the matching view subfolder under `view/override`, giving `components/com_eventbooking/view/override/register/html.php` in this example. For administrator views, use the corresponding path under `administrator/components/com_eventbooking`.
+3. Insert **Override** after **EventbookingView**, keeping the view name and type:
 
 ```php
-/**
- * Class EventbookingViewOverrideRegisterHtml
- *
- * This class is used to show you how to override a view class in Events Booking.
- */
+<?php
+
+defined('_JEXEC') or die;
+
 class EventbookingViewOverrideRegisterHtml extends EventbookingViewRegisterHtml
 {
+    // Add the view methods you need to customize.
 }
 ```
-5. Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/view/override/register/html.php for sample of override view class
+
+4. Copy only the necessary method and preserve the data expected by the layout. Check that the Events Booking view factory is used by the page you are customizing.
+
+See the [view skeleton](https://github.com/joomdonation/eventbooking-override-skeleton/blob/master/view/override/register/html.php).
+
+## Check and maintain the override
+
+Test the affected page or action with representative data, relevant permissions, and every registration/payment workflow your change touches. Review PHP errors and verify saved records and notifications, not just the page output.
+
+If the change is not used, check the application-specific path, exact filename/class name, parent class, factory or helper dispatch, and PHP cache. Temporarily remove your custom override on the test site to compare it with the supplied behavior.
+
+After updating Events Booking, compare every copied method with the current original and merge necessary changes. Keep customizations narrowly scoped so this review remains manageable.

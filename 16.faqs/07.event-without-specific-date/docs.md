@@ -3,6 +3,8 @@ title: 'Event Without Specific Date'
 visible: true
 ---
 
-Sometimes, you will want to create an event without knowing exactly the event date yet. In this case, you can set Event Date to this special date **2099-12-31 00:00:00**. With that setup, when event is displayed, instead of displaying that date, the system will display this text **To be confirmed** (You can go to Events Booking -> Configuration, find and change EB_TBC language item to change that text to suit your needs if needed)
+To publish an event whose date is not yet known, enter the special **Event Date** value **2099-12-31 00:00:00**. Events Booking displays **To Be Confirmed** instead of that placeholder date.
 
->>> Some servers cannot store 2099-12-31 00:00:00. If you save the event and the date field is blank, use 2030-12-31 00:00:00.
+On platforms where that date is not supported, Events Booking uses **2030-12-31 00:00:00** as the alternative. If the 2099 value cannot be saved correctly on your server, use the 2030 value and check the frontend result.
+
+To change the displayed wording, go to **Events Booking -> Translation**, find **EB_TBC**, and edit its text for the relevant language. Update the event to its actual date when it is confirmed, then review registration deadlines, reminders and publication settings that depend on the date.

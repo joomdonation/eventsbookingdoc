@@ -3,13 +3,15 @@ title: 'How to use 24-hours date format?'
 visible: true
 ---
 
-To switch Events Booking from its default 12-hour clock to a 24-hour clock, go to Events Booking -> Configuration and change the following settings.
+Open **Events Booking -> Configuration** and review the **Date & Time Format** settings.
 
-- Event Date Format config option to m-d-Y H:i
-- Time Format config option to H:i
+- In **Event Date Format**, use **H:i** for the time portion; for example, **m-d-Y H:i**.
+- Set **Event Time Format** to **H:i** for the separate calendar event time.
 
-See [https://www.php.net/manual/en/function.date.php](https://www.php.net/manual/en/function.date.php) for a list of supported parameters
-
+These settings use PHP date-format characters. **H** is the 24-hour hour and **i** is minutes. See the [PHP date/time format reference](https://www.php.net/manual/en/datetime.format.php).
 
 ## Change Date Format for Full Calendar
-Full Calendar uses different date and time formats. To use a 24-hour clock, edit the Full Calendar menu item and set **Time Format Month** to **HH:mm**. See [https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/) for the supported date and time format parameters.
+
+Full Calendar's menu-item **Event Time Format** uses calendar/Moment-style tokens instead. Set it to **HH:mm** for a 24-hour clock. Do not copy PHP's **H:i** into that menu field.
+
+See [Full Calendar: Date and Time Formatting](/frontend-items/full-calendar#date-and-time-formatting) for the view-specific settings. Save and check actual event times in each calendar view you offer.

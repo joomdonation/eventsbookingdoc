@@ -10,12 +10,14 @@ Users with the required permissions can submit and manage their own events from 
 
 ## Permission Configuration
 
-Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select the user group, such as **Registered**, and set **Front-end event submission** to **Allowed**. Joomla permissions are inherited, so child groups such as **Author**, **Editor**, and **Publisher** also receive this permission.
+Go to **Events Booking -> Configuration** or any Events Booking page in the administrator area. Click **Options** in the toolbar, select the user group, such as **Registered**, and set **Front-end event submission** to **Allowed**. Check its effective permission and test with an account in that group. To let users edit their submitted events later, also review **Edit Own**; publication changes require **Edit State**.
 
 ![frontend-submit-event-permissions](frontend-submit-event-permissions.png "frontend-submit-event-permissions")
 
 ## Create Menu Item
-Next, you will need to create a menu item to link to **Submit Event** or **Submit Event - Simple Layout** menu item type of Events Booking. Users can access to that menu item, enter necessary data on the form to submit event. You should also create a menu item to link to **Manage Events** menu option (see [https://docs.joomdonation.com/eventsbooking/frontend-management/users-events](/frontend-management/users-events) to allow users to click on to manage the events which he submitted.
+Create an Events Booking menu item of type **Submit Event** or **Submit Event - Simple Layout**. Users open it to complete the event form. Also create a [Manage Events](/frontend-management/manage-events) menu item if users should return to their submitted events.
+
+On the submission menu item, **Categories** restricts which categories are offered, while **Default Category** chooses the initial selection. The user's category submission access still applies.
 
 ## Choose submission form layout
 The **Default layout** includes most of the settings available in the administrator area and is useful for users who manage your organization’s events. The **Simple layout** offers fewer settings and is useful when visitors submit their own events.
@@ -35,15 +37,17 @@ The fields on submit event form are configurable. You can go to Events Booking -
 ![fontend-submit-event-form-fields-settings](fontend-submit-event-form-fields-settings.png "fontend-submit-event-form-fields-settings")
 
 ## Control status of events submitted from frontend of your site
-When users submit an event from the frontend, they can choose Published or Unpublished if their user group has Edit State set to Allowed in Events Booking. Otherwise, Events Booking applies **Default Event Status**, which is unpublished by default. An administrator must review and publish an unpublished event before it appears on the site.
+When the **Published** field is shown, users with **Edit State** set to **Allowed** can choose Published or Unpublished. Without that permission, new submissions are saved as Unpublished for review. If you hide the **Published** field under **Submit Event Form Fields**, new events instead use **Default Event Status**.
+
+For moderated submissions, leave **Default Event Status** at Unpublished as well as withholding **Edit State** from submitters. Test the actual form with an account in the intended group. Editing an existing event without publication permission keeps its current status. An administrator or another authorized user must publish an unpublished event before it appears on the site.
 
 ## Locations Settings
 To let users choose from all locations when submitting an event, go to Events Booking -> Configuration, open the General tab, and set **Show All Locations In Frontend Event Submission Form** to **Yes**. Set it to **No** to let them choose only their own locations.
 
-You should also consider allow users to submit location in frontend so that they can create locations for their own events while submitting events. See https://docs.joomdonation.com/eventsbooking/frontend-management/users-locations#permission-configuration for permission configuration.
+To let users create venues too, configure [frontend location management](/frontend-management/manage-locations#permission-configuration) and offer a [Submit Location](/frontend-management/submit-location) menu item.
 
 ## Notification Emails
-Events Booking sends notification email to administrator and confirmation email to users when user submit new event from the frontend of your site. You can go to Events Booking -> Emails & Messages, look at **Submit Event Email Messages** and change the following email messages to suit your needs if needed:
+Configure submission notifications under **Events Booking -> Emails & Messages**. Search for the submission messages, or use **Submit Event Email Messages** in the legacy grouped view:
 
 **User Email Subject**
 **User Email Body**
@@ -56,4 +60,6 @@ You can use the following tags for these messages:
 - **[EVENT_TITLE]**
 - **[EVENT_DATE]**
 - **[EVENT_ID]**
-- **[EVENT_LINK]** (Link to view event from the administrator area of your site)
+- **[EVENT_LINK]** (Frontend event-edit link in the submitting user's email; administrator event-edit link in the administrator notification.)
+
+See [New Event Submission Email](/email-tags/new-event-submission-email) for the message settings, recipients and tag context. Submit a test event as the intended user, confirm its saved status, then check both emails and the links they contain.

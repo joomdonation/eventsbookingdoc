@@ -65,4 +65,4 @@ Editing text does not enable its associated feature or schedule delivery. Config
 
 Complete a test registration and inspect the actual completion page and delivered emails. Test free, online, offline, group, and cart bookings where your site offers them. Check placeholder replacement, links, recipient addresses, and translated content.
 
-If an old message still appears, check the event and main category overrides. If email is missing, check the relevant notification settings and Joomla mail configuration. In **Configuration**, use **Log Emails Types** to select the email types to record, then inspect **Tools -> Emails Logs**. An email log helps inspect generated content; verify receipt in the destination mailbox too.
+If an old message still appears, check the event and main category overrides. If email is missing, check the relevant notification settings and Joomla mail configuration. In **Configuration**, enable **Log Emails**, then inspect **Tools -> Emails Log**. An email log helps inspect generated content; verify receipt in the destination mailbox too.

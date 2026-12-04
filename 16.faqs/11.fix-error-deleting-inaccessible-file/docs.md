@@ -2,25 +2,12 @@
 title: 'Fix Error Deleting Inaccessible File'
 ---
 
-You may see the following error when updating Events Booking.
+You may encounter an error such as:
 
 > Joomla\Filesystem\File::delete: Failed deleting inaccessible file autoload.php
 
-The error is related to Joomla 3.9.0 API changes. See [https://github.com/joomla/joomla-cms/issues/23504](https://github.com/joomla/joomla-cms/issues/23504) for details.
+The earlier workaround on this page concerned a historical Joomla filesystem issue. The [original Joomla issue report](https://github.com/joomla/joomla-cms/issues/23504) discusses file permissions and `chmod` behavior; it is not a current Events Booking installation procedure.
 
-To apply the workaround, follow these steps.
+For a current Joomla installation, keep the exact error and ask your hosting provider to check file ownership, write/delete permissions and any PHP restrictions for the affected path. Confirm that Joomla and Events Booking are compatible versions before retrying the update.
 
-1. Open the file libraries/vendor/joomla/filesystem/src/File.php
-
-2. Find this line of code:
-
-```php
-if (!Path::canChmod($file))
-```
-
-Change it to:
-
-```php
-if (!Path::canChmod($file) && false)
-```
-Run the update again.
+Do not apply the old edit that bypassed Joomla's filesystem check as a general fix. See [Update Does Not Work](/troubleshootings/update-does-not-work) for download problems and [Getting Help](/getting-started/getting-help) if the filesystem error remains.

@@ -39,6 +39,6 @@ Category matches and directly selected events combine. Exclusions remove the fie
 2. Open registration for an event that should include it, then another that should not.
 3. For category assignments, also test an event using the category under **Additional Categories**. Test a child-category event separately if relying on parent-category inheritance.
 4. Test an excluded event even if its category matches.
-5. For shopping cart checkout, test each event alone and then together. A field needed by any matching event can appear in the shared checkout form.
+5. For shopping cart checkout, test each event alone and then together. A billing field needed by any matching event can appear in the shared billing form. If **Collect Members Information In Shopping Cart** is enabled, also check that attendee fields appear for the appropriate events and places booked.
 
 If the result differs from your plan, check the assignment mode, then reopen the field and review the saved category and event selections.

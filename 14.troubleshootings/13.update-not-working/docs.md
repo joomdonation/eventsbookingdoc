@@ -2,8 +2,8 @@
 title: 'Update Not Working'
 ---
 
-If an Events Booking update fails in the administrator area, check the following.
+For download or authorization failures during an Events Booking update, follow [Update Does Not Work](/troubleshootings/update-does-not-work).
 
-1. Please first check and make sure you are already configured Download ID for Events Booking on your site. See 
+For the complete installation/update sequence and manual alternative, see [Installation & Upgrade](/getting-started/installation#update). If the update installs but an SQL error occurs afterwards, use [Database Error After Updating](/troubleshootings/database-error-after-updating-to-latest-version).
 
-2. Make sure you have an active Events Booking subscription. Each purchase includes one year of updates. Log in to your account and open My Downloads to check the subscription status. If it has expired, renew it to receive updates.
+This page is retained so existing links continue to lead to the relevant instructions.

@@ -88,7 +88,11 @@ A field referenced by a formula must be available on the same form. If a separat
 
 **Discountable** controls whether the field's fee contributes to discount calculations. Set it to **No** for an extra that should not receive coupon or member discounts.
 
-Choose [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) carefully. An extra selected by each group member is different from an extra selected once by the billing contact. Shopping cart checkout collects shared answers rather than a separate answer for every ticket. Test the full fee calculation with the group sizes or cart combinations your site offers.
+Choose [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) carefully. An extra selected by each group member is different from an extra selected once by the billing contact.
+
+In the cart, a fee field on the shared billing form is calculated once for the checkout. When **Collect Members Information In Shopping Cart** is enabled, fee fields on the attendee forms are calculated separately for each attendee and added to that event's amount. For example, two attendees each selecting a lunch costing 15 add 30; selecting a 15-cost extra once on the billing form adds 15. A field set to **All** can appear in both places and add fees in both contexts, so choose the forms deliberately.
+
+Test the full fee calculation with the group sizes or cart combinations your site offers, including billing and attendee extras together.
 
 ## Check the Calculation
 

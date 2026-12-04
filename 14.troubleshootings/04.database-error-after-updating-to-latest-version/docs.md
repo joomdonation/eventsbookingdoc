@@ -2,15 +2,18 @@
 title: 'Database error after updating to latest version'
 ---
 
-An SQL error after an update can indicate that the database is missing fields added by the new version. Follow these steps to update the schema.
+An SQL error after an update can indicate that the database schema was not fully updated. Back up the database before running a repair.
 
-1. Log in to the administrator area of your site
-2. Open Events Booking, then Tools -> Fix Database Schema.
+1. Log in to your site's administrator area.
+2. Open **Events Booking -> Tools -> Fix Database Schema**.
+3. Let the repair finish, then repeat the action that produced the error.
 
-The tool updates the database schema to the latest version. You can also run it by opening the following URL after logging in to your site’s administrator area.
+If the error prevents you from opening Events Booking, use this administrator URL while logged in:
 
+```text
 https://domain.com/administrator/index.php?option=com_eventbooking&task=update.update
+```
 
-(Of course https://domain.com/administrator must be replaced with URL to access to administrator area of your site)
+Replace the domain and administrator path, including any Joomla subfolder. See [Tools](/tools#fix-database-schema) for the repair's purpose.
 
-
+If the error remains, keep the exact SQL error and the versions you updated from/to and contact support. Repeated schema repair is not a substitute for investigating an unrelated database error.

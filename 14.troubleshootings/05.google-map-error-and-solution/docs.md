@@ -2,15 +2,13 @@
 title: 'Google Map Error & Solution'
 ---
 
-Recently, Google Map API changed their policy: Now each site must registers and use an own Google Map API Key. So if you still use default Google Map API Key shipped with Events Booking by default, you will receive some kind of errors when the map is displayed. To solve it:
+If a Google map is darkened, displays an error or shows a development watermark, check the API setup before changing event data.
 
-1. Follow the instuctions at [https://developers.google.com/maps/documentation/javascript/get-api-key](https://developers.google.com/maps/documentation/javascript/get-api-key) , register for a new Google Map API Key for your site. Then go to Events Booking -> Configuration, enter that new API Key into Google Map API Key config option, save it. Allows Google requires you to provide billing address, they give you free 200$ credit to use per month, mean free:
+1. In **Events Booking -> Configuration**, review **Map Provider** and **Google Map API Key**. Use a key for your own Google Cloud project.
+2. Confirm that the project has billing enabled and that the Maps JavaScript API is enabled. Check that the key's website restrictions allow your site's actual domain.
+3. Open the affected page and inspect the browser console for the exact Google error. Follow Google's [Maps JavaScript API troubleshooting guide](https://developers.google.com/maps/documentation/javascript/troubleshooting).
+4. Test both the frontend map and the location-editing workflow you use. They can require different API permissions.
 
-- **100,000 Static Maps web loads** (uses for map display on event details page or when users click on a location link)
-- **10,000 Autocomplete sessions** (uses for creating locations from backend)
+Google Maps usage and charges depend on the enabled services and current pricing. Review [Google Maps Platform pricing](https://mapsplatform.google.com/pricing/); do not assume a fixed monthly credit or a guaranteed number of free loads.
 
-So unless your site is very big, you should not have to pay at all (these free usage limit is more than enough). So don't be affaid off and go ahead to register for an own API Key uses for the site
-
-For more details about their pricing, please see [https://cloud.google.com/maps-platform/pricing/](https://cloud.google.com/maps-platform/pricing/)
-
-2. Or the simplest solution would be going to Events Booking -> Configuration, set Map Provider config option to OpenStreetMap. For simple usage, it should be good enough
+If your site does not need Google Maps, choose **OpenStreetMap** as **Map Provider** and test the map again. See [Locations](/basic-setup/locations) for provider and venue setup.

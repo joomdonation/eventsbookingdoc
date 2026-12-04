@@ -3,10 +3,13 @@ title: 'PayPal VS PayPal Pro'
 visible: true
 ---
 
-PayPal and PayPal Pro are separate payment integrations. They handle checkout in different ways.
+These are separate PayPal integrations with different checkout and account requirements.
 
-1. os_paypal is included with Events Booking and uses PayPal Website Payment Standard. PayPal handles the entire payment after redirecting the registrant to its website.
-2. With os_paypal_pro (EB PayPal Pro), registrants enter their credit card information directly on your site, which simplifies checkout.
-- PayPal Pro is only available in some countries like US, UK, Canada, Australia, so you can only use PayPal Pro if you are from one of the above countries
-- PayPal charges you monthly fee (30$ / month if I remember correctly) if you want to use PayPal Pro
-- With PayPal Pro, customers enter credit card details directly on your site. Use an SSL certificate to encrypt those details when they are sent.
+| Events Booking payment method | Checkout |
+| --- | --- |
+| **os_paypal** | Included with Events Booking. Uses PayPal Payments Standard and redirects the registrant to PayPal to pay. |
+| **os_paypal_pro** / **EB PayPal Pro** | A separate on-site card integration. Confirm that your PayPal account and the installed plugin support the required Payments Pro service before choosing it. |
+
+PayPal products with similar names are not interchangeable. Availability, account approval and charges depend on the service and merchant country. Check [PayPal's Payments Pro documentation](https://developer.paypal.com/api/nvp-soap/paypal-payments-pro/) and the current terms for your account rather than relying on a fixed country list or remembered monthly fee.
+
+For setup, see [PayPal](/basic-setup/payment-plugins/paypal) and [PayPal Pro](/basic-setup/payment-plugins/paypal-pro). Test the complete payment and notification flow before accepting registrations. If you need a newer PayPal checkout option, review the other [payment plugins](/basic-setup/payment-plugins) and their account requirements.

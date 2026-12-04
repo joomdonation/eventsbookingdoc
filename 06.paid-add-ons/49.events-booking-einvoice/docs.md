@@ -6,28 +6,28 @@ media_order: 'e-invovice-basic-parameters.png,e-invoice-seller-information.png,e
 
 This plugin generates an electronic invoice alongside the standard Events Booking PDF invoice. When someone registers for an event, it creates an XML e-invoice in a format such as ZUGFeRD or XRechnung and emails it with the PDF invoice to the administrator and the registrant.
 
-If you are using Events Booking in a country which requires e-invoices, please purchase the plugin at [https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html](https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html) (look at Paid Add-ons tab), install, and enable **Events Booking - EInvoice** plugin.
+The plugin is available separately from the **Paid Add-ons** tab on the [Events Booking product page](https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html). Install the package, then configure **Events Booking - EInvoice** before enabling it.
 
-After installing the plugin, please go to System -> Plugins, find the plugin **Events Booking - EInvoice** , click on it to edit, enter necessary parameters below before enabling to have it works properly
+Go to **System -> Plugins**, open **Events Booking - EInvoice**, and enter the settings described below.
 
 ### Basic Information
 
-**Profile**: As of right now, the plugin supports two profiles **EN 16931 (COMFORT) profile** and **XRechnung**. Please choose to use the the profile required for your country.
+**Profile**: Choose between **EN 16931 (COMFORT) profile** and **XRechnung** according to your invoicing requirements.
 
 ![e-invovice-basic-parameters](e-invovice-basic-parameters.png "e-invovice-basic-parameters")
 
 ### Seller Information
-On this tab, you provide seller information use to generate invoice such as **Name**, **Tax Number**, **VAT Registration Number**, **Address**...Honestly, I do not understand the law of your country enough to know exactly what information is required, so please provide the information you need there.
+Enter the seller details to include in the invoice, such as **Name**, **Tax Number**, **VAT Registration Number**, and **Address**. Complete the information required for the invoices you issue.
 
 ![e-invoice-seller-information](e-invoice-seller-information.png "e-invoice-seller-information")
 
 ### Seller Contact Person Information
 
-On this tab, you provide the contact person of your country Like **Name**, **Departement**, **Address**, **Email**... Like the Seller Information above, I also do not know exactly what information required, so please provide the information you want/you can there (I guess this data could be optional, but I do not really know)
+Enter your organization's invoice contact details, including the contact person's name, department, address, and email where applicable. Complete these fields according to your invoicing requirements.
 
 ![e-invoice-seller-contact-information](e-invoice-seller-contact-information.png "e-invoice-seller-contact-information")
 
 
-After entering all necessary information, you can enable the plugin. And now, each time the PDF invoice is generated, the xml invoice will be generated and sent to the administrator and the registrant email as well.
+After completing the settings, enable the plugin and save. When a PDF invoice is generated, the XML invoice is also generated and emailed to the administrator and registrant.
 
->>> If you use Events Booking 5.0.7 or earlier, please make sure accessing to My Downloads menu item on our website, download latest package of Events Booking from there and update it to your site. This plugin requires Events Booking 5.0.8+ (or 5.0.7 installed after 18 June 2025 to work)
+>>> This plugin requires Events Booking **5.0.8 or later**, or a 5.0.7 package installed after **18 June 2025**. If you use an older package, download an update from **My Downloads** on our website and install it before using the plugin.

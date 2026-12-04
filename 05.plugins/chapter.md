@@ -38,6 +38,7 @@ Keep these points in mind:
 - [Ticket Types](/plugins/ticket-types): sell different tickets with their own prices and limits.
 - [Additional Dates](/plugins/additional-dates): add specific dates to an event.
 - [Fields Assignment](/plugins/fields-assignment): assign custom fields from the event form.
+- [Auto Event Data](/plugins/auto-event-data): calculate registration, publication, cancellation, and discount deadlines relative to each event's start.
 - [Zoom Integration](/plugins/zoom-integration): add paid registrants to a Zoom meeting or webinar.
 
 ### Control Who Can Register
@@ -63,6 +64,8 @@ Keep these points in mind:
 
 - [New Events Notification](/plugins/new-events-notification): announce newly created events.
 - [Full Event Notification](/plugins/full-event-notification): learn when an event is full.
+- [Registration Threshold Notification](/plugins/registration-threshold-notification): notify your team when booked places reach selected milestones.
+- [Delete Event Notification](/plugins/delete-event-notification): notify administrators when events are selected for deletion.
 - [Failure Payment Notification](/plugins/failure-payment-notification): learn about failed payments.
 - [Checked In Notification](/plugins/checked-in-notification): email registrants after a ticket scan.
 - [Webhook](/plugins/webhook): send registration data to another system.

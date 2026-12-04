@@ -19,6 +19,8 @@ Use the Registrants Management screen in the administrator area to manage regist
 - **Actions** contains operations on the selected records: cancel registrations, check in and check out, certificates, mass mail, resend email, and request payment.
 - **Export** creates Excel and PDF lists, invoices, and tickets.
 
+When badges are enabled and a specific event is selected in the event filter, **Export** also offers **Export Badges**. This opens a printable badge page; see [Name Badge](/advanced-features/name-badge).
+
 Which buttons you see depends on your permissions and on the features you have enabled. For example, the check-in buttons only appear when **Activate Checkin Registrants** is set to **Yes**.
 
 ## Search and Filter
@@ -33,7 +35,7 @@ Which buttons you see depends on your permissions and on the features you have e
 | Status | Meaning |
 | --- | --- |
 | Pending | The registration is waiting for payment or approval, for example an offline payment. |
-| Paid | The registration is confirmed. |
+| Paid | The registration is confirmed. A free registration can also have this status; it does not always mean money was received. |
 | Cancelled | The registration has been cancelled. |
 | Waiting List | The registrant joined the waiting list of a full event. |
 | Waiting List Cancelled | A waiting list entry that has been cancelled. |
@@ -45,7 +47,7 @@ A refunded registration also shows a **Refunded** label. See [Refund Registratio
 Most settings below are under **Events Booking -> Configuration**, on the **Themes** tab, in the **Registrants Management** section.
 
 ### Show/Hide Group Billing and Group Member Records
-For a group registration, Events Booking stores a group billing record for the person who makes the registration and a separate record for each group member. Choose which records appear in the list:
+For a group registration, Events Booking stores a group billing record for the person making the booking. When member information is collected, it also stores a separate record for each attendee. Cart bookings with attendee collection enabled also have member records. Choose which records appear in the list:
 
 - **Include Group Billing Records In Registrants Management** (default **Yes**).
 - **Include Group Members Records In Registrants Management** (default **No**).

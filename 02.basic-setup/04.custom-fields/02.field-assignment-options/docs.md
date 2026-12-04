@@ -43,9 +43,9 @@ See [Custom Fields Assignment](/basic-setup/custom-fields/custom-fields-assignme
 
 ## Related Settings
 
-- **Use Custom Fields From Parent Categories:** when enabled, fields assigned to a parent category are also available to events in its child categories in the individual/group workflow. Otherwise, assign fields to the event's actual categories.
-- **Use Custom Fields From Parent Event:** when enabled, child events use the parent event's field assignments in the individual/group workflow.
+- **Use Custom Fields From Parent Categories:** when enabled, fields assigned to a parent category are also available to events in its child categories on individual/group forms and optional cart attendee forms. Otherwise, assign fields to the event's actual categories.
+- **Use Custom Fields From Parent Event:** when enabled, child events use the parent event's field assignments on individual/group forms and optional cart attendee forms.
 
-Shopping cart checkout gathers matching fields for the events in the cart into one shared form. Use direct category/event assignments for the events being booked and test mixed-event carts. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for checkout visibility.
+The shared cart billing form gathers matching fields across the events in the cart and uses their direct category/event assignments rather than these inheritance settings. When **Collect Members Information In Shopping Cart** is enabled, each event's attendee forms are selected separately and can use the inheritance settings above. Test mixed-event carts and check both sets of answers. See [Display In](/basic-setup/custom-fields/add-new-custom-field#display-in-choose-who-answers) for form visibility.
 
 Changing the assignment mode affects field selection across the site. Review existing fields and test representative events after changing it.

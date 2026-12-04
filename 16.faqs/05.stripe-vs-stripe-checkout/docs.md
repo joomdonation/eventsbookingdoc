@@ -4,9 +4,16 @@ visible: true
 ---
 
 ## The difference:
-- The **EB Stripe** payment plugin lets registrants enter their credit card details directly on your site.
-- The **EB Stripe Checkout** payment plugin redirects registrants to Stripe’s website to pay.
+
+- **EB Stripe** presents the card-entry form on your site.
+- **EB Stripe Checkout** redirects the registrant to a Stripe-hosted checkout page.
+
+These describe the Events Booking plugins, not every checkout mode offered by Stripe's platform.
 
 ## Which one to use
-- If your business is affected by SCA requirement [https://stripe.com/docs/strong-customer-authentication#impacted-businesses](https://stripe.com/docs/strong-customer-authentication#impacted-businesses) , you need to use **EB Stripe Checkout** payment plugin to be compatible with that requirement
-- Otherwise, just use **EB Stripe** payment plugin. It allow customers to enter credit card information directly on your site for processing payment, so it's easier and faster for customers to pay for event registration on your site.
+
+Choose the checkout experience your site needs, then confirm that your installed plugin version supports your payment and authentication requirements. Do not assume that an on-site card form cannot support Strong Customer Authentication (SCA), or that a plugin name alone establishes compatibility.
+
+Stripe documents authentication-capable flows through its [Payment Intents API](https://docs.stripe.com/payments/payment-intents) and [Checkout](https://docs.stripe.com/payments/checkout). The integration used by your particular plugin version determines its capabilities. If you are unsure which version to use, contact us before switching an existing payment setup.
+
+Follow the [EB Stripe guide](/basic-setup/payment-plugins/stripe) or [EB Stripe Checkout guide](/basic-setup/payment-plugins/stripe-checkout). Test a successful payment, any required authentication, a cancelled payment, and the final Events Booking registration status. For Checkout, include the required webhook configuration in that test.

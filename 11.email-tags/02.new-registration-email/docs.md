@@ -2,37 +2,49 @@
 title: 'New Registration Email'
 ---
 
-Events Booking emails the administrator and the registrant when someone registers for an event.
+Events Booking can send a registration confirmation to the person making the booking and a separate notification to administrators. Delivery depends on **Send Notification Emails**, the payment method, and registration status; a return from a payment page alone does not establish payment success.
 
 ## Registration Email
-- For the email send to the person who makes the registration and administrator, You can use all tags as described in [Common Tags](/email-tags/common-tags)
-- For admin, the subject and email can be configured in **Admin Email Subject** and **Admin Email Body** message items (in **Registration Email Messages** tab). 
-- For registrant, the email subject and email body is also configured in **Registration Email Messages** tab and it depends on the payment method which registrant uses for the registration:
 
-+ If it is paid event and registrant uses offline payment method, the subject and email is configured in **User Email Subject** and **User Email Body (Offline Payment)**
-+ If registrant uses an online payment method such as PayPal or the event they registered for is free, the subject and email is configured in **User Email Subject** and **User Email Body**.
+Go to **Components -> Events Booking -> Emails & Messages** and search for these message titles or keys:
 
-Please note that if needed, you can define these messages for each event on add/edit event page in Messages tab. If you enter messages inside the event, it will override the messages defined in Events Booking -> Emails & Messages.
+| Recipient / situation | Subject | Body |
+| --- | --- | --- |
+| Administrator | **Admin Email Subject** (`admin_email_subject`) | **Admin Email Body** (`admin_email_body`) |
+| Registrant, pending offline payment | **User Email Subject** (`user_email_subject`) | **User Email Body (Offline Payment)** (`user_email_body_offline`) |
+| Registrant, other registration confirmation | **User Email Subject** (`user_email_subject`) | **User Email Body** (`user_email_body`) |
+
+In **Tools -> Legacy Emails & Messages**, these are on the **Registration Email Messages** tab. Additional offline payment methods can have their own body messages. Use the applicable one for method-specific bank or cash instructions.
+
+Use the registration and event tags in [Common Tags](/email-tags/common-tags), such as `[FIRST_NAME]`, `[EVENT_TITLE]`, and `[REGISTRATION_DETAIL]`. For group or cart billing, the contact fields identify the person making the booking. `[REGISTRATION_DETAIL]` provides the formatted booking breakdown.
+
+Supported event and main-category message overrides can replace the shared message. See [Emails & Messages](/basic-setup/emails-messages) for editing and override guidance. For a pending offline booking, explain how to pay and what happens before approval. When an administrator later marks a registration paid, the separate [Registration Approved Email](/email-tags/registration-approved-email) is used.
 
 ## Email send to group members
-Events Booking emails the administrator and the registrant when someone registers for an event.
 
-- [REGITRATION_DETAILS]: Contains all information of the registration
-- [PAYMENT_METHOD]
-- [PAYMENT_METHOD_NAME]
-- [GROUP_BILLING_FIRST_NAME]
-- [GROUP_BILLING_LAST_NAME]
-- [GROUP_BILLING_EMAIL]
-- [EVENT_TITLE]
-- [EVENT_DATE]
-- [EVENT_END_DATE]
-- [TRANSACTION_ID]
-- [DATE]
-- [SHORT_DESCRIPTION]
-- [DESCRIPTION]
-- [LOCATION]
-- [EVENT_LINK]
-- [DOWNLOAD_CERTIFICATE_LINK]
-- [ID]
-- [MEMBER_DETAIL]
-- For any custom fields which are collected for group members, you can use the syntax [NAME_OF_FIELD_IN_UPPERCASE] to include value of that custom field into the email message. For example [FIRST_NAME], [LAST_NAME], [EMAIL], [ADDRESS]....
+To send a confirmation to each group member, enable **Send Confirmation Email To All Group Members** in Configuration and collect valid member email addresses. Configure **Group Member Email Subject** (`group_member_email_subject`) and **Group Member Email Body** (`group_member_email_body`). Both must be filled in.
+
+The member message has its own context. Use these tags instead of assuming that the full billing tag list is copied to each member:
+
+| Tag | Content |
+| --- | --- |
+| `[FIRST_NAME]`, `[LAST_NAME]`, `[EMAIL]`, and other collected member field names | This member's answers. |
+| `[ID]` | This member's registration ID. |
+| `[MEMBER_DETAIL]` | This member's formatted details. |
+| `[REGISTRATION_DETAIL]` | The billing registration's booking details. |
+| `[GROUP_BILLING_FIRST_NAME]`, `[GROUP_BILLING_LAST_NAME]`, `[GROUP_BILLING_EMAIL]` | Contact details of the billing person. |
+| `[PAYMENT_METHOD]`, `[PAYMENT_METHOD_NAME]`, `[TRANSACTION_ID]` | Payment information inherited from the billing registration. |
+| `[DATE]`, `[REGISTER_DATE]` | Message/current date and registration date. |
+| `[EVENT_ID]`, `[EVENT_TITLE]`, `[EVENT_DATE]`, `[EVENT_END_DATE]` | Event details. |
+| `[EVENT_DATE_DATE]`, `[EVENT_DATE_TIME]`, `[EVENT_END_DATE_DATE]`, `[EVENT_END_DATE_TIME]` | Separate event dates and times. |
+| `[SHORT_DESCRIPTION]`, `[DESCRIPTION]`, `[EVENT_LINK]` | Event content and public link. |
+| `[LOCATION]`, `[LOCATION_NAME]`, `[LOCATION_ADDRESS]`, `[LOCATION_NAME_ADDRESS]` | Location details. |
+| `[DOWNLOAD_CERTIFICATE_LINK]` | Inherited billing registration certificate link; do not treat it as a member-specific certificate link. |
+
+`[REGISTRATION_DETAIL]` is the correct spelling; `[MEMBER_DETAIL]` is the useful choice for a personalised member summary. Use the detail tags in the body rather than a plain-text subject.
+
+These instructions describe group member confirmations. Optional attendee collection in the shopping cart does not by itself guarantee a separate confirmation to every cart attendee. Test the actual checkout and email flow you use.
+
+## Check the Result
+
+Submit a test booking for each payment/registration type you offer. Check the billing email and administrator notification, then use different member names and email addresses to verify personalisation and delivery of group member confirmations.
