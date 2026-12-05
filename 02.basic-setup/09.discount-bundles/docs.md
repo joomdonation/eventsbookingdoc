@@ -12,18 +12,13 @@ You can also discount a shopping cart containing a minimum number of different e
 
 ## Create a Bundle for Specific Events
 
-Go to **Events Booking -> Setup -> Discount Bundles** and click **New** to create a discount bundle.
-
-| Setting | Guidance |
-| --- | --- |
-| Title | Enter a descriptive name, such as **Three-workshop series**. |
-| Discount Amount | With individual/group registration, enter a fixed amount. In shopping cart mode, choose the currency symbol for a fixed amount or **%** for a percentage. |
-| Number Events | Available in shopping cart mode. Leave empty or **0** for a bundle requiring specific events. |
-| Event | Select every event the customer must book to qualify. |
-| Times | Leave blank or enter **0** for unlimited use, or enter a maximum number of uses across all customers. This is not a per-customer limit. |
-| Times Used | Shows the recorded usage. See the usage behavior below. |
-| From Date / To Date | Limit when the discount is available for registration, rather than the dates of the events. Leave empty for no date restriction. |
-| Published | Set to **Yes** to make the bundle available. |
+1. Go to **Events Booking -> Setup -> Discount Bundles** and click **New**.
+2. Enter a descriptive **Title**, such as **Three-workshop series**.
+3. Enter **Discount Amount**. With individual/group registration, this is a fixed amount. In shopping cart mode, choose the currency symbol for a fixed amount or **%** for a percentage. A percentage is calculated on the cart as a whole, including events that are not part of the bundle.
+4. In **Event**, select every event the customer must book. In shopping cart mode, also leave **Number Events** empty or **0** for this type of bundle; the field is not shown otherwise.
+5. Leave **Times** blank or enter **0** for unlimited use, or enter a maximum number of uses across all customers. This is not a per-customer limit. **Times Used** shows the recorded usage.
+6. Optionally set **From Date** and **To Date** to limit when the discount is available during registration, rather than which event dates qualify. Leave them empty for no date restriction. If **To Date** is saved with a time of **00:00**, the discount ends at the start of that day.
+7. Set **Published** to **Yes** and click **Save & Close**.
 
 ![New discount bundle](new-discount-bundle.png)
 
