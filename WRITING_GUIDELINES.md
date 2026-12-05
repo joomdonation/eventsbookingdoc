@@ -66,10 +66,12 @@ A typical configuration page has these parts. Adapt or drop any part that has no
 
 ### Field reference tables
 
-- Include every field an administrator can set, including standard fields such as **Name**, **Alias**, **Parent**, and **Published**. Use exact UI labels from the English language files.
+- Include every field an administrator can set, including standard fields such as **Name**, **Alias**, **Parent**, and **Published**. Use exact UI labels from the English language files. Two exceptions:
+  - Leave out tabs and fields that exist only through a developer customization, such as a custom settings layout or a custom fields definition file. They belong in the developer documentation.
+  - For a tab that serves a feature with its own guide, such as **Translation** on multilingual sites, give a one-line pointer to that guide in a related row or sentence instead of a field table.
 - Keep straightforward descriptions to one short sentence. Do not restate the label; add the Events Booking-specific effect where one exists, for example "Only published categories can be selected for events."
-- Where relevant, state the default, what an empty value means, and the condition under which a field or tab appears, such as a Configuration switch, a multilingual site, or a customization. Fields such as **Name** or **Description** do not need an explanation of every case.
-- Describe a required customization by the feature it provides. Include filenames or code only where the reader needs them to configure it, and keep implementation instructions in the developer documentation.
+- Where relevant, state the default, what an empty value means, and the condition under which a field or tab appears, such as a Configuration switch, an enabled plugin, or a multilingual site. Fields such as **Name** or **Description** do not need an explanation of every case.
+- When a field that administrators use depends on a customization, describe the customization by the feature it provides. Include filenames or code only where the reader needs them to configure it, and keep implementation instructions in the developer documentation.
 - For a complex field, give a short description and link to the section that explains it, on the same page or in a maintained guide. Do not repeat that explanation in the table.
 - Similar repeated fields, such as numbered reminder subjects and bodies, can share one row.
 

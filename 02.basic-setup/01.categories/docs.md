@@ -60,12 +60,8 @@ Click **New** to create a category, or click a category's name to edit it.
 | Background Color | Background color of the category's events on the calendar and in the calendar legend. |
 | Access Level | Who can open the category page and see the category in lists and filters. It does not restrict the category's events; see [Visibility, Unpublishing, and Deletion](#visibility-unpublishing-and-deletion). |
 | Submit Event Access Level | Who can choose this category when submitting events from the frontend. Users also need permission to submit events. |
-| Language | The category's language. Shown only on multilingual sites. |
+| Language | Category lists show the category only to visitors browsing in this language, or in every language when set to **All**. Shown only on multilingual sites. To show one category in several languages, keep **All** and translate it on the **Translation** tab; see [Multilingual](/advanced-features/multilingual). |
 | Published | Only published categories can be selected for events or opened on the frontend. |
-
-### Custom Fields Tab
-
-A tab for category custom fields appears when category custom fields have been configured. Its fields depend on that configuration.
 
 ### Metadata
 
@@ -95,22 +91,6 @@ Each message overrides its global version in **Events Booking -> Setup -> Emails
 | Registration Approved Email Body | Email sent when a registration is approved. |
 | First, Second, and Third Reminder Email Subject and Body | Content of the reminder emails. Editing them does not enable or schedule reminders; see [Setup Reminder](/basic-setup/auto-reminder). Fourth to sixth reminder fields appear after they are added with the [Tools](/tools) page. |
 
-### Category Custom Settings
-
-This tab appears when a custom settings layout has been added. Its fields depend on that customization.
-
-### Translation
-
-Shown on multilingual sites, with a tab for each additional content language.
-
-| Field | Description |
-| ------ | ----------- |
-| Name, Alias, Custom Detail URL, Description | Translations of the matching **General** fields. |
-| Browser Page Title, Page Heading, Keywords, Meta Description | Translations of the matching **Metadata** fields. |
-| Message fields | Translations of the registration form messages, email bodies, thank you messages, and approval email. Shown only when **Activate Simple Multilingual** is set to **No** in Configuration. |
-
-See [Multilingual](/advanced-features/multilingual) for the full setup.
-
 ## Display Behavior
 
 The category's **Layout** applies when visitors reach the category page from category lists or event links. When the page is displayed through a Joomla menu item of a **Category** type, the menu item's layout is used instead.
@@ -127,4 +107,4 @@ Unpublishing a category makes its category page unavailable and removes it from 
 
 Deleting a category does not delete or reassign its events or subcategories. Events that keep the deleted category as their main category no longer appear on the calendar. Before deleting, use the **Number Events** column to open the category's events and assign them a new main category. Move subcategories to another parent.
 
-If a category does not appear on the frontend, check **Published**, **Access Level**, **Language** on multilingual sites, and any category restrictions in the menu item or module. Publishing a category does not create a Joomla menu item.
+If a category does not appear on the frontend, check **Published**, **Access Level**, and, on multilingual sites, **Language** and a translated **Name** for the visitor's language. Also check any category restrictions in the menu item or module. Publishing a category does not create a Joomla menu item.
