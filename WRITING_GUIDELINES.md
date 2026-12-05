@@ -14,7 +14,7 @@ Give the Events Booking navigation path once where it helps readers find the fea
 
 Mention a standard control when it is necessary to complete an extension-specific workflow. Explain unusual effects, dependencies, or limitations even when the action uses a familiar Joomla button. For example, a publication change may affect selection for new events differently from existing assignments; explain verified effects rather than how to click the status icon.
 
-Treat familiar fields such as **Alias**, **Published**, **Access Level**, **Language**, and metadata as known concepts. Include them only when their Events Booking use differs, affects a setup decision, or needs an exact value for the task. Do not repeat their standard definitions in every feature guide.
+Treat familiar fields such as **Alias**, **Published**, **Access Level**, **Language**, and metadata as known concepts: do not explain how Joomla uses them. On a configuration page, still list them in the field reference with a brief description and any Events Booking-specific effect. In other guides, mention them only when they affect the task.
 
 ## Lead with configuration decisions
 
@@ -38,7 +38,7 @@ There is no mandatory page template, heading list, table, example, troubleshooti
 
 | Feature or page | Appropriate detail |
 | --- | --- |
-| Simple record setup, such as a category | Short purpose, navigation, consequential settings and relationships. Ordinary record management needs no tutorial. |
+| Configuration page for a record form or settings screen, such as a category | Follow [Configuration pages](#configuration-pages): purpose, concepts, a complete field reference grouped by form tab, and verified behavior. Ordinary record management needs no tutorial. |
 | Feature with interacting settings | Prerequisites, a concise setup sequence, scope/override rules, and an example or result check if useful. |
 | Payments, registration fees, recurring events, or automation | Separate meaningful workflows; explain triggers, statuses, timing, dependencies, and failure conditions relevant to configuration. |
 | Parameter or tag reference | Compact tables grouped by task or actual UI tab; exact syntax, context, and limitations. Link from the setup guide. |
@@ -46,11 +46,44 @@ There is no mandatory page template, heading list, table, example, troubleshooti
 
 A short page can be complete. A complex feature can need several pages. Do not shorten away necessary behavior or expand a simple feature to match the longest guide.
 
+## Configuration pages
+
+A configuration page documents an administrator form or settings screen: a record edit form such as categories, locations, coupons, custom fields, or discounts, or a group of Configuration settings. Readers know how to operate the form. They come to look up what an Events Booking setting means and how it behaves. Give them both a scannable field reference and the behavior that a table cell cannot explain. [Categories](02.basic-setup/01.categories/docs.md) is the reference example.
+
+A shorter page is better only when administrators can still find what they need. When a page is too long, cut in this order, and remove field coverage last:
+
+1. Instructions for familiar Joomla operations: step-by-step create, edit, save, publish, order, batch, search, filter, or delete.
+2. Repetition: the same rule explained in full in several places. A short summary or pointer in a field table that supports lookup is not harmful repetition.
+3. Generic checklists, such as a **Check the Result** section where success is visible in the form.
+4. Long explanations inside table cells. Move them to a behavior section and keep a short pointer in the cell.
+
+A typical configuration page has these parts. Adapt or drop any part that has nothing to say:
+
+1. **Purpose and location.** Two or three sentences: what the record or settings group does, when to use it, and the navigation path. Say when it is not the Joomla core record of the same name.
+2. **Concepts and rules.** Relationships and shared rules that several fields depend on, such as how events use categories or the order of precedence between event, category, and global values. This is the primary location for each rule; elsewhere, summarize it briefly or link here.
+3. **Field reference.** One table per form tab or section, under a heading with the exact tab name, in the order the form shows the fields.
+4. **Behavior.** Verified consequences that need more than a table cell: what overrides a display setting, what access or publication actually hides, and what happens to related records on deletion. Omit routine click sequences; include steps when an extension-specific workflow or unusual control requires them.
+
+### Field reference tables
+
+- Include every field an administrator can set, including standard fields such as **Name**, **Alias**, **Parent**, and **Published**. Use exact UI labels from the English language files.
+- Keep straightforward descriptions to one short sentence. Do not restate the label; add the Events Booking-specific effect where one exists, for example "Only published categories can be selected for events."
+- Where relevant, state the default, what an empty value means, and the condition under which a field or tab appears, such as a Configuration switch, a multilingual site, or a customization. Fields such as **Name** or **Description** do not need an explanation of every case.
+- Describe a required customization by the feature it provides. Include filenames or code only where the reader needs them to configure it, and keep implementation instructions in the developer documentation.
+- For a complex field, give a short description and link to the section that explains it, on the same page or in a maintained guide. Do not repeat that explanation in the table.
+- Similar repeated fields, such as numbered reminder subjects and bodies, can share one row.
+
+Trace the relevant code paths when verifying behavior, scope, defaults, or precedence: frontend display, backend operations, email, or scheduled tasks, as applicable. A wording correction does not require tracing every reader. A setting often applies only in some contexts, for example a category layout that a menu item replaces. That context is what readers most often need.
+
+### Other page types
+
+Feature guides, workflows, operations, and troubleshooting pages use a structure suited to their task; see [Scale detail to complexity](#scale-detail-to-complexity). They do not need a full field table. Link to the configuration page's reference instead of copying it.
+
 ## Procedures, references, and examples
 
 Use numbered steps for sequences whose order matters. Combine routine actions into the configuration instruction instead of creating a step for each click. Avoid repeating the same information in a quick setup, a detailed procedure, and a table.
 
-Use tables to compare options or provide a useful reference. A setup guide does not need a row for every visible field. Explain common choices first and link to a separate detailed reference when one exists. Keep genuinely useful comprehensive reference material.
+Use tables to compare options or provide a useful reference. A configuration page has a complete field reference; a feature guide does not need a row for every visible field and should link to that reference instead. Explain common choices first. Keep genuinely useful comprehensive reference material.
 
 Use a small practical example when it clarifies a decision, calculation, assignment, or override. Omit examples that only demonstrate entering a name and saving. Include an expected result or a focused verification step where configuration alone cannot establish success, such as payment status, email delivery, map position, or fee calculation. Do not append a generic "Check the Result" checklist to every page.
 
@@ -61,7 +94,7 @@ These illustrate writing choices, not verified product behavior or exact UI inst
 | Avoid | Prefer |
 | --- | --- |
 | "Click New. Enter a name. Click Save & Close." | State where to configure the feature, then explain the Events Booking choices that affect its use. |
-| "Published: Choose whether the record is published." | Omit the generic definition; describe any verified effect on event selection or existing assignments. |
+| "Published: Choose whether the record is published." | Keep the field row, but give the verified Events Booking effect instead of a definition, such as which records can still select it. |
 | "Notification Emails: Enter notification email addresses." | Explain which notifications use these recipients and the verified fallback when the field is empty. |
 | A repeated search, edit, publish, and delete tutorial | Explain any extension-specific assignment, publication, or deletion consequences. |
 
@@ -92,7 +125,8 @@ Keep `AGENTS.md` and `WRITING_GUIDELINES.md` out of the published guide. Do not 
 
 - Does the page help an experienced Joomla administrator configure Events Booking without teaching routine Joomla operations?
 - Does it explain the meaningful choices, scope, dependencies, and consequences with enough detail for this feature?
-- Can repeated instructions, self-evident field descriptions, or empty structure be removed without losing useful guidance?
+- Can repeated instructions, self-evident field descriptions, or empty structure be removed without losing useful guidance? Is each rule explained in one primary location, with brief summaries or pointers elsewhere when needed?
+- For a configuration page, can an administrator find every field under its exact label and tab, with a concise description and, where relevant, its default, empty-value behavior, and display condition? Were routine Joomla instructions and repetition removed before useful field coverage?
 - Are changed labels and behavior supported by source, current official provider documentation, or an explicit owner decision?
 - Are existing work, Grav structure, links, and assets preserved?
 
