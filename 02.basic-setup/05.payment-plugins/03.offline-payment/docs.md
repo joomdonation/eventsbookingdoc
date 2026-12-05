@@ -15,7 +15,9 @@ Under **Events Booking -> Setup -> Payment Plugins**, open **os_offline**. Use a
 | **Pending** | The registration remains Pending until you confirm payment. |
 | **Paid** | The registration is approved immediately. This does not verify that you have received payment. |
 
-Set **Access** (**Public** includes guests) and publish the method. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
+Choose **Pending** if you want to confirm payment before approving a registration. Choose **Paid** only if you want registrations approved immediately without waiting for payment.
+
+Set **Access** (**Public** includes guests), set **Published** to **Yes**, and save. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 A Pending offline registration takes a place in the event while it waits for payment.
 

@@ -25,7 +25,7 @@ Under **Events Booking -> Setup -> Payment Plugins**, open **os_authnet**. Selec
 | Sandbox | **Sandbox API Login** | **Sandbox Transaction Key** |
 | Live | **API Login** | **Transaction Key** |
 
-Only the selected environment's fields appear. Publish the plugin when configured. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
+Only the selected environment's fields appear. Set **Published** to **Yes** and save. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ![Authorize.net](os-authnet.png)
 

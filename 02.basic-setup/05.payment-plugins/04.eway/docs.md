@@ -17,7 +17,7 @@ Under **Events Booking -> Setup -> Payment Plugins**, open **os_eway**:
 | **Environment** | **Sandbox** for testing; **Live** for real payments. |
 | **Customer ID** | Replace the default `87654321` with the ID supplied by Eway for your account and selected environment. There is one field; update it when switching environments if Eway supplies different IDs. |
 
-Publish the configured plugin. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
+Set **Published** to **Yes** and save. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ![Eway Payment Plugin](os-eway.png)
 

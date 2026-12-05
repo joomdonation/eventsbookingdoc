@@ -17,7 +17,7 @@ Under **Events Booking -> Setup -> Payment Plugins**, open **os_worldpay**:
 | **Worldpay Installation ID** | ID for your Worldpay installation. |
 | **Callback Password** | Must match the password Worldpay sends with its payment response. |
 
-There is one installation ID and password field; check both when switching environments. Publish the configured plugin. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
+There is one installation ID and password field; check both when switching environments. Set **Published** to **Yes** and save. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ## Worldpay Account Configuration
 

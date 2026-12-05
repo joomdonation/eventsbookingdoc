@@ -43,15 +43,16 @@ If IPN is disabled in your account, follow [PayPal's IPN setup instructions](htt
 
 ## Check a Payment
 
-1. Set **Environment** to **Sandbox** and check any event or category **PayPal Email** overrides.
-2. Register for an event with a registration fee and pay using the sandbox buyer account.
-3. Check the transaction in the sandbox seller account.
-4. Under **Events Booking -> Registrants**, confirm that the registration is **Paid**.
+1. Set **Environment** to **Sandbox**, enter the sandbox business account in **Sandbox PayPal Email**, and save.
+2. Check the event and its main category for **PayPal Email** overrides. Clear them or replace them with the sandbox seller email, and note any live addresses so you can restore them.
+3. Register for an event with a registration fee and pay using the sandbox buyer account.
+4. Check the transaction in the sandbox seller account.
+5. Under **Events Booking -> Registrants**, confirm that the registration is **Paid**.
 
 ### Go Live
 
-1. Set **Environment** to **Live** and enter the real receiving account in **PayPal Email**.
-2. Check the event and category overrides again, and replace any sandbox accounts.
+1. Set **Environment** to **Live**, enter the real receiving account in **PayPal Email**, and save.
+2. Restore any live event or category overrides you changed for testing, and make sure none still uses a sandbox account.
 
 **Do not leave a website that accepts real registrations in Sandbox mode.** Sandbox payments do not collect real money.
 
@@ -77,7 +78,7 @@ In the PayPal Developer Dashboard, open **Apps & Credentials**, select the match
 | Sandbox | **Sandbox Client ID** | **Sandbox Client Secret** |
 | Live | **Client ID** | **Client Secret** |
 
-Only the fields matching **Environment** in the **Basic** tab are displayed.
+Copy the app's Client ID and Client Secret into the fields for the **Environment** selected in the plugin's **Basic** tab, then save. Only the fields for that environment are displayed.
 
 ![PayPal REST API parameters](paypal_rest_api_parameters.png)
 
