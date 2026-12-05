@@ -8,6 +8,14 @@ media_order: 'events.png,events_filter.png'
 
 An event describes what is happening, when and where it takes place, and how visitors can register. Each event has its own price, capacity, registration settings, and registrants. You can also publish events simply to display them on your calendar.
 
+## How Events Are Organized
+
+Each event has one main [category](/basic-setup/categories) and can have additional categories. These list the same event in several places; they do not create extra capacities or registration lists. The main category supplies shared defaults for selected settings. A [location](/basic-setup/locations) is a reusable venue and is optional.
+
+One event can cover several days with one booking. A [recurring series](/basic-setup/events/recurring-events) creates separate event records for separately bookable dates, each with its own capacity and registrants.
+
+[Event custom fields](/basic-setup/events/event-custom-fields), such as speaker and duration, describe an event. [Registration custom fields](/basic-setup/custom-fields), such as dietary requirements, collect information from people booking it.
+
 ## Choose a Registration Workflow
 
 Choose the workflow in **Events Booking -> Configuration** before setting up your events.
@@ -31,7 +39,7 @@ See [Custom Fields](/basic-setup/custom-fields) to choose the information collec
 
 | Requirement | Setup |
 | --- | --- |
-| Free event | Set **Price** to **0**. For individual/group registration, choose **Free Events Registration Status**: **Paid** accepts registrations immediately; **Pending** requires approval. |
+| Free event | Set **Price** to **0** and leave paid extras or late fees unconfigured. For individual/group registration, choose **Free Events Registration Status**: **Paid** accepts registrations immediately; **Pending** requires approval. |
 | Paid event | Enter **Price** and configure the [payment plugins](/basic-setup/payment-plugins) you want to offer. Check tax and discounts before taking payments. |
 | Calendar entry without registration | Set **Registration Type** to **Disable Registration**. |
 | Registration on another website | Enter the destination in **Custom Registration Handle URL** and test the frontend registration link. Bookings made on that site are managed there. |
@@ -52,7 +60,9 @@ For example, publish a workshop now so visitors can read about it, but set **Reg
 
 Go to **Events Booking -> Events -> Events**.
 
-![Events Management](events.png)
+![Events management navigation, filters, and registrant links](events.png?crop=0,105,1815,635)
+
+[View the full Events management screenshot](events.png).
 
 Use search and the category, location, status, and date filters to find an event. Click its title to edit it, or click **New** to [create an event](/basic-setup/events/add-new-event). Publishing an event does not automatically create a Joomla menu item; use an Events Booking menu item to display your calendar or event list.
 
@@ -62,8 +72,6 @@ The Events management screen hides past events by default. Change **Hide Past Ev
 
 These administrator filters do not change what visitors see on the frontend.
 
-![events_filter](events_filter.png "events_filter")
+![Past-event and child-event filter choices](events_filter.png?resize=650)
 
-## Check Your Chosen Workflow
-
-Open a published test event as a visitor and check the registration controls. Complete one individual booking, group booking, or cart checkout as appropriate. Confirm that the form collects the required attendee information and that the registration appears under the correct event in the administrator area. See [Quick Setup](/getting-started/quick-setup) for a complete first test.
+For capacity counting, price rules, publication settings, and the form reference, see [Add New Event](/basic-setup/events/add-new-event).

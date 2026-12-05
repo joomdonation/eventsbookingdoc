@@ -100,10 +100,4 @@ Events Booking copies the supported settings to child events whose dates match a
 
 ![Update children events](update-children-events.png)
 
-## Check the Generated Series
-
-1. On Events management, remove **Hide Children Events** if necessary so you can see each occurrence. Check the first and last dates and the total number of events.
-2. Open a child event and check its start and end times, **Registration Start Date**, **Cut Off Date**, price, and capacity. Dates such as the cut-off are adjusted relative to each occurrence.
-3. For monthly recurrence, check short months and months without the selected fifth weekday. Verify the generated dates rather than assuming these months will be skipped.
-4. Open the series on the frontend and complete a test registration for one date. Confirm that the booking belongs to that occurrence.
-5. After updating children, check several dates again and confirm that any intentional differences between occurrences remain as required.
+After generating or updating a series, review its dates and the deadlines on a child event. For monthly patterns, check short months and months without the selected fifth weekday. Remove **Hide Children Events** in Events management if needed to see all occurrences.

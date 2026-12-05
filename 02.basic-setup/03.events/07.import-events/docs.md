@@ -59,12 +59,6 @@ For example, to create two new workshops, use two rows with empty **id** values,
 
 ![Import Events](import_events.png "import_events")
 
-## Check the Result
-
-1. Find each event from your small test file. Remove date or publication filters if necessary.
-2. For an update, confirm that the original ID remains and no duplicate event was created. For a new event, confirm that it has its own new ID.
-3. Open the event and check category assignments, location, start and end times, price, capacity, publication, and any custom field values.
-4. Check images and event details on the frontend, then complete a test registration to verify the booking amount and availability.
-5. Import the remaining records only after the test gives the intended result.
+After the small test import, check that existing events retain their IDs, new events have new IDs, and the intended fields and images were saved correctly. Import the remaining rows only after reviewing those results.
 
 Do not rerun a file with empty IDs without checking the first result: those rows create new events again. Importing event data does not move registrants, image files, attachments, or the site's complete configuration.

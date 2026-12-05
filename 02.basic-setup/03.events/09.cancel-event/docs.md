@@ -29,10 +29,4 @@ Cancel one event at a time: the current administrator action processes only the 
 
 Do not assume that every registration record has been changed or every interested person has been notified. Review the remaining statuses and arrange any additional communication your event requires.
 
-## Check the Result
-
-1. Confirm the event is **Cancelled** in Events management and registration is unavailable on the frontend.
-2. Review its registrant list and remaining statuses.
-3. Confirm delivery of the cancellation email to a test recipient, then follow up on any required communication and refunds separately.
-
 Republishing an event does not by itself restore cancelled registrations or undo cancellation emails. Review the records and your communication plan before reopening bookings.

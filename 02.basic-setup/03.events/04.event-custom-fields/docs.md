@@ -80,7 +80,7 @@ The following optional XML attributes control display of an event field:
 | **show="false"** or **show="0"** | Omit the field from the standard event field display while retaining its value for supported message and document tags. |
 | **language="en-GB"** | Display the field for the specified frontend language only. Omit the attribute for a field used across languages. |
 
-For example, add **show="false"** if a field should be used in a confirmation email without appearing in the standard event information table. Review any tags you have inserted into public descriptions separately. Display attributes do not make a value confidential wherever it is used.
+For example, add **show="false"** if a field should be used in a confirmation email without appearing in the standard event information table. Review any tags you have inserted into public descriptions separately. Display attributes do not make a value confidential wherever it is used. Test access and language restrictions as the relevant visitor.
 
 ## Use Event Custom Fields In Email, Invoice, Ticket, Certificate
 
@@ -88,11 +88,6 @@ Use the field name in uppercase inside square brackets. For a field named **fiel
 
 For example, add **Your speaker is [FIELD_SPEAKER].** to an event confirmation email. Events Booking replaces the tag with the value entered for that event. Use the same naming convention in supported invoice, ticket, and certificate layouts.
 
-## Check the Result
-
-1. Enter different speaker names for two test events and confirm that each frontend event displays its own value.
-2. Check both event lists and event details on the layouts you use.
-3. If you use access or language attributes, test as the relevant visitor and language.
-4. Complete a test registration and inspect the email or generated document containing **[FIELD_SPEAKER]**. Check that the value is inserted and the raw tag is absent.
+Test a message or document containing **[FIELD_SPEAKER]** to confirm that it shows the event's value rather than the raw tag.
 
 If fields stop appearing after an XML change, check the XML structure and field names against your saved copy before entering more event data.

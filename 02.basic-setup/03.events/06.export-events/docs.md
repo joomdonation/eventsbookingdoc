@@ -21,8 +21,4 @@ Filters still apply when you select event checkboxes. If an expected event is mi
 
 The sample illustrates an export; use a fresh export from your own site when preparing data for import, because columns and custom fields can differ.
 
-## Check the File
-
-Open the spreadsheet and check the number of rows, event IDs, titles, categories, locations, and dates against Events management. Confirm that past events or child events are included when required.
-
 If you plan to reimport changes, keep an untouched copy first. Retain IDs when updating the same records, or remove IDs when creating new records. See [Import Events](/basic-setup/events/import-events) for file preparation and a small test import.

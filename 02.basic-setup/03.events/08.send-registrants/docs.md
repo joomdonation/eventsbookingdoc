@@ -24,6 +24,6 @@ Events Booking generates a separate spreadsheet for each selected event and emai
 
 ## Check Delivery
 
-Test with one event and an administrator address you can check. Confirm that the message arrives with the correct event details, that the attachment opens, and that it contains the expected records and columns. Check the status column before treating every exported record as a confirmed attendee.
+For the first send, use an administrator address you can check and confirm that the spreadsheet arrives with the intended records and columns. Review registration statuses before treating every exported person as a confirmed attendee.
 
 If delivery fails, review the recipients and Joomla mail configuration. See [Notification Email Doesn't Work](/troubleshootings/notification-email-doesnt-work) for troubleshooting.

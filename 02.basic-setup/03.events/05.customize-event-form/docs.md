@@ -22,8 +22,4 @@ These settings change the administrator form. Use **Submit Event Form Fields** s
 
 Hiding a field is not a way to clear its saved value or turn off the related feature. Review existing event settings before hiding fields that affect registration, pricing, or publication.
 
-## Check the Result
-
-Open both a new event and an existing event. Confirm that administrators can still set the dates, price, capacity, and registration permissions they need. Save a test event and verify its frontend details and registration form.
-
 If a setting is missing later, return to **Backend Submit Event Form** to make it visible again. See [Add New Event](/basic-setup/events/add-new-event) for the field reference.
