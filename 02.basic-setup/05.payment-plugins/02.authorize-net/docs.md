@@ -10,29 +10,22 @@ Authorize.net lists AIM as a deprecated integration in its [upgrade guide](https
 
 ## Get Your Authorize.net Credentials
 
-For testing, use an Authorize.net sandbox account. For real payments, use your production merchant account. These accounts have separate credentials.
-
 1. Sign in to the [sandbox Merchant Interface](https://sandbox.authorize.net) for testing, or the [production Merchant Interface](https://account.authorize.net) for live payments.
 2. Go to **Account -> Settings -> API Credentials & Keys**.
-3. Copy your **API Login ID**. Generate a **New Transaction Key** if needed and complete the provider's verification steps.
+3. Copy your **API Login ID**. Generate a **New Transaction Key** if needed, complete the provider's verification steps, and copy the key.
 
-See [Authorize.net's credential instructions](https://developer.authorize.net/hello_world/common_setup_questions.html) for details. These API credentials are different from the username and password you use to sign in to the Merchant Interface.
+Each environment has separate credentials, which differ from your account sign-in credentials. See [Authorize.net's credential instructions](https://developer.authorize.net/hello_world/common_setup_questions.html).
 
 ## Configure the Events Booking Plugin
 
-1. Go to **Components -> Events Booking -> Payment Plugins** and open **os_authnet**.
-2. Set **Environment** to **Sandbox** for testing or **Live** for real payments.
-3. Enter the credentials for that environment:
+Under **Events Booking -> Setup -> Payment Plugins**, open **os_authnet**. Select **Sandbox** or **Live** in **Environment** and enter the matching credentials:
 
-    | Environment | API Login Parameter | Transaction Key Parameter |
-    | --- | --- | --- |
-    | Sandbox | **Sandbox API Login** | **Sandbox Transaction Key** |
-    | Live | **API Login** | **Transaction Key** |
+| Environment | API Login field | Transaction Key field |
+| --- | --- | --- |
+| Sandbox | **Sandbox API Login** | **Sandbox Transaction Key** |
+| Live | **API Login** | **Transaction Key** |
 
-    Only the credential fields for the selected environment are displayed.
-
-4. Configure **Icon**, **Payment Processing Fee ($)**, and **Payment Processing Fee (%)** if needed. See [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
-5. Set **Published** to **Yes** and save.
+Only the selected environment's fields appear. Publish the plugin when configured. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ![Authorize.net](os-authnet.png)
 

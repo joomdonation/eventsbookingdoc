@@ -10,11 +10,14 @@ Before configuring a new account, ask Eway to confirm that it supports Direct XM
 
 ## Configure the Events Booking Plugin
 
-1. Go to **Components -> Events Booking -> Payment Plugins** and open **os_eway**.
-2. Set **Environment** to **Sandbox** for test payments or **Live** for real payments.
-3. In **Customer ID**, enter the ID supplied for the environment you are using. The plugin has one Customer ID field; replace its value when switching environments if Eway gives you different IDs.
-4. Configure **Icon**, **Payment Processing Fee ($)**, and **Payment Processing Fee (%)** if needed. See [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
-5. Set **Published** to **Yes** and save.
+Under **Events Booking -> Setup -> Payment Plugins**, open **os_eway**:
+
+| Setting | What to enter or choose |
+| --- | --- |
+| **Environment** | **Sandbox** for testing; **Live** for real payments. |
+| **Customer ID** | Replace the default `87654321` with the ID supplied by Eway for your account and selected environment. There is one field; update it when switching environments if Eway supplies different IDs. |
+
+Publish the configured plugin. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ![Eway Payment Plugin](os-eway.png)
 

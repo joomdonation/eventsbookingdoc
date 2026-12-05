@@ -6,143 +6,134 @@ taxonomy:
         - docs
 ---
 
-Payment plugins determine how registrants pay for their event registrations. You can offer online payments, offline methods such as bank transfer, or a combination of both. Configure the methods once, then choose which ones are available for each event or category.
+Payment plugins let registrants pay online or arrange payment offline, for example by bank transfer. Configure each method under **Events Booking -> Setup -> Payment Plugins**, then choose where to offer it.
 
-To manage payment methods, go to **Events Booking -> Setup -> Payment Plugins**.
-
-![Payment Plugins management screen](payment-plugins.png)
-
-## Before You Take Paid Registrations
-
-1. Set your currency. Go to **Events Booking -> Configuration -> General -> Amount & Currency** and choose **Currency** and **Currency Symbol**. An individual event can use a different currency, set in its **Advanced Settings** tab; shopping cart checkout uses the currency from Configuration.
-2. Publish at least one payment method that your registrants are allowed to access.
-
-Registrations have a payment status that you can check under **Events Booking -> Registrants**:
-
-| Status | Meaning |
-| --- | --- |
-| **Pending** | Payment has not been confirmed. With Offline Payment, the registration is waiting for you to confirm it. With an online method, the payment was not completed or its confirmation has not been received. |
-| **Paid** | The payment has been confirmed, or the registration was approved without waiting for payment (for example, by the Offline Payment **Registration Status** setting). |
-
-A Pending offline registration takes a place in the event. A Pending online payment does not.
+[View the Payment Plugins management screen](payment-plugins.png).
 
 ## Choose Your Payment Methods
 
-Start with the payment provider you already use, or choose **Offline Payment** if you will collect payment yourself. For an online provider, check that your account supports the integration used by the plugin and the currency you want to charge.
+Use the guide for your provider. For online payments, your account must support the plugin's integration and the currency you want to charge.
 
-Events Booking includes these five payment plugins:
+Events Booking includes these five plugins:
 
-| Guide | When to use it |
+| Guide | Payment method |
 | --- | --- |
-| [PayPal](/basic-setup/payment-plugins/paypal) | Redirect registrants to PayPal Payments Standard to pay. |
-| [Authorize.Net](/basic-setup/payment-plugins/authorize-net) | Process card payments using the Authorize.net AIM integration. |
-| [Offline Payment](/basic-setup/payment-plugins/offline-payment) | Collect payment yourself, for example by bank transfer or in cash. |
-| [Eway](/basic-setup/payment-plugins/eway) | Process card payments using Eway's Direct XML integration and a Customer ID. |
-| [Worldpay](/basic-setup/payment-plugins/worldpay) | Redirect registrants to the Worldpay hosted payment page associated with your installation. |
+| [PayPal](/basic-setup/payment-plugins/paypal) | Registrants leave your website to pay on PayPal. |
+| [Authorize.Net](/basic-setup/payment-plugins/authorize-net) | Card payments through Authorize.net AIM. |
+| [Offline Payment](/basic-setup/payment-plugins/offline-payment) | Collect payment yourself, such as by bank transfer or in cash. |
+| [Eway](/basic-setup/payment-plugins/eway) | Card payments through Eway Direct XML. |
+| [Worldpay](/basic-setup/payment-plugins/worldpay) | Redirect to Worldpay's hosted payment page. |
 
-Additional payment plugins are available separately. See [Events Booking Payment Plugins](https://joomdonation.com/payment-plugins/events-booking-payment-plugins.html) for availability and pricing. Guides for these plugins appear at the end of this page.
+Additional plugins are [available separately](https://joomdonation.com/payment-plugins/events-booking-payment-plugins.html); their guides are listed below.
+
+## Before You Take Paid Registrations
+
+Set **Currency** and **Currency Symbol** under **Configuration -> General -> Amount & Currency**. An event can override the currency in **Advanced Settings**; shopping cart checkout uses the Configuration currency.
+
+Check registration status under **Events Booking -> Registrants**:
+
+| Status | Meaning |
+| --- | --- |
+| **Pending** | Payment has not been confirmed. For offline payments, the registration awaits your confirmation; for online payments, payment is incomplete or its confirmation has not arrived. |
+| **Paid** | Payment has been confirmed, or Offline Payment is configured to approve the registration immediately without waiting for payment. |
+
+A Pending offline registration takes a place in the event; a Pending online registration does not.
+
+<a id="configure-and-publish-a-payment-method"></a>
 
 ## Configure and Publish a Payment Method
 
-1. Click the plugin's **Name**, such as **os_paypal**, to edit it.
-2. Enter a clear **Title** for registrants, such as **Credit Card** or **Bank Transfer**. The **Name** identifies the plugin internally; the **Title** is the label registrants see.
-3. Follow the individual plugin guide to enter its account settings. For online methods, use the test environment while checking your setup.
-4. Set **Access** to **Public** if the method should be available to everyone, including guests. A more restrictive access level limits who can use it.
-5. Set **Published** to **Yes** and save your changes.
+Open the plugin by its **Name**, such as **os_paypal**, and follow its guide for account credentials and any required notifications. Configure these shared fields:
 
-Unpublish methods you do not intend to offer. Click their published status icon in the **Published** column, or select their checkboxes and click **Unpublish** in the toolbar. You can publish them again later.
+| Setting | What to enter or choose |
+| --- | --- |
+| **Title** | The label registrants see, such as **Credit Card** or **Bank Transfer**. **Name** is the internal identifier. |
+| **Access** | **Public** includes guests; other access levels restrict who can use the method. |
+| **Published** | Set to **Yes** when ready. Unpublish methods you do not offer. |
 
-Publishing makes a method available for selection; event and category settings can still restrict where it is offered.
+Publication and access apply alongside the event and category restrictions below.
 
 ## Assign Payment Methods to Events and Categories
 
-For a normal event registration, Events Booking uses the following selection:
+For individual and group registration, Events Booking determines the available methods in this order:
 
-| Setting | Result |
+| Selection | Result |
 | --- | --- |
-| The event specifies payment methods | Use the event's selection. |
-| The event selection is empty and its main category specifies payment methods | Use the main category's selection. |
-| Neither specifies payment methods | Allow all published methods that the registrant can access. |
+| Event specifies methods | Use the event's selection. |
+| Event selection is empty | Use its main category's selection. |
+| Neither specifies methods | Offer all published methods the registrant can access. |
 
-To offer particular methods for an event, go to **Events Booking -> Events**, edit the event, and open **Advanced Settings**. Choose the methods in **Payment Methods** and save. For example, select both PayPal and Offline Payment to offer a choice between online payment and bank transfer.
+Set an event's **Payment Methods** in **Advanced Settings**, or its main category's selection in **General**. For example, select PayPal and Offline Payment to offer online payment and bank transfer.
 
-To share a selection across events, edit their main category under **Events Booking -> Setup -> Categories** and set **Payment Methods** in the **General** tab. Leave the individual events' selection empty to use the category setting.
+Only published methods accessible to the registrant are offered, whichever selection applies.
 
-On a category, select **All Payment Methods** to remove any restriction. On an event, selecting **All Payment Methods** works the same as leaving the selection empty, so a restricted main category selection still applies. To offer more methods on one event than its category allows, select each of those methods individually. Only published methods accessible to the registrant are offered in every case.
+On an event, **All Payment Methods** works like an empty selection: the main category's restriction still applies. To offer more methods than the category allows, select them individually. On a category, **All Payment Methods** removes the restriction.
 
-These assignment rules apply to the individual and group registration forms. **Shopping cart checkout** offers all published methods accessible to the registrant; it does not apply individual event or category payment method selections. Check the methods offered during cart checkout as part of your setup test.
+**Shopping cart checkout** offers all published methods accessible to the registrant, regardless of event and category selections.
 
 ## Test Before Accepting Payments
 
-For online payments, complete a registration for a paid event through your website using the provider's test environment. Check both the transaction in the provider account and the registration under **Events Booking -> Registrants**. A return to the thank-you page alone does not establish that a provider notification has been processed.
+Register for an event with a registration fee and complete payment using the provider's test environment. Check the transaction in the provider account and the registration's **Paid** status in Events Booking; reaching the thank-you page alone does not confirm payment.
 
-For plugins that use payment notifications or webhooks, the provider must be able to reach the notification URL. Include any Joomla subfolder in URLs entered in the provider account, and ensure the URL is accessible without a login or security challenge. Follow the plugin guide for the notification type and URL it requires.
+For notifications or webhooks, use a publicly accessible URL, including any Joomla subfolder, without a login or security challenge. Follow the plugin guide for the required URL and event types.
 
-Before accepting real payments, switch to the live environment and enter the matching live credentials. Where the provider requires separate live webhook settings, configure those too. Test Offline Payment by checking the registration status and payment instructions instead of an online transaction.
+Before going live, select the live environment and enter its credentials and any separate live webhook settings. For Offline Payment, check the instructions and expected registration status instead.
 
 ## Common Tasks
 
 ### Common Plugin Parameters
 
-All five included plugins have these parameters. Additional plugins may use different labels or offer more settings.
+The five included plugins share these parameters. Additional plugins may use different labels.
 
-| Parameter | Description |
+| Parameter | Purpose |
 | --- | --- |
-| **Icon** | Choose an image to display instead of the payment method title on the registration form. |
-| **Payment Processing Fee ($)** | Enter a fixed payment processing fee to charge registrants. |
-| **Payment Processing Fee (%)** | Enter a percentage payment processing fee to charge registrants. |
+| **Icon** | Display an image instead of the payment method title. |
+| **Payment Processing Fee ($)** | Fixed fee charged to registrants for this method. |
+| **Payment Processing Fee (%)** | Percentage fee charged to registrants for this method. |
 
-PayPal, Authorize.net, Eway, and Worldpay use **Environment** to select **Sandbox** for testing or **Live** for real payments. PayPal and Authorize.net show separate credential fields for the selected environment. Offline Payment has **Registration Status** instead of **Environment**.
+The included online plugins use **Environment** (**Sandbox** or **Live**); Offline Payment uses **Registration Status**. Provider-specific settings are covered in each guide.
 
 ### Change the Title of a Payment Plugin
 
-Open the plugin, change **Title**, and save. Use a label that helps registrants recognize the method, such as **Credit Card** instead of a provider name they may not know.
+Use **Title** to give the method a recognizable label, such as **Bank Transfer**.
 
 ### Translate Payment Plugin Title
 
-To show a translated title:
-
-1. Use a language item as the plugin's **Title**, such as `OS_PAYPAL`.
-2. Go to **Events Booking -> Translation** and click **New Item**. Enter the language item used for the title and save.
-3. Translate that language item into the languages used on your site.
+Use a language item such as `OS_PAYPAL` as **Title**. Under **Events Booking -> Translation**, create it with **New Item** and translate it into your site's languages.
 
 ### Using Icons for Payment Methods
 
-Open the plugin and select an image in **Icon**. To add your own image, upload it to `media/com_eventbooking/assets/images/paymentmethods`, then select it from the list and save.
+Select an image in **Icon**. Upload custom images to `media/com_eventbooking/assets/images/paymentmethods` to make them available in the list.
 
 ### Select a Payment Plugin by Default
 
-The first available payment method in the configured ordering is selected by default. To prefer a different method, move it above the others in the Payment Plugins list. The default still depends on which methods are available for that event and registrant.
+The first available method in the Payment Plugins ordering is selected by default. Move your preferred method above the others; availability still depends on access and event/category selection.
+
+<a id="duplicate-a-payment-plugin"></a>
 
 ### Duplicate a Payment Plugin
 
-To offer multiple methods using the same plugin, select it in the Payment Plugins list and click **Duplicate**. Open the copy, give it a distinct **Title**, and adjust its account settings or fees as needed. The copy is initially unpublished; publish it when it is ready, then assign it to the appropriate events or categories.
+Use **Duplicate** to create another method with its own **Title**, account settings, or fees: for example, **Bank Transfer** and **Pay at the Venue**. Copies start unpublished. Configure and publish the copy, then assign it where needed. For online copies, also configure any required notification URLs for that method.
 
-For example, duplicate Offline Payment to offer **Bank Transfer** and **Pay at the Venue**, or duplicate an online plugin to use separate account settings. For copied online plugins, follow the provider setup requirements for each method, including any notification URLs.
+<a id="install-new-payment-plugin"></a>
 
 ## Install New Payment Plugin
 
-Install additional Events Booking payment plugins from the component's Payment Plugins page:
+Use **Install New Plugin** at the bottom of the Payment Plugins page to select the plugin ZIP and click **Install**. For an **unzip_first** download, extract it first and use the installable ZIP named in its guide. Use Events Booking's installer for these packages.
 
-1. Go to **Events Booking -> Setup -> Payment Plugins**.
-2. Scroll to **Install New Plugin** at the bottom of the page.
-3. Use the file chooser to select the plugin ZIP package. If the download is labelled **unzip_first**, extract it first and select the installable plugin ZIP specified in its guide.
-4. Click **Install**.
-5. Open the installed plugin, configure it, and publish it when ready. Newly installed methods are unpublished by default.
+Newly installed methods are unpublished. Follow the plugin's guide to configure and publish it.
 
 ![Install Payment Plugin](install-payment-plugin.png)
 
 ## Additional Payment Plugin Guides
 
-The following guides cover plugins available separately:
-
-- [PayPal Pro](/basic-setup/payment-plugins/paypal-pro): API signature credentials.
-- [Stripe](/basic-setup/payment-plugins/stripe): API key setup.
-- [Stripe Checkout](/basic-setup/payment-plugins/stripe-checkout): API keys, webhook setup, testing, and troubleshooting.
-- [PayPal Expanded Checkout](/basic-setup/payment-plugins/paypal-expanded-checkout): account credentials and payment screen settings.
-- [Payrexx](/basic-setup/payment-plugins/payrexx): instance name, API key, and webhook setup.
-- [Square Hosted Checkout](/basic-setup/payment-plugins/square-hosted-checkout): app credentials, location, and webhook setup.
-- [Authorize.net Accept Hosted](/basic-setup/payment-plugins/authorize-net-accept-hosted): installation files, credentials, and webhook setup.
-- [Rapyd Hosted Checkout](/basic-setup/payment-plugins/rapyd-hosted-checkout): account credentials and webhook setup.
-- [Mollie](/basic-setup/payment-plugins/mollie): installation and plugin settings screenshot.
-- [Redsys](/basic-setup/payment-plugins/redsys): installation and plugin settings screenshot.
+- [PayPal Pro](/basic-setup/payment-plugins/paypal-pro): Card payments through PayPal.
+- [Stripe](/basic-setup/payment-plugins/stripe): Card payments through Stripe.
+- [Stripe Checkout](/basic-setup/payment-plugins/stripe-checkout): Payment on Stripe's hosted checkout page.
+- [PayPal Expanded Checkout](/basic-setup/payment-plugins/paypal-expanded-checkout): PayPal account payments using the PayPal payment popup.
+- [Payrexx](/basic-setup/payment-plugins/payrexx): Payments through your Payrexx instance.
+- [Square Hosted Checkout](/basic-setup/payment-plugins/square-hosted-checkout): Payment on a Square-hosted checkout page.
+- [Authorize.net Accept Hosted](/basic-setup/payment-plugins/authorize-net-accept-hosted): Payment through an Authorize.net-hosted payment form.
+- [Rapyd Hosted Checkout](/basic-setup/payment-plugins/rapyd-hosted-checkout): Payment on Rapyd's hosted checkout page.
+- [Mollie](/basic-setup/payment-plugins/mollie): Payments through Mollie.
+- [Redsys](/basic-setup/payment-plugins/redsys): Payments through Redsys.

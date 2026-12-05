@@ -5,7 +5,7 @@ visible: true
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking -> Payment Plugins** and install **os_eb_paypal_pro.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_paypal_pro.zip` from your purchase download.
 
 ## Configuration
 

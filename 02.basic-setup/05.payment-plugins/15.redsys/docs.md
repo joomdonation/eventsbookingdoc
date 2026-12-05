@@ -7,7 +7,7 @@ media_order: Events-Booking-Redsys-Payment-Plugin.png
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking** -> **Payment Plugins** and install **os_eb_redsys.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_redsys.zip` from your purchase download.
 
 ## Configuration
 

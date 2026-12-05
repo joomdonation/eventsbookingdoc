@@ -7,7 +7,7 @@ media_order: payrexx-webhook.png
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking -> Payment Plugins** and install **os_eb_payrexx.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_payrexx.zip` from your purchase download.
 
 ## Configuration
 

@@ -9,14 +9,15 @@ You need a Worldpay installation that supports this hosted payment integration. 
 
 ## Plugin Configuration
 
-1. Go to **Components -> Events Booking -> Payment Plugins** and open **os_worldpay**.
-2. Set **Environment** to **Sandbox** for testing or **Live** for real payments.
-3. Enter the **Worldpay Installation ID** for your installation.
-4. Enter its **Callback Password**. This must match the password Worldpay sends with its payment response; the plugin checks the two values when confirming payment.
-5. Configure **Icon**, **Payment Processing Fee ($)**, and **Payment Processing Fee (%)** if needed. See [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
-6. Set **Published** to **Yes** and save.
+Under **Events Booking -> Setup -> Payment Plugins**, open **os_worldpay**:
 
-The plugin has one installation ID and one callback password field. Check both values when switching environments.
+| Setting | What to enter or choose |
+| --- | --- |
+| **Environment** | **Sandbox** for testing; **Live** for real payments. |
+| **Worldpay Installation ID** | ID for your Worldpay installation. |
+| **Callback Password** | Must match the password Worldpay sends with its payment response. |
+
+There is one installation ID and password field; check both when switching environments. Publish the configured plugin. For icons and fees, see [Common Plugin Parameters](/basic-setup/payment-plugins#common-plugin-parameters).
 
 ## Worldpay Account Configuration
 

@@ -7,7 +7,7 @@ media_order: 'sandbox_access_token.png,sandbox_location_id.png,webhook_signature
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking** -> **Payment Plugins** and install **os_eb_squarehostedcheckout.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_squarehostedcheckout.zip` from your purchase download.
 
 ## Configuration
 
@@ -19,7 +19,7 @@ After purchasing the plugin, go to **Events Booking** -> **Payment Plugins** and
 
 2. Enter the payment plugin parameters:
 
-    Go to **Events Booking -> Payment Plugins**, open **os_squarehostedcheckout**, and enter the following parameters:
+    Go to **Events Booking -> Setup -> Payment Plugins**, open **os_squarehostedcheckout**, and enter the following parameters:
 
     - **Access Token**: Copy the access token from your Square app.
 

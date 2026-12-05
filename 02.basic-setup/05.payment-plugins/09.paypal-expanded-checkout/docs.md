@@ -7,12 +7,12 @@ published: true
 
 ## Installation
 
-After purchasing the plugin, go to **Events Booking** -> **Payment Plugins** and install **os_eb_paypalepc.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_paypalepc.zip` from your purchase download.
 
 ## Configuration
 
 1. Follow [PayPal's instructions for getting a Client ID and Client Secret](https://developer.paypal.com/api/rest/#link-getclientidandclientsecret) to get the credentials for your PayPal account.
-2. Go to **Events Booking -> Payment Plugins**, open **os_paypalepc**, and enter the required parameters. Save your changes.
+2. Go to **Events Booking -> Setup -> Payment Plugins**, open **os_paypalepc**, and enter the required parameters. Save your changes.
 3. To change the message displayed on the payment screen, go to **Events Booking -> Translation**, find the language item **EB_PAYPAL_EPC_PAYMENT_INSTRUCTIONS**, and update its text.
 
 ## Joomla 4, Joomla 5, and Joomla 6

@@ -7,9 +7,7 @@ media_order: 'rapd_webhook.png,rapyd_creds.png'
 
 ## Installation
 
-After purchasing the plugin, you will receive a ZIP file called **os_eb_rapyd.zip**.
-
-Go to **Events Booking -> Payment Plugins** and install **os_eb_rapyd.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+[Install the payment plugin](/basic-setup/payment-plugins#install-new-payment-plugin) using `os_eb_rapyd.zip` from your purchase download.
 
 ## Configuration
 

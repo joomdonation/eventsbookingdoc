@@ -9,7 +9,7 @@ media_order: 'plugin_parameters.png,webhook.png'
 
 After purchasing the plugin, extract **os_eb_authnetaccepthosted_unzip_first.zip**. It contains **os_eb_authnetaccepthosted.zip** and three PHP files.
 
-- Go to **Events Booking -> Payment Plugins** and install **os_eb_authnetaccepthosted.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
+- Go to **Events Booking -> Setup -> Payment Plugins** and install **os_eb_authnetaccepthosted.zip**. Follow the [payment plugin installation steps](/basic-setup/payment-plugins#install-new-payment-plugin).
 - Upload **authaccepthosted_eb_cancel.php**, **authaccepthosted_eb_return.php**, and **authaccepthosted_eb_webhook.php** to your site's root folder. If you use Admin Tools Pro's .htaccess Maker, make these files accessible by adding them to **Exceptions from Server Protection**, then regenerate the `.htaccess` file.
 
 ## Configuration
