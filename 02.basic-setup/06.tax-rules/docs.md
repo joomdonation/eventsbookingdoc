@@ -8,15 +8,16 @@ Events Booking can calculate tax on event registrations using a rate entered dir
 
 ## Choose a Tax Method
 
-The **Activate Simple Tax** option in **Events Booking -> Configuration**, under **General -> General Settings**, selects the method for the whole site.
+Choose how Events Booking gets the tax rate for a registration:
 
-| Your requirement | Recommended setup |
-| ------ | ----------- |
-| Enter a rate directly on each event, or share a rate across a category. | Set **Activate Simple Tax** to **Yes** and use [Simple Tax](#simple-tax). |
-| Maintain one rate for the whole site, or choose rates by event, category, registrant country, or state. | Set **Activate Simple Tax** to **No** and use [Tax Rules](#tax-rules). |
-| Use the extension's country and VAT-number-based EU setup. | Set **Activate Simple Tax** to **No** and follow [EU VAT Setup](#eu-vat-setup). This uses Tax Rules too. |
+| Method | When to use it | Activate Simple Tax |
+| ------ | ----------- | ------ |
+| [Simple Tax](#simple-tax) | Enter a rate directly on each event, or share a rate across a category. | **Yes** |
+| [Tax Rules](#tax-rules) | Maintain one rate for the whole site, or choose rates by event, category, registrant country, or state. | **No** |
 
-These methods are alternatives. When Simple Tax is active, Events Booking uses the event/category rate instead of the Tax Rules list. When Simple Tax is inactive, the Tax Rules list supplies the rate.
+Set **Activate Simple Tax** in **Events Booking -> Configuration**, on the **General** tab, in the **General Settings** section. This choice applies to all events, but each event can have a different rate. Setting it to **No** enables the Tax Rules method; it does not turn off tax.
+
+For country- and VAT-number-based EU tax, use **Tax Rules** and follow [EU VAT Setup](#eu-vat-setup).
 
 Enter percentages as numbers: for example, enter **10** for 10%.
 

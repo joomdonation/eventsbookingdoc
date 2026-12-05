@@ -18,9 +18,7 @@ To open the Coupons management page, go to **Events Booking -> Coupons -> Coupon
 
 ### Enable Coupons
 
-1. Go to **Events Booking -> Configuration**.
-2. On the **General** tab, set **Enable Coupon** to **Yes** and save.
-3. Open the event under **Events Booking -> Events -> Events**. On the **Options** tab, check **Enable Coupon**.
+In **Events Booking -> Configuration**, on the **General** tab, set **Enable Coupon** to **Yes**. In the event's **Options** tab, check **Enable Coupon**.
 
 The event setting provides these choices:
 
@@ -40,15 +38,17 @@ Shopping cart checkout has different rules; see [Shopping Cart Checkout](#shoppi
 
 ### Add New Coupon
 
-For a simple 10% promotion available to everyone:
+Open a new coupon from the Coupons management page. For a simple 10% promotion available to everyone, use these settings:
 
-1. Open **Events Booking -> Coupons -> Coupons** and click **New**.
-2. Enter **WELCOME10** in **Code**.
-3. Enter **10** in **Discount** and select **%** beside it.
-4. Set **Categories** to **All Categories** and **Events Assignment** to **All Events**.
-5. Leave **Times** blank or enter **0** for unlimited use. Leave both validity dates empty for no date restriction.
-6. Set **Enable Coupon On** to **Both**, leave **User** unselected, and set **Access** to **Public**. Leave the optional size and payment amount limits at **0**.
-7. Set **Published** to **Yes** and click **Save & Close**.
+| Setting | Value |
+| --- | --- |
+| Code / Discount | **WELCOME10** / **10**, with **%** selected. |
+| Categories / Events Assignment | **All Categories** / **All Events**. |
+| Times / Max Usages Per User | **0** for unlimited use. |
+| Valid From Date / Valid To Date | Empty for no date restriction. |
+| Enable Coupon On | **Both**. Leave size and payment amount limits at **0**. |
+| User / Access | No user selected / **Public**. |
+| Published | **Yes**. |
 
 The registration type and size settings are hidden when shopping cart mode is enabled.
 
@@ -92,7 +92,7 @@ Keep these rules in mind:
 
 | Setting | How to use it |
 | --- | --- |
-| Code | Enter the code customers will use. Use a distinct code for each coupon to avoid ambiguous results. |
+| Code | Enter a distinct code of up to **20 characters**, including any prefix. |
 | Discount | Enter the value, then select **%**, the configured currency symbol, or **Voucher**. |
 | Categories | Choose eligible categories, **All Categories**, or leave empty for an event-only assignment. |
 | Events Assignment | Choose **All Events**, **All Selected Events**, or **Exclude Selected Events** using the scenarios above. |
@@ -165,6 +165,8 @@ The per-user limit counts top-level confirmed registration records and qualifyin
 | Times Used | The stored overall usage count. Review this before changing a limited-use promotion. |
 
 For standard individual and group bookings, a coupon use is counted per booking, regardless of **Each Member** or the group size. Standard cart checkout counts one overall use for the checkout, even when several events receive a discount.
+
+When a coupon has confirmed registrations or pending offline bookings, its edit form shows a **Usage Statistics** tab. Use the registration ID links there to open the associated bookings.
 
 Core usage and voucher balance tracking is handled by the **Events Booking - System (DO NOT UNPUBLISH)** plugin:
 
