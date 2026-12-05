@@ -1,9 +1,9 @@
 ---
 title: 'Customize Layouts'
-taxonomy:
-    category:
-        - docs
+
 media_order: eventsbooking-custom-css.png
+taxonomy:
+    category: [docs]
 ---
 
 Use the options below to customize page layouts in **Events Booking**.

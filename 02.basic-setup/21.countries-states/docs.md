@@ -1,9 +1,9 @@
 ---
 title: 'Countries & States'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'countries-managemens.png,states-management.png'
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking maintains country and state lists for registration addresses. The country field lets registrants select a country, and the state field loads entries belonging to that country. These are registrant address fields; they are separate from an event location's address.
@@ -36,7 +36,7 @@ Under **Events Booking -> Setup -> Custom Fields**, review the existing core **C
 
 Use **Default Country** in Configuration for the site's default country. Test a fresh guest form: a logged-in user's profile, earlier registration, or current session can supply another saved country.
 
-Country names are used as registration values and to find the corresponding state entries. Renaming a country or state after accepting bookings does not rewrite addresses already saved. Check related [Tax](/basic-setup/tax-rules) rules, defaults, and profile integrations before changing existing names or codes.
+Country names are used as registration values and to find the corresponding state entries. Renaming a country or state after accepting bookings does not rewrite addresses already saved. Check related [Tax](/payments-pricing/tax) rules, defaults, and profile integrations before changing existing names or codes.
 
 ## Check the Result
 

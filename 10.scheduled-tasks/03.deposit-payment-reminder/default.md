@@ -2,9 +2,11 @@
 title: 'Deposit Payment Reminder'
 media_order: task-eventsbooking-deposit-payment-reminder.png
 published: true
+taxonomy:
+    category: [docs]
 ---
 
-Use this task with [**Deposit Payment**](/basic-setup/deposit-payment) to remind registrants to pay their remaining balance a set number of days before the event.
+Use this task with [**Deposit Payment**](/payments-pricing/deposit-payment) to remind registrants to pay their remaining balance a set number of days before the event.
 
 1. Go to **System -> Plugins** and make sure the **Task - Events Booking** plugin is enabled.
 2. Go to **System -> Scheduled Tasks**, click **New** in the toolbar to create a new scheduled task for **Events Booking - Deposit Payment Reminder** task type.

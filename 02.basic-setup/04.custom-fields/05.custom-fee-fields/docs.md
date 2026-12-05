@@ -1,9 +1,9 @@
 ---
 title: 'Custom Fee Fields'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'radio-custom-field-display.png,radio-fee-fields.png,text-custom-fee-field.png'
+taxonomy:
+    category: [docs]
 ---
 
 Use custom fee fields for paid extras, donations, or charges calculated from answers on the registration form. For example, let attendees choose a meal package or buy printed course materials.
@@ -11,6 +11,8 @@ Use custom fee fields for paid extras, donations, or charges calculated from ans
 Set **Fee Field** to **Yes** to include a field in fee calculation. Use **Radio**, **List**, or **Checkboxes** for priced options, and **Text**, **Number**, or **Range** for numeric input. You can have several fee fields on the same form.
 
 The field fees are added to the event registration amount. Discounts, tax, and payment charges can also affect the final amount, so check the complete payment breakdown rather than treating this as the final total in every setup.
+
+<a id="radio-list-single-dropdown-custom-field-type"></a>
 
 ## One Priced Choice: Radio or Single-select List
 

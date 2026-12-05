@@ -1,6 +1,8 @@
 ---
 title: 'Input Mask'
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 An input mask guides typing into a fixed format, such as a reference number or a telephone number with a known local format. Events Booking uses [IMask](https://imask.js.org/) for this feature.

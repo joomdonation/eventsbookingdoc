@@ -1,5 +1,7 @@
 ---
 title: 'Validate Field Data - Server Side'
+taxonomy:
+    category: [docs]
 ---
 
 Server-side validation checks answers in PHP when the registration form is submitted. Use it for requirements such as a minimum donation, a maximum number of extra items, or the length of a membership number. It complements [client-side validation](/basic-setup/custom-fields/validate-field-data-client-side), which provides immediate browser feedback.

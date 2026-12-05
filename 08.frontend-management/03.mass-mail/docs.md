@@ -1,6 +1,8 @@
 ---
 title: 'Mass Mail'
 media_order: mass_mail_frontend.png
+taxonomy:
+    category: [docs]
 ---
 
 Use this feature to email all registrants for an event from the frontend of your site.

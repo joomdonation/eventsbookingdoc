@@ -2,6 +2,8 @@
 title: 'Delete Old PDF Invoices'
 published: true
 media_order: task-eventsbooking-delete-old-invoices.png
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking stores each generated invoice PDF on the server. This task deletes invoice PDFs that are more than one day old to free up storage space.

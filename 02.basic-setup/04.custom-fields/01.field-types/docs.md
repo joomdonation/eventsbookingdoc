@@ -1,8 +1,7 @@
 ---
 title: 'Supported Field Types'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Choose a field type according to the answer you need. Use **Text** for a short answer, **Textarea** for a longer answer, and a selection field for predefined choices. **Heading** and **Message** organize or explain the form without collecting an answer.

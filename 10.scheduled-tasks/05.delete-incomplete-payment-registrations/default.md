@@ -2,6 +2,8 @@
 title: 'Delete Incomplete Payment Registrations'
 media_order: task-eventsbooking-delete-incomplete-payment-registrations.png
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this task to remove registrations that are still unpaid after a configurable number of days. It applies to registrations that used an online payment method such as PayPal or Stripe and whose payment was skipped or failed. Removing these records reduces the data stored in the database.

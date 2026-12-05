@@ -2,6 +2,8 @@
 title: 'Offline Payment Handle'
 media_order: task-eventsbooking-offline-payment-handle.png
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this task if you enable the [**Offline Payment**](/basic-setup/payment-plugins/offline-payment) plugin. It can remind registrants to pay if you have not received payment after a set number of days. It can also cancel registrations that remain unpaid after the interval you configure.

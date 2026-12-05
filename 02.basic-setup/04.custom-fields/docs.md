@@ -1,9 +1,9 @@
 ---
 title: 'Custom Fields'
-taxonomy:
-    category:
-        - docs
+
 media_order: fields.png
+taxonomy:
+    category: [docs]
 ---
 
 Registration custom fields control the information people enter when booking an event. Use them for attendee details, billing information, dietary requirements, workshop choices, and optional paid extras.

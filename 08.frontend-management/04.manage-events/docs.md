@@ -2,6 +2,8 @@
 title: 'Manage Events'
 media_order: frontend-manage-events.png
 visible: true
+taxonomy:
+    category: [docs]
 ---
 
 Create an Events Booking menu item of type **Manage Events** to let users manage their events from the frontend. Users must log in to open it. They see the events they created. Users with the **Configure ACL & Options** permission in Events Booking see all events.

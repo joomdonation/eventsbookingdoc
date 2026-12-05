@@ -1,6 +1,8 @@
 ---
 title: Categories
 media_order: 'categories_default_layout.png,categories_events_list_layout.png,categories-columns-layout.png'
+taxonomy:
+    category: [docs]
 ---
 
 The Categories page is a directory of your event categories. For example, show **Conferences**, **Workshops**, and **Training Courses**, and let visitors open a category to see its events and subcategories. Choose one of the five menu item types below.

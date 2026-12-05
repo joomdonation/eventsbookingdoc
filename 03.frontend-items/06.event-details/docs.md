@@ -1,6 +1,8 @@
 ---
 title: 'Event Details'
 media_order: event_details.png
+taxonomy:
+    category: [docs]
 ---
 
 The **Event Details** page displays information about a single event, including its dates and pricing. Visitors can reach it from an events list, a calendar, a module, or a menu item. They can use the registration buttons on the page to sign up.
@@ -24,11 +26,11 @@ Depending on the event and your settings, the page can contain:
 - Group registration rates and ticket types.
 - Information about the location.
 - The other dates of an event with multiple dates, with their own registration buttons.
-- Additional sections added by plugins, such as [speakers](/plugins/speakers), [agendas](/plugins/agendas), or a [gallery](/plugins/gallery).
+- Additional sections added by plugins, such as [speakers](/features/event-content/speakers), [agendas](/features/event-content/agendas), or a [gallery](/features/event-content/gallery).
 
 ## Registration and Other Buttons
 
-Registration buttons appear while the visitor can register. The event's **Registration Type** decides whether individual registration, group registration, or both are offered. When the event is full, a waiting list button is offered instead if the [waiting list](/basic-setup/waiting-list) is enabled.
+Registration buttons appear while the visitor can register. The event's **Registration Type** decides whether individual registration, group registration, or both are offered. When the event is full, a waiting list button is offered instead if the [waiting list](/features/registration-options/waiting-list) is enabled.
 
 Other buttons can appear as well, such as saving the event to a personal calendar, inviting a friend, or cancelling the visitor's own registration. Authorized users can also see buttons to edit or publish the event and export its registrants.
 

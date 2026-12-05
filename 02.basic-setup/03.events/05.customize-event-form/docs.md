@@ -1,10 +1,10 @@
 ---
 title: 'Customize Event Form'
-taxonomy:
-    category:
-        - docs
+
 media_order: backend-submit-event-form.png
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Simplify the administrator event form by hiding fields and tabs your team does not use. For example, a site offering free workshops may not need discount settings, while a team using shared email templates may not need the **Messages** tab for every event.

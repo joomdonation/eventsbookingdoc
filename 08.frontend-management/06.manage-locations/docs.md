@@ -2,6 +2,8 @@
 title: 'Manage Locations'
 media_order: 'fontend-locations-management.png,frontend-location-permission.png'
 visible: true
+taxonomy:
+    category: [docs]
 ---
 
 Users can create and manage locations for their own events from the frontend. Follow these steps to enable this feature.

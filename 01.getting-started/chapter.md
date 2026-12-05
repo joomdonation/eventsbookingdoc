@@ -1,11 +1,8 @@
 ---
 title: 'Getting Started'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
-
-### Chapter 1
 
 # Getting Started
 

@@ -2,6 +2,8 @@
 title: 'Incomplete Payment Registrations Notification'
 published: true
 media_order: task-incomplete-payment-registrations-notification.png
+taxonomy:
+    category: [docs]
 ---
 
 This task notifies administrators about registrations with incomplete online payments. This includes payments that failed and payments the registrant skipped. An administrator can follow up with the registrant if needed.

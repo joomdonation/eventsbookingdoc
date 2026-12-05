@@ -1,5 +1,7 @@
 ---
 title: 'Frontend Management'
+taxonomy:
+    category: [docs]
 ---
 
 Let authorized users manage registrants, events, and locations from the frontend of your site, without giving them access to the administrator area.

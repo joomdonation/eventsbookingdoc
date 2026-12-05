@@ -1,17 +1,15 @@
 ---
 title: 'Send Reminder Emails'
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this task to send reminder emails to registrants a set number of days or hours before or after an event starts. It uses the reminder settings configured for each event and can also attach certificates to reminders sent after the event starts.
 
 ## Configure events to allow sending reminder emails
 
-When you add or edit an event, configure **Send First Reminder**, **Send Second Reminder**, and **Send Third Reminder** as needed. For each reminder, enter the number of days or hours and choose whether to send it before or after the event starts. Leave the value blank or enter 0 to disable that reminder.
-
-For example, set the first reminder to three days before the event starts and the second reminder to one day before it starts. The task checks these settings each time it runs and processes reminders that are due.
-
-See [Setup Reminder](/basic-setup/auto-reminder) for more information about configuring event reminders. If you have enabled [support for up to six reminders](/tools#support-up-to-6-reminders), this task also processes the additional reminders.
+First configure the event's reminder timing and messages using [Email Reminders](/emails-messages/email-reminders). The task checks those settings each time it runs and processes reminders that are due. If you have enabled [support for up to six reminders](/tools#support-up-to-6-reminders), it also processes the additional reminders.
 
 ## Create and configure the scheduled task
 
@@ -50,7 +48,7 @@ The task keeps track of which reminders have already been processed for each reg
 - **Send Certificate In Second Reminder**: Set to **Yes** to attach a PDF certificate to the second reminder, subject to the conditions below. The default is **No**.
 - **Send Certificate In Third Reminder**: Set to **Yes** to attach a PDF certificate to the third reminder, subject to the conditions below. The default is **No**.
 
-For a certificate to be attached, the corresponding reminder must be configured to send **after** the event starts, the registration must have **Paid** status, and the [Certificates](/advanced-features/certificates) feature must be enabled for the event. If certificate downloads are restricted to checked-in registrants, the registrant must also have checked in.
+For a certificate to be attached, the corresponding reminder must be configured to send **after** the event starts, the registration must have **Paid** status, and the [Certificates](/features/tickets-attendance-documents/certificates) feature must be enabled for the event. If certificate downloads are restricted to checked-in registrants, the registrant must also have checked in.
 
 ## Setup Email Subject and Email Body
 

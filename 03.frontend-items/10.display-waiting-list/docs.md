@@ -2,11 +2,10 @@
 title: 'Display Waiting List'
 media_order: 'registrants-list.png,view-registrants-list-permission.png'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
-If you let users join a [waiting list](/basic-setup/waiting-list) when an event is full, you can display that list on the frontend.
+If you let users join a [waiting list](/features/registration-options/waiting-list) when an event is full, you can display that list on the frontend.
 
 <a id="enable-viewing-registrants-list"></a>
 
@@ -24,7 +23,7 @@ Go to **Events Booking -> Configuration**, open the **Themes** tab, and set both
 
 ### At the Bottom of the Event Details Page
 
-Enable the [Events Booking - Waiting List plugin](/plugins/waiting-list).
+Enable the [Events Booking - Waiting List plugin](/frontend-items/attendee-lists/waiting-list).
 
 ### From a Link
 
@@ -44,4 +43,4 @@ People are listed in the order they joined, so the first person is at the top.
 
 The columns follow the same settings as the [registrants list](/frontend-items/display-registrants-list): set **Show On Public Registrants List** to **Yes** on the custom fields you want to display, and review the **Public Registrants List** section on the **Themes** tab of Configuration. The **Order By** and **Order Direction** settings there do not change the order of the waiting list.
 
-Displaying the list doesn't move anyone into the event. See [Waiting List](/basic-setup/waiting-list) for how to offer places which become available.
+Displaying the list doesn't move anyone into the event. See [Waiting List](/features/registration-options/waiting-list) for how to offer places which become available.

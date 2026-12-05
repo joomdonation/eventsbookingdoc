@@ -1,8 +1,7 @@
 ---
 title: 'Developer Documentation'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 # Developer Documentation

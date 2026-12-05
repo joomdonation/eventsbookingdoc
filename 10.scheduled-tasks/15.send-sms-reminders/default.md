@@ -1,6 +1,8 @@
 ---
 title: 'Send SMS Reminders'
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this task to send SMS reminders to registrants a set number of days or hours before or after an event starts. It uses the reminder settings configured for each event and sends messages through your configured SMS gateway plugin.
@@ -9,14 +11,11 @@ The task processes the first and second SMS reminders. SMS reminders and [remind
 
 ## Configure events to allow sending SMS reminders
 
-1. Install, configure, and enable the SMS gateway plugin you want to use. See [SMS Reminders](/basic-setup/sms-reminder#publish-and-configure-sms-plugin) for the gateway plugins and installation instructions.
-2. Make sure the registration form collects the registrant's phone number in the **phone** field. Use the phone number format required by your SMS gateway. For group registrations, collect each member's phone number if you want to send reminders to individual members.
-3. When you add or edit an event, set **Enable SMS** to **Yes**.
-4. Configure **Send First Reminder** and **Send Second Reminder** as needed. For each reminder, enter the number of days or hours and choose whether to send it before or after the event starts. Leave the value blank or enter 0 to disable that reminder.
+Configure the gateway, registration phone fields, event timing, and SMS messages using [SMS Reminders](/emails-messages/sms-reminders). The event must have **Enable SMS** set to **Yes**. Collect each member's phone number if you want the task to send reminders to individual group members.
 
 If **Enable SMS** is not displayed, create and enable the scheduled task described below, then reopen the event.
 
-For example, set the first reminder to one day before the event starts and the second reminder to two hours before it starts. The task checks these settings each time it runs and processes reminders that are due.
+The task checks the event's first and second reminder settings each time it runs and processes reminders that are due.
 
 For reminders sent after the event starts, the task only processes registrations within 60 days of the event start when using days, or within 100 hours when using hours. Choose reminder timing within these limits.
 
@@ -64,7 +63,7 @@ Go to **Events Booking -> Emails & Messages**, open **SMS Messages**, and custom
 
 Leave a message empty if you do not want to send that SMS reminder. The task uses these messages for all events.
 
-Use tags such as **[FIRST_NAME]**, **[EVENT_TITLE]**, **[EVENT_DATE]**, **[LOCATION_NAME]**, and **[LOCATION_ADDRESS]** to personalize the messages. See [SMS Reminders](/basic-setup/sms-reminder#configure-sms-reminder-messages) for more supported tags.
+Use tags such as **[FIRST_NAME]**, **[EVENT_TITLE]**, **[EVENT_DATE]**, **[LOCATION_NAME]**, and **[LOCATION_ADDRESS]** to personalize the messages. See [SMS Reminders](/emails-messages/sms-reminders#configure-sms-reminder-messages) for more supported tags.
 
 For example:
 

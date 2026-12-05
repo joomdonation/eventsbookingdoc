@@ -1,8 +1,7 @@
 ---
 title: 'Develop payment plugin'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Events Booking supports multiple payment gateways, each through a payment plugin. To integrate another gateway, develop a payment plugin for it.

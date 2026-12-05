@@ -1,0 +1,100 @@
+{
+  "pages": 290,
+  "original_pages": 268,
+  "assets_verified": 332,
+  "rendered_links_checked": 1878,
+  "anchors_checked": 913,
+  "full_theme_samples": [
+    {
+      "route": "/features",
+      "bytes": 92371,
+      "error": null
+    },
+    {
+      "route": "/features/registration-options/waiting-list",
+      "bytes": 99653,
+      "error": null
+    },
+    {
+      "route": "/basic-setup/payment-plugins/stripe-checkout",
+      "bytes": 103371,
+      "error": null
+    },
+    {
+      "route": "/basic-setup/custom-fields",
+      "bytes": 99236,
+      "error": null
+    },
+    {
+      "route": "/scheduled-tasks/send-reminder-emails",
+      "bytes": 100582,
+      "error": null
+    },
+    {
+      "route": "/registrants-management/registrants",
+      "bytes": 102198,
+      "error": null
+    },
+    {
+      "route": "/getting-started/quick-setup",
+      "bytes": 102614,
+      "error": null
+    }
+  ],
+  "navigation": [
+    {
+      "title": "Getting Started",
+      "route": "/"
+    },
+    {
+      "title": "Core Setup",
+      "route": "/basic-setup"
+    },
+    {
+      "title": "Displaying Events",
+      "route": "/frontend-items"
+    },
+    {
+      "title": "Payments & Pricing",
+      "route": "/payments-pricing"
+    },
+    {
+      "title": "Features",
+      "route": "/features"
+    },
+    {
+      "title": "Emails & Messages",
+      "route": "/emails-messages"
+    },
+    {
+      "title": "Managing Events & Registrants",
+      "route": "/registrants-management"
+    },
+    {
+      "title": "Frontend Management",
+      "route": "/frontend-management"
+    },
+    {
+      "title": "Integrations",
+      "route": "/integrations"
+    },
+    {
+      "title": "Scheduled Tasks & Maintenance",
+      "route": "/scheduled-tasks"
+    },
+    {
+      "title": "Troubleshooting",
+      "route": "/troubleshootings"
+    },
+    {
+      "title": "FAQs",
+      "route": "/faqs"
+    },
+    {
+      "title": "Developer Documentation",
+      "route": "/developer-documentation"
+    }
+  ],
+  "errors": [],
+  "unresolved_links": []
+}

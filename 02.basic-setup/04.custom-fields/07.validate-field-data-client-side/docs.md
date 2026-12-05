@@ -1,6 +1,8 @@
 ---
 title: 'Validate Field Data - Client Side'
 media_order: client-validation-rules.png
+taxonomy:
+    category: [docs]
 ---
 
 Client-side validation checks answers in the browser and helps registrants correct mistakes before submitting. Events Booking uses [jQuery Validation Engine](https://github.com/posabsolute/jQuery-Validation-Engine#validators).

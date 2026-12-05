@@ -1,13 +1,10 @@
 ---
-title: 'Frontend Items'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
+title: "Displaying Events"
 ---
 
-### Chapter 3
-
-# Frontend Items
+# Displaying Events
 
 Use Events Booking menu items to display events and registration pages on your site. Visitors can browse events, register, and view their registration history.
 
@@ -47,3 +44,10 @@ The menu item used for an event link affects the page's address, active menu ite
 3. Otherwise, the menu item of the page the visitor is on.
 
 Several menu types let you change the last choice with **Override Fallback Menu Item**. For example, if your upcoming events list is on the homepage, select another menu item there so event pages don't open with the homepage's modules. Category and Upcoming Events menu items also have **Always Use Override Menu Item for Event Links**, which skips the first two steps.
+
+## More Ways to Display Events
+
+- [Modules](/modules), including [Easy View](/modules/easy-view-module), display events in template positions.
+- [Article Embedding](/frontend-items/article-embedding) places Events Booking content inside articles.
+- [Attendee Lists](/frontend-items/attendee-lists) groups public registrant and waiting-list display options.
+- [Search & Discovery](/frontend-items/search-discovery) covers Smart Search and structured data.

@@ -1,6 +1,8 @@
 ---
 title: 'Export Registrants'
 media_order: 'export_while_viewing_events.png,frontend-export-registrants.png,export-registrants-inside-event.png'
+taxonomy:
+    category: [docs]
 ---
 
 You can let users export registrants from the frontend of your site.

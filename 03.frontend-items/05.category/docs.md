@@ -1,6 +1,8 @@
 ---
 title: Category
 media_order: 'upcoming_events_timeline_layout.png,upcoming_events_columns_layout.png,upcoming_events_default_layout.png,upcoming_events_table_layout.png,category_menu_options.png'
+taxonomy:
+    category: [docs]
 ---
 
 The **Category** page lists the events of a category, with its description and subcategories. Visitors can reach it from the Categories page, a menu item, or the Categories module. They can then open an event to see its details or use the registration buttons to sign up. Choose one of the six menu item types below.

@@ -1,10 +1,10 @@
 ---
 title: 'Field Assignment Options'
-taxonomy:
-    category:
-        - docs
+
 published: true
 media_order: 'field-assignment-options.png,field-assignment-only-categories.png,field-assignment-only-events.png,field-assignment-both.png'
+taxonomy:
+    category: [docs]
 ---
 
 Field assignment determines **which events** use a registration field. **Display In** separately determines **which registration forms** show it. Configure both.

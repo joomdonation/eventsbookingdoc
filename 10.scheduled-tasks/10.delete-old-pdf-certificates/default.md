@@ -2,6 +2,8 @@
 title: 'Delete Old PDF Certificates'
 published: true
 media_order: task-eventsbooking-delete-pdf-certificates.png
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking stores each generated certificate PDF on the server. This task deletes certificate PDFs that are more than one day old to free up storage space.

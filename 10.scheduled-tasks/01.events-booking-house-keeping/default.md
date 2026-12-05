@@ -2,6 +2,8 @@
 title: 'Events Booking House Keeping'
 media_order: 'task-delete-old-eb-invoices.png,task-delete-old-pdf-tickets.png,task-delete-old-pdf-certificates.png,task-delete-old-pdf-qrcodes.png,task-delete-incomplete-payment-registrations.png,task-clean-email-logs.png'
 published: false
+taxonomy:
+    category: [docs]
 ---
 
 **Task - Events Booking House Keeping** is a Joomla Task Scheduler plugin that removes old invoices, tickets, and certificates, as well as unpaid registrations that used an online payment method. Go to **System** -> **Plugins** and enable **Task - Events Booking House Keeping**. Then go to **System - Scheduled Tasks** and click **New** to create a cleanup task.

@@ -2,8 +2,7 @@
 title: 'Submit Event'
 media_order: 'fontend-submit-event-form-fields-settings.png,frontend-submit-event-simple-layout.png,frontend-submit-event-default-layout.png,frontend-submit-event-permissions.png'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Users with the required permissions can submit events from the frontend. Follow these steps to allow frontend submissions.
@@ -66,7 +65,7 @@ You should also consider allowing users to submit locations so that they can cre
 ## After Submission
 Logged in users who click **Save & Close** are normally returned to the page they came from or to the Manage Events page. Guests, if you allow them to submit events, are redirected to the **Submit Event Redirect URL** set on the **General** tab, or to your home page if it is empty.
 
-If guests can submit events, consider enabling [captcha](/basic-setup/enable-captcha) to prevent spam. Guests cannot manage their events afterwards.
+If guests can submit events, consider enabling [captcha](/features/privacy-registration-protection/captcha) to prevent spam. Guests cannot manage their events afterwards.
 
 ## Notification Emails
 Go to **Events Booking -> Emails & Messages** and open **Submit Event Email Messages** to change these emails.

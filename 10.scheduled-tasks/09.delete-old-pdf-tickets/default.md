@@ -2,6 +2,8 @@
 title: 'Delete Old PDF Tickets'
 published: true
 media_order: task-eventsbooking-delete-old-pdf-tickets.png
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking stores each generated ticket PDF on the server. This task deletes ticket PDFs that are more than one day old to free up storage space.

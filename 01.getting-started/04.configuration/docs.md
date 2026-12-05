@@ -1,6 +1,8 @@
 ---
 title: Configuration
 media_order: 'configuration.png,configuration-tabs.png'
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking creates a default configuration during installation. Start with the template framework, currency, registration workflow, and email settings, then configure additional features as you need them.
@@ -53,7 +55,7 @@ If you charge tax, review these settings before entering event prices:
 - **Show Price Including Tax**, under **Registration Settings**, controls whether event list and detail pages display tax-inclusive prices.
 - **Setup Price** specifies whether the prices you enter are **Without tax** or **Tax Already Included**. This field appears when **Show Price Including Tax** is enabled.
 
-For example, a price entered as 100 with a 10% tax rate produces a total of 110 when entered without tax. If 100 already includes tax, select **Tax Already Included** so tax is not added again. See [Tax](/basic-setup/tax-rules) for Simple Tax, Tax Rules, and EU VAT setup.
+For example, a price entered as 100 with a 10% tax rate produces a total of 110 when entered without tax. If 100 already includes tax, select **Tax Already Included** so tax is not added again. See [Tax](/payments-pricing/tax) for Simple Tax, Tax Rules, and EU VAT setup.
 
 ## General
 
@@ -70,7 +72,7 @@ Check email delivery before accepting registrations. Joomla's mail configuration
 
 By default, the sender address is **From Email** under **System -> Global Configuration -> Server -> Mail Settings** in Joomla. If you configure a custom sender in Events Booking or for an event, that sender address is used instead. When configuring a custom sender, enter both **From Name** and a valid **From Email**.
 
-An event or its main category can override the notification recipients. Customize registration email subjects, bodies, and frontend messages under **Events Booking -> Setup -> Emails & Messages**. See [Emails & Messages](/basic-setup/emails-messages).
+An event or its main category can override the notification recipients. Customize registration email subjects, bodies, and frontend messages under **Events Booking -> Setup -> Emails & Messages**. See [Emails & Messages](/emails-messages/configuration).
 
 For group bookings, **Send Confirmation Email To All Group Members** controls whether members also receive confirmation emails. Each member needs an email address in their registration details. **Log Emails** can help investigate delivery problems; see [Notification Email Doesn't Work](/troubleshootings/notification-email-doesnt-work).
 
@@ -107,7 +109,7 @@ For events with limited places, review **Count Awaiting Payment Registration Tim
 
 If registrants must accept your terms, enable **Show Term And Condition Checkbox** and select **Default Term And Condition Article**. Events can have their own terms.
 
-Under **Privacy Policy (GDPR) Settings**, use **Show Privacy Policy Checkbox** with **Privacy Policy Article** or **Privacy URL** to link your privacy information. See [GDPR](/basic-setup/gdpr) for related options.
+Under **Privacy Policy (GDPR) Settings**, use **Show Privacy Policy Checkbox** with **Privacy Policy Article** or **Privacy URL** to link your privacy information. See [GDPR](/features/privacy-registration-protection/gdpr) for related options.
 
 ### Optional Features
 
@@ -115,11 +117,11 @@ Leave features you do not need disabled. The linked pages explain their setup an
 
 | Feature | When to configure it |
 | --- | --- |
-| **Enable Captcha** | Use a configured Joomla CAPTCHA plugin to help reduce form spam. See [Enable Captcha](/basic-setup/enable-captcha), including the group registration compatibility notes. |
-| **Enable Coupon** | Allow registrants to enter discount codes. See [Coupons](/basic-setup/coupons). |
-| **Activate Deposit Feature** | Accept an initial deposit with the remaining balance payable later. See [Deposit Payment](/basic-setup/deposit-payment). |
+| **Enable Captcha** | Use a configured Joomla CAPTCHA plugin to help reduce form spam. See [Enable Captcha](/features/privacy-registration-protection/captcha), including the group registration compatibility notes. |
+| **Enable Coupon** | Allow registrants to enter discount codes. See [Coupons](/payments-pricing/discounts/coupons). |
+| **Activate Deposit Feature** | Accept an initial deposit with the remaining balance payable later. See [Deposit Payment](/payments-pricing/deposit-payment). |
 | **Prevent Duplicate Registration** | Restrict repeat registration for an event. Check the behavior with your chosen registration workflow, including guest registrations, before relying on it. |
-| **Activate Waiting List Feature** | Offer a waiting list when an event is full. See [Waiting List](/basic-setup/waiting-list). |
+| **Activate Waiting List Feature** | Offer a waiting list when an event is full. See [Waiting List](/features/registration-options/waiting-list). |
 | **Activate Recurring Events** | Create repeating events. See [Recurring Events](/basic-setup/events/recurring-events). |
 
 ## Event Display, Maps, and Defaults
@@ -143,7 +145,7 @@ If you need PDF invoices, open **Invoice Settings** and enable **Activate Invoic
 | **Invoice Format** | Customize the invoice layout for individual and group registration, including your business details and logo. |
 | **Invoice Format (Shopping Cart)** | Customize the invoice layout used when the shopping cart is enabled. |
 
-Test the resulting PDF and email attachments with your chosen payment method. For detailed instructions, see [Invoicing Integration](/basic-setup/invoice-integration).
+Test the resulting PDF and email attachments with your chosen payment method. For detailed instructions, see [Invoicing Integration](/payments-pricing/invoices/pdf-invoices).
 
 ## Other Configuration Tabs
 
@@ -152,14 +154,14 @@ Use these when your setup needs them:
 | Tab | Purpose |
 | --- | --- |
 | **PDF Settings** | Choose the PDF font, margins, and related document settings. Check that the font supports your language. |
-| **Tickets Settings** | Enable PDF tickets and email delivery, then customize the layout. See [PDF Tickets](/advanced-features/tickets-pdf). |
-| **Certificate Settings** | Enable certificates and configure their layout and download conditions. See [Certificates](/advanced-features/certificates). |
-| **Badge Settings** | Configure name badges, including paper size, badge dimensions, and layout. See [Name Badge](/advanced-features/name-badge). |
+| **Tickets Settings** | Enable PDF tickets and email delivery, then customize the layout. See [PDF Tickets](/features/tickets-attendance-documents/tickets-pdf). |
+| **Certificate Settings** | Enable certificates and configure their layout and download conditions. See [Certificates](/features/tickets-attendance-documents/certificates). |
+| **Badge Settings** | Configure name badges, including paper size, badge dimensions, and layout. See [Name Badge](/features/tickets-attendance-documents/name-badge). |
 | **Backend Submit Event Form** | Choose which fields and sections administrators see when editing events. Use this if a field mentioned in the guide is hidden. |
 | **Submit Event Form Fields** | Choose fields for frontend event submission. See [Frontend Management](/frontend-management). |
 | **Export Registrants Settings** | Select the fields and records to include when exporting registrations. |
-| **Common Tags** | Define reusable values, such as your company name, for emails and messages. See [Emails & Messages](/basic-setup/emails-messages). |
-| **EU Tax Rules** | Configure VAT rules when you need them. See [Tax](/basic-setup/tax-rules). |
+| **Common Tags** | Define reusable values, such as your company name, for emails and messages. See [Emails & Messages](/emails-messages/configuration). |
+| **EU Tax Rules** | Configure VAT rules when you need them. See [Tax](/payments-pricing/tax). |
 | **SEF Router Settings** | Adjust Events Booking URL and menu routing settings when needed. |
 
 ![Configuration tabs example](configuration-tabs.png)

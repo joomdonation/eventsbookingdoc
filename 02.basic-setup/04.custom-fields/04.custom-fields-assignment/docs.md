@@ -1,9 +1,9 @@
 ---
 title: 'Custom Fields Assignment'
-taxonomy:
-    category:
-        - docs
+
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use these examples after choosing the site's [Field Assignment Options](/basic-setup/custom-fields/field-assignment-options). They control **which events** use a field; **Display In** separately controls who answers it.

@@ -1,8 +1,7 @@
 ---
 title: 'Add New Custom Field'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Create a registration custom field when the existing core fields do not collect the information you need. For example, add **Dietary Requirements** for each attendee or **Purchase Order Number** for the person paying.

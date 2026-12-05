@@ -1,6 +1,8 @@
 ---
 title: 'Registration Form'
 media_order: 'individual_registration_form.png,group_registration_number_members.png,group_registration_members_information.png,group_registration_billing_information.png'
+taxonomy:
+    category: [docs]
 ---
 
 The **Registration Form** page lets visitors enter their details and pay if required to register for an event. There are two types of registration form.
@@ -45,7 +47,7 @@ The event's **Registration Type** must allow the kind of registration you link t
 - Guests who don't have the required access level are asked to log in.
 - Visitors enter the event password first, if the event has one.
 - If registration hasn't started, has closed, or the event is full without a waiting list, the visitor sees a message and returns to the event page.
-- If the event is full and its [waiting list](/basic-setup/waiting-list) is enabled, the visitor can join the waiting list.
+- If the event is full and its [waiting list](/features/registration-options/waiting-list) is enabled, the visitor can join the waiting list.
 
 If your site uses the shopping cart, the registration buttons add events to the cart, and visitors complete them together at checkout.
 

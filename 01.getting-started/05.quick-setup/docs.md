@@ -2,6 +2,8 @@
 title: 'Quick Setup'
 media_order: 'add_new_category.png,add_new_event.png,configure_payment_plugin.png,add_menu_item.png,upcoming_events.png,individual_registration_form.png,group_registration.png,menu-item-type.png,event-registration-buttons.png'
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this walkthrough to create one event, display it on your site, and complete a test registration. It assumes Events Booking is installed and you have reviewed the [essential configuration](/getting-started/configuration).
@@ -92,7 +94,7 @@ Example forms: [individual registration](individual_registration_form.png) and [
 
 ## Before Accepting Real Registrations
 
-Confirm that the event details, price, registration fields, terms or privacy checkboxes, and email messages are correct. If you enabled PDF invoices or tickets, check their contents and delivery too.
+Confirm that the event details, price, registration fields, terms or privacy checkboxes, and [email messages](/emails-messages/configuration) are correct. If you enabled PDF invoices or tickets, check their contents and delivery too.
 
 For a paid event, verify the payment process from start to finish, including the final registration status. A return to the website alone is not enough to confirm that payment notifications are working.
 

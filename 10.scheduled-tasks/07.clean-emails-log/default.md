@@ -2,6 +2,8 @@
 title: 'Clean Emails Log'
 published: true
 media_order: task-eventsbooking-clean-email-logs.png
+taxonomy:
+    category: [docs]
 ---
 
 If **Log Emails** is set to **Yes**, Events Booking stores each outgoing email in the database. You can view these messages under Tools -> Emails Log. This task frees up space by deleting log entries older than the configured number of days. The default is 30 days.

@@ -2,6 +2,8 @@
 title: 'Delete Old QRCODEs'
 published: true
 media_order: task-eventsbooking-delete-qrcodes.png
+taxonomy:
+    category: [docs]
 ---
 
 Events Booking stores generated QR codes on the server as PNG or JPEG files. This task deletes QR code files that are more than one day old to free up storage space.

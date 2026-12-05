@@ -2,6 +2,8 @@
 title: 'Delete Past Events Index'
 published: true
 media_order: delete-past-events-index.png
+taxonomy:
+    category: [docs]
 ---
 
 Use **Events Booking - Delete Past Events Index** to remove past events from Joomla Smart Search results. The task removes index entries for events that are more than 24 hours old each time it runs.

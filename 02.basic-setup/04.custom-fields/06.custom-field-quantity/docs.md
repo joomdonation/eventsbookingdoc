@@ -1,8 +1,7 @@
 ---
 title: 'Custom Field Quantity'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Use **Quantity Field** to limit how many saved registrations for an event can select an option in a **Radio**, **Checkboxes**, or single-select **List** field. For example, limit the number of attendees choosing each workshop session. If registrants may choose several options, use **Checkboxes**: selections in a multiple-select List are not counted correctly against the limits.

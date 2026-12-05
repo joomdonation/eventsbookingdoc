@@ -1,9 +1,9 @@
 ---
 title: 'Installation & Upgrade'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'dashboard.png,update_notification.png,uninstall.png,plug_cb_ebregistrationhistory.zip'
+taxonomy:
+    category: [docs]
 ---
 
 ## Before You Start

@@ -1,6 +1,8 @@
 ---
 title: 'Full Calendar'
 media_order: full_calendar.png
+taxonomy:
+    category: [docs]
 ---
 
 Full Calendar displays events using FullCalendar (https://fullcalendar.io). Visitors can switch between year, month, week, and day views and move through dates without reloading the page.
@@ -79,4 +81,4 @@ While **Title Format Week** or **List Day Side Format** keeps its default value,
 
 In **Events Booking -> Configuration**, **Calendar Start Date** sets the first day of the week, **Show Event Time** controls whether times are shown, and **Display Event Using Tooltip** shows event information when visitors point at an event. Events use the colors set on their main category.
 
-If an event is missing, check the menu filters, **Hide Past Events**, and that the event and its category are published and visible to the visitor. To place the calendar in a module position, see [Easy View Module](/advanced-features/easy-view-module).
+If an event is missing, check the menu filters, **Hide Past Events**, and that the event and its category are published and visible to the visitor. To place the calendar in a module position, see [Easy View Module](/frontend-items/modules/easy-view-module).

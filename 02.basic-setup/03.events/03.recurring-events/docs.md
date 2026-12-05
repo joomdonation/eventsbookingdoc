@@ -2,8 +2,7 @@
 title: 'Recurring Events'
 media_order: 'monthly-recurring-by-days-in-week.png,update-children-events.png,daily-recurring-event.png,weekly-recurring-event.png,monthly-recurring-by-days-in-month.png'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Use recurring events for separate bookable occurrences of the same event, such as a workshop offered every Monday. Events Booking creates a parent event and child events for the other dates. Each occurrence has its own capacity and registrants; registering for one date does not register someone for the whole series.

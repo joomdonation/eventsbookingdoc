@@ -1,6 +1,8 @@
 ---
 title: Calendar
 media_order: 'calendar.png,calendar_parameters.png'
+taxonomy:
+    category: [docs]
 ---
 
 The Calendar page displays your events on a calendar. It is a simple alternative to [Full Calendar](/frontend-items/full-calendar), with monthly, weekly, and daily layouts.

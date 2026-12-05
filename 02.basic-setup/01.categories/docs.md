@@ -1,12 +1,12 @@
 ---
 title: Categories
 media_order: 'categories.png,new_category.png'
-taxonomy:
-    category:
-        - docs
+
 process:
     markdown: true
     twig: true
+taxonomy:
+    category: [docs]
 ---
 
 Categories group events so visitors can browse related events, for example **Conferences**, **Workshops**, and **Training Courses**. They can be nested to any depth. A category can also provide default payment, notification, tax, and message settings for its events.
@@ -52,7 +52,7 @@ Click **New** to create a category, or click a category's name to edit it.
 | Image ALT Text | Alternative text for the category image. |
 | Custom Detail URL | Replaces the link to the category page in category lists and the calendar legend. Leave blank unless the category page is built elsewhere, such as with a page builder. |
 | Description | The category description, shown where the frontend layout displays it. |
-| Tax Rate | Tax percentage for the category's events, such as **10** for 10%. Shown only when **Activate Simple Tax** is set to **Yes** in Configuration. An event uses its own rate when it is greater than 0. When both are empty, no tax is charged. See [Tax](/basic-setup/tax-rules). |
+| Tax Rate | Tax percentage for the category's events, such as **10** for 10%. Shown only when **Activate Simple Tax** is set to **Yes** in Configuration. An event uses its own rate when it is greater than 0. When both are empty, no tax is charged. See [Tax](/payments-pricing/tax). |
 | Payment Methods | Payment methods offered for the category's events when the event selects none. **All Payment Methods** (the default) offers every published payment method. |
 | PayPal Email | PayPal account that receives payments for the category's events when the event has no PayPal email. When both are empty, the **PayPal** payment plugin's account is used. |
 | Notification Emails | Comma-separated addresses that receive registration notifications for the category's events when the event has none. When both are empty, the global **Notification Emails** setting is used. |
@@ -60,7 +60,7 @@ Click **New** to create a category, or click a category's name to edit it.
 | Background Color | Background color of the category's events on the calendar and in the calendar legend. |
 | Access Level | Who can open the category page and see the category in lists and filters. It does not restrict the category's events; see [Visibility, Unpublishing, and Deletion](#visibility-unpublishing-and-deletion). |
 | Submit Event Access Level | Who can choose this category when submitting events from the frontend. Users also need permission to submit events. |
-| Language | Category lists show the category only to visitors browsing in this language, or in every language when set to **All**. Shown only on multilingual sites. To show one category in several languages, keep **All** and translate it on the **Translation** tab; see [Multilingual](/advanced-features/multilingual). |
+| Language | Category lists show the category only to visitors browsing in this language, or in every language when set to **All**. Shown only on multilingual sites. To show one category in several languages, keep **All** and translate it on the **Translation** tab; see [Multilingual](/features/language-wording/multilingual). |
 | Published | Only published categories can be selected for events or opened on the frontend. |
 
 ### Metadata
@@ -75,7 +75,7 @@ Click **New** to create a category, or click a category's name to edit it.
 
 ### Messages
 
-Each message overrides its global version in **Events Booking -> Setup -> Emails & Messages** for the category's events, following [Category Defaults and Precedence](#category-defaults-and-precedence). Leave a field empty to use the global message. Each field supports the same tags as its global version; see [Emails & Messages](/basic-setup/emails-messages).
+Each message overrides its global version in **Events Booking -> Setup -> Emails & Messages** for the category's events, following [Category Defaults and Precedence](#category-defaults-and-precedence). Leave a field empty to use the global message. Each field supports the same tags as its global version; see [Emails & Messages](/emails-messages/configuration).
 
 | Field | Description |
 | ------ | ----------- |
@@ -89,7 +89,7 @@ Each message overrides its global version in **Events Booking -> Setup -> Emails
 | Thank You Message | Shown after registration is completed. |
 | Thank You Message (Offline) | Shown after registration with an offline payment method. |
 | Registration Approved Email Body | Email sent when a registration is approved. |
-| First, Second, and Third Reminder Email Subject and Body | Content of the reminder emails. Editing them does not enable or schedule reminders; see [Setup Reminder](/basic-setup/auto-reminder). Fourth to sixth reminder fields appear after they are added with the [Tools](/tools) page. |
+| First, Second, and Third Reminder Email Subject and Body | Content of the reminder emails. Editing them does not enable or schedule reminders; see [Setup Reminder](/emails-messages/email-reminders). Fourth to sixth reminder fields appear after they are added with the [Tools](/tools) page. |
 
 ## Display Behavior
 

@@ -1,9 +1,9 @@
 ---
 title: 'Basic Concept'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'events.png,events_filter.png'
+taxonomy:
+    category: [docs]
 ---
 
 An event describes what is happening, when and where it takes place, and how visitors can register. Each event has its own price, capacity, registration settings, and registrants. You can also publish events simply to display them on your calendar.

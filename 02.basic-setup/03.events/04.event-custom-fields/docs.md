@@ -1,9 +1,9 @@
 ---
 title: 'Event Custom Fields'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'event-custom-fields.png,event-extra-information.png'
+taxonomy:
+    category: [docs]
 ---
 
 Event custom fields store extra information about an event, such as its speaker, duration, or equipment requirements. Administrators enter these values when editing the event, and Events Booking can display them with the event information or insert them into messages and documents.

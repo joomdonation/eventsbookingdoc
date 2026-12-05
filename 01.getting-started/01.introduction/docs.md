@@ -1,8 +1,7 @@
 ---
 title: Introduction
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 **Events Booking** is an event calendar and registration extension for Joomla. Use it to publish events, collect attendee information, manage registrations, and accept payments. It also supports PDF tickets, QR code check-in, certificates, and name badges. You can display events without accepting registrations.
@@ -42,20 +41,28 @@ Start with a simple event, then follow the linked guides to configure the featur
 | --- | --- |
 | Event schedules | Create [recurring events](/basic-setup/events/recurring-events), such as a workshop offered every Monday, with separate bookings for each occurrence. |
 | Registration forms | Collect attendee information with [custom fields](/basic-setup/custom-fields). Use [custom fee fields](/basic-setup/custom-fields/custom-fee-fields) to charge for options, such as a $15 lunch or a $30 workshop. |
-| Ticket types | Offer Standard, VIP, or Student tickets with different prices and availability using the [Ticket Types plugin](/plugins/ticket-types). |
-| Pricing and payments | Configure [payment methods](/basic-setup/payment-plugins), [coupons](/basic-setup/coupons), [tax](/basic-setup/tax-rules), and [deposit payments](/basic-setup/deposit-payment). |
-| PDF invoices | Design [invoices](/basic-setup/invoice-integration) with your business details and choose when to generate and email them. |
-| Emails and reminders | Customize [emails and messages](/basic-setup/emails-messages), send [email reminders](/basic-setup/auto-reminder), or configure [SMS reminders](/basic-setup/sms-reminder) through an SMS gateway. |
-| Waiting lists and cancellations | Offer a [waiting list](/basic-setup/waiting-list) when an event is full and allow [self-service cancellation](/basic-setup/enable-cancel-registration) before a deadline. |
-| PDF tickets and check-in | Design and email [PDF tickets](/advanced-features/tickets-pdf), then record attendance using [QR code check-in](/advanced-features/check-in-registrants) with a phone, tablet, or handheld scanner. |
-| Certificates | Design [PDF certificates](/advanced-features/certificates) for attendance or course completion. Let eligible registrants download them, or send them from Registrants Management. |
-| Name badges | Design and print [name badges](/advanced-features/name-badge) using attendee names, organizations, and other registration details. |
+| Ticket types | Offer Standard, VIP, or Student tickets with different prices and availability using the [Ticket Types plugin](/features/registration-options/ticket-types). |
+| Pricing and payments | Configure [payment methods](/basic-setup/payment-plugins), [coupons](/payments-pricing/discounts/coupons), [tax](/payments-pricing/tax), and [deposit payments](/payments-pricing/deposit-payment). |
+| PDF invoices | Design [invoices](/payments-pricing/invoices/pdf-invoices) with your business details and choose when to generate and email them. |
+| Emails and reminders | Customize [emails and messages](/emails-messages/configuration), send [email reminders](/emails-messages/email-reminders), or configure [SMS reminders](/emails-messages/sms-reminders) through an SMS gateway. |
+| Waiting lists and cancellations | Offer a [waiting list](/features/registration-options/waiting-list) when an event is full and allow [self-service cancellation](/features/registration-options/customer-cancellation) before a deadline. |
+| PDF tickets and check-in | Design and email [PDF tickets](/features/tickets-attendance-documents/tickets-pdf), then record attendance using [QR code check-in](/features/tickets-attendance-documents/check-in-registrants) with a phone, tablet, or handheld scanner. |
+| Certificates | Design [PDF certificates](/features/tickets-attendance-documents/certificates) for attendance or course completion. Let eligible registrants download them, or send them from Registrants Management. |
+| Name badges | Design and print [name badges](/features/tickets-attendance-documents/name-badge) using attendee names, organizations, and other registration details. |
 | Registrant management | Manage registration and payment status, import or export attendee data, and email registrants from [Registrants Management](/registrants-management). |
 | Frontend management | Allow authorized users to submit and manage events, manage locations, or manage registrants through [frontend pages](/frontend-management). |
-| Event display | Choose [event lists and calendars](/frontend-items), display events using [modules](/modules), and translate content for a [multilingual site](/advanced-features/multilingual). |
+| Event display | Choose [event lists and calendars](/frontend-items), display events using [modules](/modules), and translate content for a [multilingual site](/features/language-wording/multilingual). |
 
-[Plugins](/plugins) add event content such as speakers, agendas, and sponsors, as well as registration rules and integrations. [Scheduled tasks](/scheduled-tasks) automate reminders and maintenance. Some integrations are available as [paid add-ons](/paid-add-ons).
+[Plugins](/features/plugin-add-on-index) add event content such as speakers, agendas, and sponsors, as well as registration rules and integrations. [Scheduled tasks](/scheduled-tasks) automate reminders and maintenance. Some integrations are available as [paid add-ons](/features/plugin-add-on-index).
 
 Some features require enabling an option or a plugin. Integrations may require a separate service account or another Joomla extension; paid add-ons require a separate purchase. Check the relevant feature page for prerequisites and setup instructions.
 
 For a product overview, visit the [Events Booking product page](https://joomdonation.com/joomla-extensions/events-booking-joomla-events-registration.html). To begin setting up your site, check the [Requirements](/getting-started/requirements).
+
+## Find Your Next Guide
+
+- [Core Setup](/basic-setup) — event records and registration forms.
+- [Displaying Events](/frontend-items) — calendars, menu pages, modules, and article embedding.
+- [Payments & Pricing](/payments-pricing) — payment methods, tax, discounts, deposits, and invoices.
+- [Features](/features) — booking options, tickets, attendance, event content, accounts, privacy, and languages.
+- [Emails & Messages](/emails-messages) — messages, reminders, notifications, and supported tags.

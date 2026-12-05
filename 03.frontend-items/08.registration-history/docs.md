@@ -1,9 +1,9 @@
 ---
 title: 'Registration History'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'registration-history.png,registration_history_parameters.png'
+taxonomy:
+    category: [docs]
 ---
 
 If registrants have accounts on your site, create an Events Booking menu item of type **Registration History**. Once they log in, registrants can open it to view their event registrations, make outstanding payments, and download documents such as invoices. Guests are asked to log in first.
@@ -34,10 +34,10 @@ Whether group billing and group member records appear follows the **Include Grou
 Registrants can search the list, filter it by event, sort it by its columns, and click their name to view a registration. Depending on the registration and your settings, they also see:
 
 - **Make Payment**, to pay a pending offline payment registration or a remaining balance online, or to pay for a waiting list registration when places are available and payment for waiting list registrations is enabled.
-- **Cancel Registration**, if [cancellation](/basic-setup/enable-cancel-registration) is enabled for the event and still allowed.
+- **Cancel Registration**, if [cancellation](/features/registration-options/customer-cancellation) is enabled for the event and still allowed.
 - **Invoice** downloads, if invoices are enabled and one has been generated.
-- **Ticket** downloads for paid registrations with a [ticket](/advanced-features/tickets-pdf).
-- **Certificate** downloads for paid registrations after the event has ended, if [certificates](/advanced-features/certificates) are enabled. You can require that the registrant was checked in.
+- **Ticket** downloads for paid registrations with a [ticket](/features/tickets-attendance-documents/tickets-pdf).
+- **Certificate** downloads for paid registrations after the event has ended, if [certificates](/features/tickets-attendance-documents/certificates) are enabled. You can require that the registrant was checked in.
 
 ## Customize Registration History
 

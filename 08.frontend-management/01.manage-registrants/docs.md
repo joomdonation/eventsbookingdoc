@@ -2,8 +2,7 @@
 title: 'Manage Registrants'
 media_order: 'registrants-management-permissions.png,registrants-management-settings.png,frontend-registrants-management.png'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 ## Manage Registrants
@@ -48,7 +47,7 @@ The menu item has these settings:
 ## Limit Users to Their Own Events
 If users submit their own events, you can restrict them to managing registrants for those events. Go to **Events Booking -> Configuration**, open the **General** tab, and set **Only Show Registrants Of Events Owner** to **Yes**. Set it to **No** to let users manage registrants for all events.
 
-Users with the **Configure ACL & Options** permission in Events Booking still see all registrants on this screen. To let other users help with particular events, use the [Additional Event Managers](/plugins/additional-event-managers) plugin.
+Users with the **Configure ACL & Options** permission in Events Booking still see all registrants on this screen. To let other users help with particular events, use the [Additional Event Managers](/frontend-management/additional-event-managers) plugin.
 
 ## Customization Options
 - Go to **Events Booking -> Configuration**, open the **Themes** tab, and find the **Registrants Management** section. There you can:

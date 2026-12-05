@@ -1,9 +1,9 @@
 ---
 title: 'Add New Event'
-taxonomy:
-    category:
-        - docs
+
 media_order: 'basic_information.png,group-registration-rates.png,misc.png,discount-settings.png,event-metadata.png,event-options.png,event-advanced-settings.png,event-messages.png'
+taxonomy:
+    category: [docs]
 ---
 
 Create an event to publish its details and, when needed, accept registrations. You do not need to configure every field for a typical event. Start with its category, dates, price, capacity, and registration access, then add discounts and event-specific overrides as needed.
@@ -61,14 +61,14 @@ The **Basic Information** tab contains the event details, group rates, recurrenc
 | **Price Text** | Optional text displayed instead of the numeric price, such as **From 100**. This changes the price description, not the amount charged. |
 | **Event Capacity** | Maximum number of places, including group attendees. **0** means unlimited capacity. See the capacity explanation below. |
 | **Private Booking Count** | Number of places booked outside Events Booking. For example, enter **3** to reserve three of the 20 places for telephone bookings. This reduces availability without creating registrant records. |
-| **Tax Rate** | Simple tax percentage, available when **Activate Simple Tax** is enabled. If the event's rate is not greater than **0**, the main category's rate is used when available. Leaving it empty does not necessarily make the event tax-free. See [Tax](/basic-setup/tax-rules). |
+| **Tax Rate** | Simple tax percentage, available when **Activate Simple Tax** is enabled. If the event's rate is not greater than **0**, the main category's rate is used when available. Leaving it empty does not necessarily make the event tax-free. See [Tax](/payments-pricing/tax). |
 | **Registration Type** | **Both Individual and Group Registration**, **Only Individual Registration**, **Only Group Registration**, or **Disable Registration**. Individual/group choices apply to that workflow; **Disable Registration** also stops cart registration. |
 | **Custom Registration Handle URL** | Send visitors to an external registration page when they click Register. Leave empty for registration through Events Booking. Test the destination before publishing. |
 | **Attachment** | Upload a file or select an available attachment to send with registration emails. To also display downloads on the frontend, enable **Show Attachment In Frontend** on the **Themes** tab in Configuration. An enabled attachments plugin can provide its own interface. |
 | **Short Description** | Summary for event lists, such as category and upcoming events pages. |
 | **Description** | Full details for the event page. If empty, Events Booking uses the short description. |
 
-The **Basic Information** tab can also show reminder fields, such as **Send First Reminder**. See [Setup Reminder](/basic-setup/auto-reminder) before using them.
+The **Basic Information** tab can also show reminder fields, such as **Send First Reminder**. See [Setup Reminder](/emails-messages/email-reminders) before using them.
 
 ![Basic Information](basic_information.png)
 
@@ -76,7 +76,7 @@ The **Basic Information** tab can also show reminder fields, such as **Send Firs
 
 Capacity counts people, rather than the number of bookings. A group of four uses four places. Paid registrations and Pending registrations using offline payment methods count toward the limit, together with **Private Booking Count**. Recent Pending online payments can also hold places according to **Count Awaiting Payment Registration Time (Minutes)** in Configuration.
 
-For example, a capacity of **20**, three private bookings, and a confirmed group of four leave **13** places, before any other counted registrations or temporary payment holds. If you need a queue after the event fills, configure the [Waiting List](/basic-setup/waiting-list).
+For example, a capacity of **20**, three private bookings, and a confirmed group of four leave **13** places, before any other counted registrations or temporary payment holds. If you need a queue after the event fills, configure the [Waiting List](/features/registration-options/waiting-list).
 
 ## Group Registration Rates
 
@@ -110,12 +110,12 @@ Test the group sizes immediately below and at a rate boundary to confirm the int
 | **Min Number Of Registrants For Group Registration** | Minimum group size; the fallback is **2**. |
 | **Max Number Of Registrants For Group Registration** | Maximum group size. Leave empty for no separate group-size limit; event capacity still applies. |
 | **Free Events Registration Status** | **Paid** accepts free registrations immediately; **Pending** requires approval. Available with individual/group registration. |
-| **Enable Cancel Registration** | Allow registrants to cancel their bookings. Set **Cancel Before Date** to the deadline; if you leave it empty, the event start date and time are used. See [Enable Cancel Registration](/basic-setup/enable-cancel-registration). |
+| **Enable Cancel Registration** | Allow registrants to cancel their bookings. Set **Cancel Before Date** to the deadline; if you leave it empty, the event start date and time are used. See [Enable Cancel Registration](/features/registration-options/customer-cancellation). |
 | **Publish Up** / **Publish Down** | Optional dates and times controlling the event's publication window. These are separate from registration opening and closing dates. |
 
 ![Misc settings](misc.png)
 
-Deposit settings appear when the deposit feature is enabled. See [Deposit Payment](/basic-setup/deposit-payment) before choosing a deposit amount and deadline.
+Deposit settings appear when the deposit feature is enabled. See [Deposit Payment](/payments-pricing/deposit-payment) before choosing a deposit amount and deadline.
 
 ## Discount Settings
 
@@ -148,9 +148,9 @@ Use **Options** for event-specific registration choices. Where a selector offers
 | --- | --- |
 | **Enable Invoice** | Keep **Yes** unless this event should not have invoices. Shown when the invoice feature is activated and the shopping cart is off. |
 | **User Registration Integration** | Let visitors enter a username and password on the registration form to create a site account. Shown when the shopping cart is off. |
-| **Enable Coupon** | Follow the global setting, allow coupons for individual registration, group registration, or both, or disable them. See [Coupons](/basic-setup/coupons). |
+| **Enable Coupon** | Follow the global setting, allow coupons for individual registration, group registration, or both, or disable them. See [Coupons](/payments-pricing/discounts/coupons). |
 | **Deposit Amount Apply For** | Apply the deposit to **Each Member** or **Each Registration**. Shown when the deposit feature is activated and the shopping cart is off. |
-| **Enable Waiting List** | Override the global waiting list setting. See [Waiting List](/basic-setup/waiting-list). |
+| **Enable Waiting List** | Override the global waiting list setting. See [Waiting List](/features/registration-options/waiting-list). |
 | **Collect Members Information In Group Registration** | Choose whether group bookings collect details for each member. With the shopping cart on, use the cart setting described in [Basic Concept](/basic-setup/events/basic-concept). |
 | **Prevent Duplicate Registration** | Override the global duplicate registration setting. |
 | **Send Notification Emails** | Follow the global setting, enable notifications, send them only to the administrator or only to registrants, or disable them. |

@@ -2,6 +2,8 @@
 title: 'Submit Location'
 media_order: 'submit-location.png,frontend-location-permission.png'
 visible: true
+taxonomy:
+    category: [docs]
 ---
 
 You can create a menu item that opens a form for submitting a location directly from the frontend. This is useful when users need to create a location without opening their list of locations first.

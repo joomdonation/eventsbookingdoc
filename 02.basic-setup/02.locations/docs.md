@@ -1,9 +1,9 @@
 ---
 title: Locations
-taxonomy:
-    category:
-        - docs
+
 media_order: 'locations.png,new_location.png'
+taxonomy:
+    category: [docs]
 ---
 
 Locations are the venues where your events take place, such as conference centers, training rooms, or sports facilities. Adding venue details helps visitors see where an event will be held and find it on a map before registering or attending.
@@ -86,7 +86,7 @@ You can also enter **Coordinates** manually if you already know the venue's lati
 
 On multilingual sites, the form includes **General** and **Translation** tabs when additional languages are configured in Events Booking. Use the **Translation** tab to translate the location's **Name**, **Alias**, and **Description** for each additional language.
 
-See [Multilingual](/advanced-features/multilingual) for the full setup instructions.
+See [Multilingual](/features/language-wording/multilingual) for the full setup instructions.
 
 ## Assign a Location to an Event
 

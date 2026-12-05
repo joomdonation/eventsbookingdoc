@@ -2,8 +2,7 @@
 title: 'Display Registrants List'
 media_order: 'registrants-list.png,view-registrants-list-permission.png'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 You can display who has registered for an event on the frontend, for example the attendees of a members' meeting.
@@ -40,7 +39,7 @@ Create an Events Booking menu item of type **Registrants List** and choose the *
 
 ### At the Bottom of the Event Details Page
 
-Enable the [Events Booking - Registrant List plugin](/plugins/registrants-list).
+Enable the [Events Booking - Registrant List plugin](/frontend-items/attendee-lists/registrants-list).
 
 Apart from a menu item with a **Registration Status** selected, these lists contain paid and pending offline payment registrations.
 

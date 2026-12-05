@@ -2,6 +2,8 @@
 title: 'Email Registrants List'
 media_order: task-eventsbooking-email-registrants-list.png
 published: true
+taxonomy:
+    category: [docs]
 ---
 
 Use this task to export an event’s registrants to Excel and email the file to administrators a set number of days or hours before the event starts.

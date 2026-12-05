@@ -1,8 +1,7 @@
 ---
 title: 'Develop Events Booking plugin'
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 You can write plugins to extend **Events Booking**. The bundled plugins are in **plugins/eventbooking** on your site.

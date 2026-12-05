@@ -1,8 +1,7 @@
 ---
 title: Requirements
 taxonomy:
-    category:
-        - docs
+    category: [docs]
 ---
 
 Check the following requirements before installing or updating Events Booking.

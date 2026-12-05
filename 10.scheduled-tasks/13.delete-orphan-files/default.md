@@ -2,6 +2,8 @@
 title: 'Delete Orphan Files'
 published: true
 media_order: delete_orphan_files.png
+taxonomy:
+    category: [docs]
 ---
 
 If your registration form uses a **File** custom field, users can upload a file without completing registration. This task deletes those unused uploads to free up server space.

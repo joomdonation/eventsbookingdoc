@@ -1,5 +1,7 @@
 ---
 title: 'Code customization (override)'
+taxonomy:
+    category: [docs]
 ---
 
 Since version 2.10.2, Events Booking has supported code overrides for static methods and model, view, and controller classes. Overrides let you customize the extension while keeping your changes through updates.

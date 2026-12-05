@@ -1,5 +1,7 @@
 ---
 title: 'Getting Help'
+taxonomy:
+    category: [docs]
 ---
 
 Use the documentation for setup instructions, the forum for general questions, and a support ticket for problems that need investigation on your site.

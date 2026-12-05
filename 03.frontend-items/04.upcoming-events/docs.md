@@ -1,6 +1,8 @@
 ---
 title: 'Upcoming Events'
 media_order: 'upcoming_events_timeline_layout.png,upcoming_events_columns_layout.png,upcoming_events_default_layout.png,upcoming_events_table_layout.png,upcoming_events_menu_parameters.png'
+taxonomy:
+    category: [docs]
 ---
 
 The **Upcoming Events** page lists events which are still to come. Visitors can open an event to see its details or use the registration buttons to sign up. Choose one of the six menu item types below.
