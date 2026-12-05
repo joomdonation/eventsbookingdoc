@@ -14,16 +14,15 @@ These instructions are for the current Events Booking release on Joomla 4.2 or l
 
 ## Installation
 
-The Events Booking download bundle is named **event_booking_unzip_first.zip**. Extract it first, then locate **com_eventbooking.zip**, the installation package. The bundle also contains a **Language Packages** folder.
+After purchasing Events Booking, you receive the extension download by email. You can also download it from [My Downloads](https://joomdonation.com/my-downloads.html).
 
 ### Install the Component, Modules, and Plugins
 
-The **com_eventbooking.zip** package installs the component and its bundled modules and plugins together.
+1. Extract the outer download bundle, `event_booking_unzip_first.zip`. **Do not upload this bundle to Joomla's installer.**
+2. Locate `com_eventbooking.zip` in the extracted files. **Do not extract this ZIP file.** This is the complete installation package; the outer bundle also contains a **Language Packages** folder.
+3. Upload this `com_eventbooking.zip` through **System -> Install -> Extensions**. Joomla installs the component and its bundled modules and plugins together.
 
-1. Go to **System -> Install -> Extensions**.
-2. Upload **com_eventbooking.zip** using Joomla's extension installer. Do not upload the outer **event_booking_unzip_first.zip** bundle.
-3. Wait for the installation to complete and check for any error messages.
-4. Open **Components -> Events Booking**.
+After installation, open **Components -> Events Booking**.
 
 ![Events Booking dashboard](dashboard.png)
 
@@ -35,34 +34,34 @@ The CB Registration History plugin displays registration history within **Commun
 
 If your site uses Community Builder and you want this integration, install [plug_cb_ebregistrationhistory.zip](plug_cb_ebregistrationhistory.zip) through **Components -> Community Builder -> Plugins management**, using Community Builder's plugin installer.
 
+## Update Events Booking
+
+You can update through Joomla after configuring a Download ID, or install the downloaded package manually. Back up your site before updating.
+
 <a id="check-for-new-version"></a>
+<a id="check-for-updates"></a>
+<a id="update"></a>
 
-## Check for Updates
+### Update Through Joomla
 
-Use Joomla's extension update page at **System -> Update -> Extensions** to check for available Events Booking updates. The Events Booking dashboard can also display an update notification.
+Configure your **Download ID** once to install Events Booking updates directly from the Joomla administrator area.
+
+1. Get your **Download ID** from [Download IDs](https://joomdonation.com/download-ids.html) on our website.
+2. Enter it in **Events Booking -> Configuration -> Download ID** and save.
+
+Generate a unique Download ID for each website. You can use that site's Download ID for all our extensions installed on it. Access to downloads depends on your account's download entitlement.
+
+When a new version is available, the Events Booking dashboard displays an update notice. Click **Update Now!** to open Joomla's extension updates page, select Events Booking, and install the update. You do not need to download the package manually. After updating, check for errors and test event display and registration on your site.
 
 ![Update notification example](update_notification.png)
 
 The screenshot is an example; the version number and appearance may differ from your installation.
 
-<a id="update"></a>
-
-### Update Through Joomla
-
-1. Get your **Download ID** from [Download IDs](https://joomdonation.com/download-ids.html) on our website.
-2. Enter it in **Events Booking -> Configuration -> Download ID** and save.
-3. Check for updates under **System -> Update -> Extensions**, select Events Booking when an update is available, and install it.
-4. Check for errors, then test event display and registration on your site.
-
-Generate a unique Download ID for each website. You can use that site's Download ID for all our products installed on it. Access to downloads depends on your account's download entitlement.
-
-Use the **extension updater**, rather than the Joomla core update component, to update Events Booking.
-
 ### Update Manually
 
-Download Events Booking from [My Downloads](https://joomdonation.com/my-downloads.html), extract the bundle, and install **com_eventbooking.zip** over the existing installation using the same installer as for a new installation. **Do not uninstall Events Booking before updating it.**
+Download Events Booking from [My Downloads](https://joomdonation.com/my-downloads.html), extract the bundle, and install `com_eventbooking.zip` over the existing installation. **Do not uninstall Events Booking before updating it.**
 
-For a very old installation, contact support before updating. An intermediate Events Booking version may be needed.
+Updates from Events Booking versions earlier than **3.7.0** require an intermediate update to **3.17.6** first. Contact support for that package and the appropriate update sequence, especially if the site still runs Joomla 3.
 
 ## Uninstall
 
@@ -101,13 +100,9 @@ Copy any existing generated documents you want to retain. A database export does
 
 ### Complete and Check the Move
 
-1. After transferring the database and files, install the current compatible Events Booking package on the destination. This updates its database schema and extension files. If that version is already installed, reinstall the package so bundled files copied from the old site are updated too.
-2. Review configuration, payment credentials, and payment notification or webhook URLs for the new site.
-3. Create or review the Joomla menu items and module assignments used to display Events Booking. These are not transferred with the Events Booking database tables alone.
-4. Check event lists and details, including images. Test attachment downloads and access to existing invoices, tickets, and certificates where applicable.
-5. Complete a test registration and check payment status, email delivery, and any PDF attachments before accepting real registrations.
+After transferring the database and files, install the current compatible Events Booking package on the destination. This updates its database schema and extension files. If that version is already installed, reinstall the package so bundled files copied from the old site are updated too.
 
-Registration records can reference Joomla users and other site data. If the destination was built separately, those references may not match its user IDs or other records. Contact support if you are unsure how to preserve these relationships.
+If you need help completing the move, [submit a support ticket](https://joomdonation.com/support-tickets.html) in the **Events Booking** category.
 
 <a id="upgrade-to-joomla-4joomla-5"></a>
 

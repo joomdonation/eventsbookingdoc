@@ -1,0 +1,39 @@
+/* Distinguish documentation sections from their subsections. */
+#body-inner h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #dfe4e8;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: normal;
+}
+
+#body-inner h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+}
+
+#body-inner h4 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: normal;
+}
+
+#body-inner h2 + h3 {
+    margin-top: 1rem;
+}
+
+#body-inner h2,
+#body-inner h3,
+#body-inner h4 {
+    scroll-margin-top: 1.5rem;
+}

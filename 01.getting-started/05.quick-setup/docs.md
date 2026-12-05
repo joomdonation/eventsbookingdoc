@@ -12,13 +12,7 @@ The example uses the individual and group registration workflow, with **Activate
 
 ## 1. Create a Category
 
-Go to **Events Booking -> Setup -> Categories** and create a category such as **Workshops**.
-
-- Enter its **Name**. You can leave **Alias** blank to generate it automatically.
-- Set **Access Level** to **Public** and **Published** to **Yes** for this example.
-- Add a description and image if needed, then save.
-
-Leave the other settings at their defaults. See [Categories](/basic-setup/categories) when you need subcategories or shared settings.
+Create a published **Workshops** category at **Events Booking -> Setup -> Categories**, with **Access Level** set to **Public**. You can use an existing category instead. Leave the other settings at their defaults; see [Categories](/basic-setup/categories) for subcategories and shared settings.
 
 ![Add a category](add_new_category.png)
 
@@ -34,13 +28,13 @@ Go to **Events Booking -> Events -> Events** and create an event. Use the follow
 | **Event End Date** | Enter the end date and time if needed. |
 | **Price** | **0** for a free event, or the amount per person for a paid event. |
 | **Event Capacity** | **20** places for this example. A value of **0** means unlimited capacity. |
-| **Registration Type** | Allow individual registration for the first test. Allow group registration too if you need it. |
+| **Registration Type** | **Only Individual Registration** for the first test, or **Both Individual and Group Registration** if you also need group bookings. |
 | **Access** and **Registration Access** | **Public**, so visitors can view and register for the event. |
 | **Published** | Publish the event so it is available on the frontend. |
 | **Short Description** | A brief summary for event lists. |
 | **Description** | Details visitors should read before registering. |
 
-Add an image and location if needed. For the first test, leave **Registration Start Date** blank so registration can open immediately, and leave **Cut Off Date** blank or set it to a future date. If you need approval before accepting free registrations, set **Free Events Registration Status** to **Pending**; otherwise, use **Paid**. Save the event.
+Add an image and location if needed. Leave **Registration Start Date** blank so registration can open immediately, and leave **Cut Off Date** blank or set it to a future date. Set **Free Events Registration Status** to **Paid** for the free test event. Use **Pending** when you need to approve free registrations manually.
 
 ![Add an event](add_new_event.png)
 
@@ -48,16 +42,16 @@ See [Add New Event](/basic-setup/events/add-new-event) for the full field refere
 
 Before testing, review [Custom Fields](/basic-setup/custom-fields) to make sure the registration form collects the information you need. If you allow group bookings, decide whether to collect details for each member or only the person making the booking, using **Collect Members Information In Group Registration**.
 
-To charge for optional extras, add [custom fee fields](/basic-setup/custom-fields/custom-fee-fields). For example, an optional lunch costing 15 should add 15 to the registration amount before any applicable tax or other adjustments.
+To charge for optional extras, add [custom fee fields](/basic-setup/custom-fields/custom-fee-fields). A zero event price can still result in a payment when paid options are selected.
 
 ## 3. Configure Payments for a Paid Event
 
-Skip this step for a free event.
+Skip this step only if the registration total is zero, including any custom fee fields.
 
 Go to **Events Booking -> Setup -> Payment Plugins**. Configure and publish the payment methods you want to offer, and unpublish those you do not want registrants to use.
 
 - For **online payments**, follow the instructions for your chosen [payment plugin](/basic-setup/payment-plugins). Check its credentials, currency, test or live mode, and any required payment notification or webhook settings.
-- For **offline payments**, configure **os_offline** and provide instructions explaining how registrants should pay. Review its **Registration Status** setting: use **Pending** if you need to confirm receipt of payment before marking the registration **Paid**.
+- For **offline payments**, configure **Offline Payment** (`os_offline`) and provide instructions explaining how registrants should pay. Review its **Registration Status** setting: use **Pending** if you need to confirm receipt of payment before marking the registration **Paid**.
 
 ![Configure a payment plugin](configure_payment_plugin.png)
 
@@ -65,7 +59,7 @@ For an online payment test, use the provider's test mode and test credentials wh
 
 ## 4. Display the Event on Your Site
 
-Create a published Joomla menu item with **Menu Item Type** set to **Events Booking -> Upcoming Events - Timeline Layout**. Give it a title such as **Events** and publish it in a menu displayed on your site.
+Create an accessible, published menu item with **Menu Item Type** set to **Events Booking -> Upcoming Events - Timeline Layout**.
 
 For this first test, leave category and other event filters unrestricted so the new event is included. You can narrow the list later or choose another [frontend layout](/frontend-items).
 

@@ -1,15 +1,13 @@
 ---
 title: Configuration
-media_order: configuration.png
+media_order: 'configuration.png,configuration-tabs.png'
 ---
 
-Events Booking creates a default configuration during installation. You do not need to review every option before creating your first event. Start with the settings below, then enable additional features as you need them.
+Events Booking creates a default configuration during installation. Start with the template framework, currency, registration workflow, and email settings, then configure additional features as you need them.
 
-Open **Events Booking -> Configuration** and save your changes when finished. Most settings below are on the **General** tab; other tabs are identified where needed. Field help explains individual options.
+Open **Events Booking -> Configuration**. Most settings below are on the **General** tab; other tabs are identified where needed. Field help explains individual options.
 
-For a first setup, prioritize the template framework, currency, registration workflow, and email settings. Review tax, attendee information, and documents according to the events you offer. This page covers the main setup decisions rather than every configuration option.
-
-![Events Booking configuration](configuration.png)
+This page covers the main setup decisions rather than every configuration option. Review tax, attendee information, and documents according to the events you offer.
 
 ## Template Frontend Framework
 
@@ -34,14 +32,14 @@ Review the following settings in the **Date & Time Format** section.
 
 | Setting | What it controls |
 | --- | --- |
-| **Date Format** | Display of dates such as the registration date. |
+| **Date Format** | Date-only display, including registration dates and event dates without a time. |
 | **Event Date Format** | Display of event dates and times, including event start and end dates. |
-| **Event Time Format** | Display of event times in the calendar. |
+| **Event Time Format** | Time-only display, including calendar entries and the end time of a same-day event. |
 | **Date Picker Format** | The selectable date format for date pickers, including event dates and date custom fields. |
 
-For the first three settings, format characters determine how dates and times appear. For example, **d-m-Y H:i** displays **03-12-2026 14:30**, while **d-m-Y g:i a** displays **03-12-2026 2:30 pm**. See the [PHP date and time format reference](https://www.php.net/manual/en/datetime.format.php) for the supported format characters. Choose **Date Picker Format** from its available options separately.
+For the first three settings, use [PHP date and time format characters](https://www.php.net/manual/en/datetime.format.php). For example, `d-m-Y H:i` displays **03-12-2026 14:30**, while `d-m-Y g:i a` displays **03-12-2026 2:30 pm**. Choose **Date Picker Format** from its available options separately.
 
-To switch to a 24-hour clock, use **H:i** for the time portion of **Event Date Format** and for **Event Time Format**.
+To switch to a 24-hour clock, use `H:i` for the time portion of **Event Date Format** and for **Event Time Format**. The **Full Calendar** menu item has its own **Event Time Format** parameter, which uses a different format syntax; see [Full Calendar](/frontend-items/full-calendar).
 
 ## Amount, Currency, and Tax
 
@@ -65,14 +63,14 @@ Check email delivery before accepting registrations. Joomla's mail configuration
 
 | Setting | Recommended starting point |
 | --- | --- |
-| **Send Notification Emails** | Select **Enable** to send registration notifications to both administrators and registrants. Other options limit recipients or disable these notifications. |
+| **Send Notification Emails** | Select **Enable** to send registration notifications to both administrators and registrants. Other options limit recipients or disable these notifications. An event can override this setting. |
 | **From Name** | Leave blank to use the sender name from Joomla's Global Configuration, or enter the name registrants should recognize. |
 | **From Email** | Leave blank to use Joomla's configured sender address. If you enter another address, make sure your mail service permits sending from it. |
 | **Notification Emails** | Enter the administrator addresses that should receive registration notifications, separated by commas; for example, **events@example.com,accounts@example.com**. If left blank, notifications go to the sender email address used by Events Booking, unless recipients are specified for the event or its main category. |
 
 By default, the sender address is **From Email** under **System -> Global Configuration -> Server -> Mail Settings** in Joomla. If you configure a custom sender in Events Booking or for an event, that sender address is used instead. When configuring a custom sender, enter both **From Name** and a valid **From Email**.
 
-An event or its main category can override the notification recipients. Customize registration email subjects, bodies, and frontend messages under **Events Booking -> Emails & Messages**. See [Emails & Messages](/basic-setup/emails-messages).
+An event or its main category can override the notification recipients. Customize registration email subjects, bodies, and frontend messages under **Events Booking -> Setup -> Emails & Messages**. See [Emails & Messages](/basic-setup/emails-messages).
 
 For group bookings, **Send Confirmation Email To All Group Members** controls whether members also receive confirmation emails. Each member needs an email address in their registration details. **Log Emails** can help investigate delivery problems; see [Notification Email Doesn't Work](/troubleshootings/notification-email-doesnt-work).
 
@@ -92,12 +90,14 @@ For the first test, use individual registration and leave the shopping cart disa
 | --- | --- |
 | **Collect Members Information In Group Registration** | Enable it to collect details for each attendee. Disable it if you only need the booking person's details and the number of places. An event can override this setting. |
 | **Collect Members Information In Shopping Cart** | When using the cart, enable it if you need attendee details for the places being booked. Otherwise, checkout collects the booking person's information. |
-| **Show Billing Step For Free Events** | Enable it if you also need the billing information step for free group registrations. |
+| **Show Billing Step For Free Events** | Collect the booking person's billing details as well as member details for free group registrations. See the conditions below. |
 | **Default Country** | Choose the country normally selected on registration forms. |
 | **Auto Populate Registration Form Data** | Allow logged-in registrants to reuse available profile or previous registration data. |
 | **Form Layout** and **Number Fields Per Row** | Choose the registration form's presentation, then check it on desktop and mobile. |
 
-Use **Custom Fields Assignment** to choose **Both**, **Only Categories**, or **Only Events** as the available assignment methods for registration fields. Configure the fields themselves under **Events Booking -> Custom Fields**, including which fields appear for group members. [Custom fee fields](/basic-setup/custom-fields/custom-fee-fields) can also charge for options such as meals or additional workshops.
+Free group registrations can skip the billing step when member information is collected, **Show Billing Step For Free Events** is **No**, and there are no fee fields or applicable late fees. If you disable member collection, the billing step remains necessary to collect the booking person's details.
+
+Use **Custom Fields Assignment** to choose **Both**, **Only Categories**, or **Only Events** as the available assignment methods for registration fields. Configure the fields themselves under **Events Booking -> Setup -> Custom Fields**, including which fields appear for group members. [Custom fee fields](/basic-setup/custom-fields/custom-fee-fields) can also charge for options such as meals or additional workshops.
 
 ### Capacity During Online Payment
 
@@ -135,7 +135,7 @@ If you need PDF invoices, open **Invoice Settings** and enable **Activate Invoic
 
 | Setting | Purpose |
 | --- | --- |
-| **Always Generate Invoice** | Generate invoices even when no payment is required. This also takes precedence over the paid-registration-only restriction below. |
+| **Always Generate Invoice** | Include free registrations and Pending registrations. This takes precedence over the paid-registration-only restriction below, but does not enable invoices for an event where invoicing is disabled. |
 | **Generate Invoice For Paid Registration Only** | When enabled, with **Always Generate Invoice** disabled, do not generate invoices for Pending registrations. This matters for offline payments awaiting approval. |
 | **Send Invoice To Registrants** | Attach invoices to registration emails when applicable. If disabled, account holders can use a Registration History page to download available invoices. |
 | **Send Invoice To Administrator** | Send an invoice copy to the administrator. |
@@ -158,7 +158,13 @@ Use these when your setup needs them:
 | **Backend Submit Event Form** | Choose which fields and sections administrators see when editing events. Use this if a field mentioned in the guide is hidden. |
 | **Submit Event Form Fields** | Choose fields for frontend event submission. See [Frontend Management](/frontend-management). |
 | **Export Registrants Settings** | Select the fields and records to include when exporting registrations. |
+| **Common Tags** | Define reusable values, such as your company name, for emails and messages. See [Emails & Messages](/basic-setup/emails-messages). |
+| **EU Tax Rules** | Configure VAT rules when you need them. See [Tax](/basic-setup/tax-rules). |
 | **SEF Router Settings** | Adjust Events Booking URL and menu routing settings when needed. |
+
+![Configuration tabs example](configuration-tabs.png)
+
+[View the full Configuration screenshot](configuration.png). The screenshot is an example; available tabs and labels may differ in your version.
 
 Configure your **Download ID** on the **General** tab if you want to install extension updates through Joomla. See [Installation & Upgrade](/getting-started/installation#update).
 
