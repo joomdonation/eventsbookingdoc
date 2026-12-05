@@ -15,7 +15,9 @@ Choose how Events Booking gets the tax rate for a registration:
 | [Simple Tax](#simple-tax) | Enter a rate directly on each event, or share a rate across a category. | **Yes** |
 | [Tax Rules](#tax-rules) | Maintain one rate for the whole site, or choose rates by event, category, registrant country, or state. | **No** |
 
-Set **Activate Simple Tax** in **Events Booking -> Configuration**, on the **General** tab, in the **General Settings** section. This choice applies to all events, but each event can have a different rate. Setting it to **No** enables the Tax Rules method; it does not turn off tax.
+Set **Activate Simple Tax** in **Events Booking -> Configuration**, on the **General** tab, in the **General Settings** section. This choice applies to all events, but each event can have a different rate.
+
+The two methods are alternatives. With **Yes**, Events Booking uses the event or main category rate and ignores your tax rules. With **No**, the rate comes from your tax rules instead of the event and category rates. Setting **Activate Simple Tax** to **No** therefore does not turn off tax.
 
 For country- and VAT-number-based EU tax, use **Tax Rules** and follow [EU VAT Setup](#eu-vat-setup).
 
