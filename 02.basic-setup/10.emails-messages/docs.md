@@ -19,8 +19,6 @@ Events Booking stores editable messages for registration forms, completion pages
 
 Use the **Available Tags** shown beside the editor to insert supported placeholders. Keep their square brackets and spelling intact. For example, `[EVENT_TITLE]` inserts the event title and `[REGISTRATION_DETAIL]` inserts registration details where supported. See [Email Tags](/email-tags) for message-specific guidance.
 
-**Events Booking -> Tools -> Legacy Emails & Messages** opens the older interface, which groups messages on tabs. Instructions referring to those tabs can also be followed by searching for the message in the current interface.
-
 ## Who Receives Registration Emails
 
 Joomla's mail configuration must work first. Then check **Mail Settings** on the **General** tab of **Events Booking -> Configuration**. See [Configuration](/getting-started/configuration) for recommended starting values.

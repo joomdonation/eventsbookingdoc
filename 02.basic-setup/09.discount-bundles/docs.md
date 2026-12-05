@@ -12,19 +12,24 @@ You can also discount a shopping cart containing a minimum number of different e
 
 ## Create a Bundle for Specific Events
 
-1. Go to **Events Booking -> Setup -> Discount Bundles**.
-2. Click **New** and enter a descriptive **Title**, such as **Three-workshop series**.
-3. Enter **Discount Amount**. With individual/group registration, this is a fixed amount. In shopping cart mode, choose the currency symbol for a fixed amount or **%** for a percentage.
-4. In **Event**, select every event the customer must book. In shopping cart mode, leave **Number Events** empty or 0 for this type of bundle.
-5. Leave **Times** blank or 0 for unlimited use, or enter a maximum number of uses across all customers. **Times Used** shows the recorded usage.
-6. Optionally set **From Date** and **To Date** to limit when the discount is available. Leave them empty for no date restriction.
-7. Set **Published** to **Yes** and click **Save & Close**.
+Go to **Events Booking -> Setup -> Discount Bundles** and click **New** to create a discount bundle.
+
+| Setting | Guidance |
+| --- | --- |
+| Title | Enter a descriptive name, such as **Three-workshop series**. |
+| Discount Amount | With individual/group registration, enter a fixed amount. In shopping cart mode, choose the currency symbol for a fixed amount or **%** for a percentage. |
+| Number Events | Available in shopping cart mode. Leave empty or **0** for a bundle requiring specific events. |
+| Event | Select every event the customer must book to qualify. |
+| Times | Leave blank or enter **0** for unlimited use, or enter a maximum number of uses across all customers. This is not a per-customer limit. |
+| Times Used | Shows the recorded usage. See the usage behavior below. |
+| From Date / To Date | Limit when the discount is available for registration, rather than the dates of the events. Leave empty for no date restriction. |
+| Published | Set to **Yes** to make the bundle available. |
 
 ![New discount bundle](new-discount-bundle.png)
 
 ## How Customers Qualify
 
-- **Individual and group registration:** the customer must log in. Events Booking checks registrations associated with that account and applies the discount to the qualifying registration that completes the bundle. Earlier registrations are not repriced.
+- **Individual and group registration:** the customer must log in. Events Booking combines earlier registrations associated with that account with the event being booked to check whether all required events are covered. The discount applies to the current booking; earlier registrations are not repriced. For group registration, the fixed amount is deducted once from the booking total, regardless of group size.
 - **Shopping cart:** guests qualify by placing all required events in one checkout. For logged-in customers, Events Booking checks both the cart and earlier registrations associated with the account.
 - Earlier registrations count when their status is **Paid**, or **Pending** with an offline payment method. Cancelled registrations and waiting list entries do not qualify.
 
@@ -36,12 +41,18 @@ The requirement concerns different events, not the number of people booked for o
 
 This option requires **Activate Shopping Cart** in Configuration.
 
-Create a bundle with **Number Events** set to the minimum number of different events in the cart and leave **Event** empty. For example, set **Number Events** to **2**, **Discount Amount** to **10**, and select the currency symbol to offer $10 off a cart containing at least two events. Increasing the quantity for one event does not satisfy this requirement.
+**Number Events counts different events in the current cart.** Each event counts once, regardless of its quantity:
+
+| Cart contents | Number of events counted |
+| --- | --- |
+| Event A, quantity **2** | **1** |
+| Event A, quantity **1**, and Event B, quantity **1** | **2** |
+| Event A, quantity **3**, and Event B, quantity **2** | **2** |
+
+Earlier registrations do not count toward this minimum, even for logged-in customers.
+
+Create a bundle with **Number Events** set to the minimum count and leave **Event** empty. For example, set **Number Events** to **2**, **Discount Amount** to **10**, and select the currency symbol to offer $10 off a cart containing at least two different events.
 
 ![Discount by cart event count](discount-bundle-cart.png)
 
 When a cart qualifies for a number-of-events rule, Events Booking uses one matching rule and does not also apply the event-specific bundles. It selects the rule with the highest numeric **Discount Amount**; it does not compare the calculated savings of percentage and fixed discounts. Use a consistent discount type for competing rules.
-
-## Check the Discount
-
-Test a cart or logged-in account that has not met the requirement, then add the final required event. Check that the expected discount appears. For individual/group registration, use the same account for the earlier qualifying bookings. Also test validity dates, usage limits, and any overlapping promotions before publishing them.
