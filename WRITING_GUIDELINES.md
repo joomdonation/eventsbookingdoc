@@ -89,13 +89,13 @@ Feature guides, workflows, operations, and troubleshooting pages use a structure
 
 ## Procedures, references, and examples
 
-Use numbered steps when they make a procedure easier to scan and follow, especially when order matters. Preserve existing numbered instructions when they are clear and accurate; do not convert them to a paragraph or table merely to shorten the page. Combine actions only when doing so improves readability and leaves the sequence clear. Avoid repeating the same information in a quick setup, a detailed procedure, and a table.
+Use numbered steps for a task done in order, including a worked setup example. Use a table to compare choices or look up fields, not to replace a sequence of steps. End a procedure with the action that applies it, such as saving or publishing. Preserve existing numbered instructions when they are clear and accurate; do not convert them to a paragraph or table merely to shorten the page. Combine actions only when doing so improves readability and leaves the sequence clear. Avoid repeating the same information in a quick setup, a detailed procedure, and a table.
 
 When shortening or rephrasing, preserve the meaning and all useful prerequisites, display conditions, exceptions, scope, and consequences. For example, explaining when a setting appears helps an administrator who cannot find it. Remove such a detail only when it is verified as incorrect, obsolete, or unnecessary for the task; do not omit it simply because the sentence is long.
 
 Use tables to compare options or provide a useful reference. A configuration page has a complete field reference; a feature guide does not need a row for every visible field and should link to that reference instead. Explain common choices first. Keep genuinely useful comprehensive reference material.
 
-Use a small practical example when it clarifies a decision, calculation, assignment, or override. Omit examples that only demonstrate entering a name and saving. Include an expected result or a focused verification step where configuration alone cannot establish success, such as payment status, email delivery, map position, or fee calculation. Do not append a generic "Check the Result" checklist to every page.
+Use a small practical example when it clarifies a decision, calculation, assignment, or override. Omit examples that only demonstrate entering a name and saving. Add a check or test section only when success depends on something the configuration form cannot show, such as a payment notification, email delivery, or a scheduled task, and say what could fail without notice. Elsewhere, a brief expected result or worked example beside the setup is enough where it helps, such as for a fee calculation. Do not append a generic "Check the Result" checklist to every page, and do not restore a check section the owner removed.
 
 ### Editorial examples
 
