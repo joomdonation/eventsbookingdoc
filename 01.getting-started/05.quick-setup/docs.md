@@ -1,6 +1,6 @@
 ---
 title: 'Quick Setup'
-media_order: 'add_new_category.png,add_new_event.png,configure_payment_plugin.png,add_menu_item.png,upcoming_events.png,individual_registration_form.png,group_registration.png'
+media_order: 'add_new_category.png,add_new_event.png,configure_payment_plugin.png,add_menu_item.png,upcoming_events.png,individual_registration_form.png,group_registration.png,menu-item-type.png,event-registration-buttons.png'
 published: true
 ---
 
@@ -14,7 +14,7 @@ The example uses the individual and group registration workflow, with **Activate
 
 Create a published **Workshops** category at **Events Booking -> Setup -> Categories**, with **Access Level** set to **Public**. You can use an existing category instead. Leave the other settings at their defaults; see [Categories](/basic-setup/categories) for subcategories and shared settings.
 
-![Add a category](add_new_category.png)
+[View an example category form](add_new_category.png).
 
 ## 2. Create an Event
 
@@ -36,9 +36,7 @@ Go to **Events Booking -> Events -> Events** and create an event. Use the follow
 
 Add an image and location if needed. Leave **Registration Start Date** blank so registration can open immediately, and leave **Cut Off Date** blank or set it to a future date. Set **Free Events Registration Status** to **Paid** for the free test event. Use **Pending** when you need to approve free registrations manually.
 
-![Add an event](add_new_event.png)
-
-See [Add New Event](/basic-setup/events/add-new-event) for the full field reference.
+See [Add New Event](/basic-setup/events/add-new-event) for the full field reference, or [view an example event form](add_new_event.png).
 
 Before testing, review [Custom Fields](/basic-setup/custom-fields) to make sure the registration form collects the information you need. If you allow group bookings, decide whether to collect details for each member or only the person making the booking, using **Collect Members Information In Group Registration**.
 
@@ -53,7 +51,7 @@ Go to **Events Booking -> Setup -> Payment Plugins**. Configure and publish the 
 - For **online payments**, follow the instructions for your chosen [payment plugin](/basic-setup/payment-plugins). Check its credentials, currency, test or live mode, and any required payment notification or webhook settings.
 - For **offline payments**, configure **Offline Payment** (`os_offline`) and provide instructions explaining how registrants should pay. Review its **Registration Status** setting: use **Pending** if you need to confirm receipt of payment before marking the registration **Paid**.
 
-![Configure a payment plugin](configure_payment_plugin.png)
+[View an example payment plugin configuration](configure_payment_plugin.png).
 
 For an online payment test, use the provider's test mode and test credentials where supported. Switch to live credentials and any corresponding live notification settings before accepting real payments.
 
@@ -63,11 +61,15 @@ Create an accessible, published menu item with **Menu Item Type** set to **Event
 
 For this first test, leave category and other event filters unrestricted so the new event is included. You can narrow the list later or choose another [frontend layout](/frontend-items).
 
-![Create an Upcoming Events menu item](add_menu_item.png)
+![Upcoming Events menu type and category selection](menu-item-type.png)
+
+[View the full menu item screenshot](add_menu_item.png).
 
 Open the menu item on the frontend. You should see your event in the list and be able to open its details.
 
-![Upcoming events example](upcoming_events.png)
+![Individual and group registration buttons on an event listing](event-registration-buttons.png)
+
+[View the full event listing screenshot](upcoming_events.png).
 
 If it does not appear, check that the event is not marked **Hidden**, that the event and its category are published, their access levels allow the visitor to see them, the event date is in the future, and the menu item's filters include the event.
 
@@ -82,13 +84,11 @@ Test from the frontend as the kind of visitor who will use your site. If registr
 5. Open **Events Booking -> Registrants** in the administrator area and find the record. Check the attendee information, event, amount, and status. If an expected Pending online registration is not listed, review **Themes -> Registrants Management -> Show Incomplete Payment Records** in Configuration.
 6. Check that the administrator notification reaches the configured recipient.
 
-![Individual registration form example](individual_registration_form.png)
-
 A free registration normally receives **Paid** status even though no money changes hands. You can change this using **Free Events Registration Status** for the event. An offline registration follows the payment plugin's configured status; completing its form does not confirm that money has been received. For online payments, check that a successful payment changes the registration to **Paid**.
 
 If you allow group registration, repeat the test with several people and check both the billing information and any group member details you collect.
 
-![Group registration form example](group_registration.png)
+Example forms: [individual registration](individual_registration_form.png) and [group registration](group_registration.png).
 
 ## Before Accepting Real Registrations
 
