@@ -9,11 +9,11 @@ process:
     twig: true
 ---
 
-Categories group events so visitors can browse related events, for example **Conferences**, **Workshops**, and **Training Courses**. They can be nested to any depth. A category can also provide default payment, notification, tax, and message settings for its events.
+Categories group related events, such as **Conferences**, **Workshops**, and **Training Courses**, and can contain subcategories.
 
-Events Booking has its own categories, managed at **Events Booking -> Setup -> Categories**. Joomla's content categories are not used.
+Go to **Events Booking -> Setup -> Categories** to manage parent and child categories. From this list, you can search, filter, sort, publish, unpublish, and delete categories.
 
-![Categories](categories.png)
+![Categories navigation and event counts](categories.png?crop=20,80,1570,454)
 
 ## How Events Use Categories
 
@@ -21,24 +21,64 @@ Base categories on how visitors browse your events, such as by topic or type. Us
 
 Each event has one main **Category** and can have **Additional Categories**:
 
-- The **main category** supplies the category defaults described in the next section and the event's colors on the calendar.
-- **Additional categories** only list the event in more places. It remains one event with one capacity and one set of registrations. For example, a Joomla workshop can have **Beginner Workshops** as its main category and also appear under **Web Development**.
+- The **main category** supplies the [category defaults](#category-defaults-and-pre) and the event's colors on the calendar.
+- **Additional categories** list the same event in more places, with one capacity and one set of registrations.
 
 A subcategory does not inherit settings from its parent. Defaults always come from the event's main category.
 
-The **Additional Categories** field appears in the event form when **Show Additional Categories** is set to **Yes** in **Events Booking -> Configuration -> Backend Submit Event Form**, which is the default. See [Customize Event Form](/basic-setup/events/customize-event-form).
+If **Additional Categories** is hidden in the event form, enable **Show Additional Categories**; see [Customize Event Form](/basic-setup/events/customize-event-form).
+
+## Add or Edit a Category
+
+Click **New** to create a category, or select a category name to edit it. The main settings are explained below.
+
+![Category form tabs and main settings](new_category.png?crop=39,110,1754,445)
+
+[View the full category form](new_category.png).
+
+Start with the category's name and content, then adjust its display and access settings as needed.
+
+| Setting | Guidance |
+| --- | --- |
+| **Name** | Required. Choose a name that helps visitors identify the events in this category. |
+| **Parent** | Select a parent for a subcategory, or **- No Parent -** for a top-level category. |
+| **Image** | Optional category illustration, displayed where supported by the frontend layout. |
+| **Description** | Optional introduction to the category, displayed where supported by the frontend layout. |
+| **Layout** | Choose how events appear when visitors follow a category link. A **Category** menu item's layout takes precedence over this choice. |
+| **Custom Detail URL** | Send visitors to a category page built elsewhere, such as with a page builder. Otherwise, leave it blank. |
+| **Text Color** and **Background Color** | Give events in this main category a distinct appearance on the calendar. |
+| **Access Level** | Limit access to the category page and its appearance in lists. To restrict the events themselves, set their own **Access Level**. |
+| **Submit Event Access Level** | Limit who can select this category when submitting events from the frontend. They also need permission to submit events. |
+
+See the [full settings reference](#full-settings-reference) below for all fields on the **General** and **Metadata** tabs.
 
 ## Category Defaults and Precedence
 
-**Payment Methods**, **PayPal Email**, **Notification Emails**, **Tax Rate**, and the **Messages** tab provide defaults for events whose main category is this category. Event settings generally take precedence over main-category settings. The tables below explain each setting's fallback and any exceptions. Leave these fields empty unless the category needs different values from the rest of the site.
+Use **Payment Methods**, **PayPal Email**, **Notification Emails**, **Tax Rate**, and the **Messages** tab only when events in this category need different settings from the rest of the site. Otherwise, leave these optional settings unchanged.
 
-For example, set **Notification Emails** to **training@example.com** on a **Training** category so the department receives registration notifications. Override it on an individual event only when another team should be notified.
+For payment settings, notification recipients, and messages, the priority is **Event -> Main Category -> Global**: an event's value takes priority; when it is empty, the main category's value is used, followed by the global setting or payment plugin default. Parent and additional categories do not supply these defaults.
 
-## Category Settings
+**Tax Rate** applies only when **Activate Simple Tax** is enabled. A positive event rate takes priority; an event rate of **0** uses the category rate. If both rates are **0**, no simple tax is charged. See [Tax](/basic-setup/tax-rules).
 
-Click **New** to create a category, or click a category's name to edit it.
+Use the **Messages** tab to customize selected registration messages and emails for the category. Leave fields empty to keep the defaults. See [Emails & Messages](/basic-setup/emails-messages) for message purposes and supported tags. Reminder content does not enable or schedule reminders; see [Setup Reminder](/basic-setup/auto-reminder).
 
-![Add New Category](new_category.png)
+## Unpublishing and Deletion
+
+Unpublishing a category makes its category page unavailable and removes it from category lists and from category selection in the event form. Its events and subcategories keep their own publication status.
+
+Deleting a category does not delete or reassign its events or subcategories. Events that keep the deleted category as their main category no longer appear on the calendar. Before deleting, use the **Number Events** column to open the category's events and assign them a new main category. Move subcategories to another parent.
+
+## Common Issues
+
+| Symptom | What to check |
+| --- | --- |
+| A parent category page does not show events assigned to its subcategories | Enable **Show Events From All Children Categories** in **Configuration -> Themes**. This is off by default. |
+| A category is missing from category lists | Check **Published**, **Access Level**, and that **Parent** matches the level the list displays. On multilingual sites, also check **Language** and the translated **Name** for the visitor's language. Check category inclusions and exclusions in the menu item or module. |
+| Events disappeared from the calendar after their main category was deleted | Assign those events a new main category; see [Unpublishing and Deletion](#unpublishing-and-deletion). |
+
+## Full Settings Reference
+
+Use these tables to look up individual fields. Optional override behavior is explained under [Category Defaults and Precedence](#category-defaults-and-pre).
 
 ### General
 
@@ -47,18 +87,18 @@ Click **New** to create a category, or click a category's name to edit it.
 | Name | The category name shown to visitors. Required. |
 | Alias | Used in the category's SEF URLs. Generated from **Name** when left blank. |
 | Parent | Select a parent to create a subcategory, or **- No Parent -** for a top-level category. |
-| Layout | How the category page lists its events: **Default Layout**, **Table Layout**, **Timeline Layout**, **Columns Layout**, **Grid Layout**, or **List Layout**. A **Category** menu item's layout takes precedence; see [Display Behavior](#display-behavior). |
+| Layout | Event listing layout: **Default Layout**, **Table Layout**, **Timeline Layout**, **Columns Layout**, **Grid Layout**, or **List Layout**. See [Add or Edit a Category](#add-or-edit-a-category) for menu item precedence. |
 | Image | The category image, shown where the frontend layout displays it. |
 | Image ALT Text | Alternative text for the category image. |
 | Custom Detail URL | Replaces the link to the category page in category lists and the calendar legend. Leave blank unless the category page is built elsewhere, such as with a page builder. |
 | Description | The category description, shown where the frontend layout displays it. |
-| Tax Rate | Tax percentage for the category's events, such as **10** for 10%. Shown only when **Activate Simple Tax** is set to **Yes** in Configuration. An event uses its own rate when it is greater than 0. When both are empty, no tax is charged. See [Tax](/basic-setup/tax-rules). |
-| Payment Methods | Payment methods offered for the category's events when the event selects none. **All Payment Methods** (the default) offers every published payment method. |
+| Tax Rate | Simple tax percentage, such as **10** for 10%. Shown only when **Activate Simple Tax** is enabled. See [Category Defaults and Precedence](#category-defaults-and-pre). |
+| Payment Methods | Payment methods offered for the category's events when the event selects none. **All Payment Methods** (the default) allows all published methods available to the visitor's access levels. |
 | PayPal Email | PayPal account that receives payments for the category's events when the event has no PayPal email. When both are empty, the **PayPal** payment plugin's account is used. |
-| Notification Emails | Comma-separated addresses that receive registration notifications for the category's events when the event has none. When both are empty, the global **Notification Emails** setting is used. |
+| Notification Emails | Comma-separated addresses that receive registration notifications for the category's events when the event has none. Replaces, rather than adds to, the global **Notification Emails** recipients. When both event and category values are empty, the global setting is used. |
 | Text Color | Text color of the category's events on the calendar. |
 | Background Color | Background color of the category's events on the calendar and in the calendar legend. |
-| Access Level | Who can open the category page and see the category in lists and filters. It does not restrict the category's events; see [Visibility, Unpublishing, and Deletion](#visibility-unpublishing-and-deletion). |
+| Access Level | Category visibility; see [Add or Edit a Category](#add-or-edit-a-category) for the distinction between category and event access. |
 | Submit Event Access Level | Who can choose this category when submitting events from the frontend. Users also need permission to submit events. |
 | Language | Category lists show the category only to visitors browsing in this language, or in every language when set to **All**. Shown only on multilingual sites. To show one category in several languages, keep **All** and translate it on the **Translation** tab; see [Multilingual](/advanced-features/multilingual). |
 | Published | Only published categories can be selected for events or opened on the frontend. |
@@ -75,36 +115,4 @@ Click **New** to create a category, or click a category's name to edit it.
 
 ### Messages
 
-Each message overrides its global version in **Events Booking -> Setup -> Emails & Messages** for the category's events, following [Category Defaults and Precedence](#category-defaults-and-precedence). Leave a field empty to use the global message. Each field supports the same tags as its global version; see [Emails & Messages](/basic-setup/emails-messages).
-
-| Field | Description |
-| ------ | ----------- |
-| Registration Form Message (Individual) | Shown above the individual registration form. |
-| Registration Form Message (Group) | Shown above the group registration form. |
-| Admin Email Body | Registration notification email sent to administrators. |
-| User Email Subject | Subject of the registration confirmation email sent to the registrant. |
-| User Email Body | Body of the registration confirmation email. |
-| User Email Body (Offline Payment) | Confirmation email body used when the registrant chooses an offline payment method. |
-| Group Member Email Body | Email sent to each group member when group member emails are enabled. |
-| Thank You Message | Shown after registration is completed. |
-| Thank You Message (Offline) | Shown after registration with an offline payment method. |
-| Registration Approved Email Body | Email sent when a registration is approved. |
-| First, Second, and Third Reminder Email Subject and Body | Content of the reminder emails. Editing them does not enable or schedule reminders; see [Setup Reminder](/basic-setup/auto-reminder). Fourth to sixth reminder fields appear after they are added with the [Tools](/tools) page. |
-
-## Display Behavior
-
-The category's **Layout** applies when visitors reach the category page from category lists or event links. When the page is displayed through a Joomla menu item of a **Category** type, the menu item's layout is used instead.
-
-Events use the **Text Color** and **Background Color** of their main category on the calendar.
-
-The ordering in the Categories list applies where the frontend sorts categories by ordering. Menu items, modules, and category dropdowns can use their own sorting settings.
-
-## Visibility, Unpublishing, and Deletion
-
-A category's **Access Level** controls only the category page and the category's appearance in lists and filters. Each event follows its own **Access Level** and can still appear in other listings, such as the calendar.
-
-Unpublishing a category makes its category page unavailable and removes it from category lists and from category selection in the event form. Its events and subcategories keep their own publication status.
-
-Deleting a category does not delete or reassign its events or subcategories. Events that keep the deleted category as their main category no longer appear on the calendar. Before deleting, use the **Number Events** column to open the category's events and assign them a new main category. Move subcategories to another parent.
-
-If a category does not appear on the frontend, check **Published**, **Access Level**, and, on multilingual sites, **Language** and a translated **Name** for the visitor's language. Also check any category restrictions in the menu item or module. Publishing a category does not create a Joomla menu item.
+This tab contains category overrides for registration form messages, registration emails, thank-you messages, approval emails, and reminder subjects and bodies. See [Category Defaults and Precedence](#category-defaults-and-pre) and [Emails & Messages](/basic-setup/emails-messages). Fourth to sixth reminder fields appear after they are added with the [Tools](/tools) page.

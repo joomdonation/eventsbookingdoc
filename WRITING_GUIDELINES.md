@@ -8,7 +8,7 @@ Help readers choose and configure the feature, understand the consequences, and 
 
 ## Assume Joomla knowledge
 
-Do not teach routine Joomla operations: opening or editing a record, selecting checkboxes, using search and filters, saving, publishing, ordering, or using standard toolbar buttons. Do not add generic New/Edit/Delete sections or explain every toolbar button.
+Do not teach routine Joomla operations: selecting checkboxes, using search and filters, saving, publishing, ordering, or using standard toolbar buttons. A short sentence listing available actions is useful orientation. An **Add or Edit a [record]** heading with one sentence explaining how to reach the form is appropriate when it connects the record list to the setup guidance. Do not expand it into a routine Joomla tutorial or explain every toolbar button.
 
 Give the Events Booking navigation path once where it helps readers find the feature. Use `->` and exact UI labels, for example **Events Booking -> Setup -> Categories**. Do not repeat the full path in every step or restore removed dashboard quick-icon instructions.
 
@@ -48,7 +48,11 @@ A short page can be complete. A complex feature can need several pages. Do not s
 
 ## Configuration pages
 
-A configuration page documents an administrator form or settings screen: a record edit form such as categories, locations, coupons, custom fields, or discounts, or a group of Configuration settings. Readers know how to operate the form. They come to look up what an Events Booking setting means and how it behaves. Give them both a scannable field reference and the behavior that a table cell cannot explain. [Categories](02.basic-setup/01.categories/docs.md) is the reference example.
+A configuration page documents an administrator form or settings screen: a record edit form such as categories, locations, coupons, custom fields, or discounts, or a group of Configuration settings. Readers know how to operate the form. Lead with what they need to configure, then provide a scannable reference for individual fields. [Categories](02.basic-setup/01.categories/docs.md) illustrates this approach; adapt it to the feature rather than copying every section.
+
+For forms with many fields, put a compact main-settings table in the setup section and a **Full Settings Reference** at the bottom, linked from the main table. Include essential content such as **Name**, **Image**, and **Description**, where applicable, alongside consequential extension-specific choices. The main table helps readers configure the record; the full reference supports lookup. Do not limit the main table to unusual fields, or repeat long explanations in both tables. A short form may need only one table.
+
+Group optional overrides into a concise explanation of when to use them and their verified priority and exceptions. Link to the maintained feature guide for details. Avoid ambiguous instructions such as "keep the category defaults"; say which fields to leave empty or unchanged and what values will then be used. Do not assume that every setting follows **Event -> Category -> Global**.
 
 A shorter page is better only when administrators can still find what they need. When a page is too long, cut in this order, and remove field coverage last:
 
@@ -59,21 +63,23 @@ A shorter page is better only when administrators can still find what they need.
 
 A typical configuration page has these parts. Adapt or drop any part that has nothing to say:
 
-1. **Purpose and location.** Two or three sentences: what the record or settings group does, when to use it, and the navigation path. Say when it is not the Joomla core record of the same name.
+1. **Purpose and location.** Two or three sentences: what the record or settings group does, when to use it, and the navigation path. A brief list of available management actions can help. Distinguish it from a Joomla core record only when the distinction resolves a likely setup ambiguity.
 2. **Concepts and rules.** Relationships and shared rules that several fields depend on, such as how events use categories or the order of precedence between event, category, and global values. This is the primary location for each rule; elsewhere, summarize it briefly or link here.
-3. **Field reference.** One table per form tab or section, under a heading with the exact tab name, in the order the form shows the fields.
-4. **Behavior.** Verified consequences that need more than a table cell: what overrides a display setting, what access or publication actually hides, and what happens to related records on deletion. Omit routine click sequences; include steps when an extension-specific workflow or unusual control requires them.
+3. **Setup and main settings.** Introduce the form with an **Add or Edit** heading where useful. Explain essential content and meaningful choices, using a compact table when appropriate, with a link to the full reference below.
+4. **Overrides and consequences.** Explain optional overrides and verified effects that need more than a table cell, such as what happens to related records on unpublishing or deletion. Explain access only where its scope differs in a way readers need to understand. Do not add a **Display Behavior** section merely for generic sorting or familiar Joomla controls.
+5. **Full settings reference.** Where separate from the main table, place it after the setup guidance and consequences. Group fields by the exact form tab names, in the order the form shows them. Use brief descriptions and links to the primary explanations.
 
 ### Field reference tables
 
-- Include every field an administrator can set, including standard fields such as **Name**, **Alias**, **Parent**, and **Published**. Use exact UI labels from the English language files. Two exceptions:
+- In the full reference, include every field an administrator can set, including standard fields such as **Name**, **Alias**, **Parent**, and **Published**. Keep familiar metadata descriptions brief. Use exact UI labels from the English language files. Exceptions:
   - Leave out tabs and fields that exist only through a developer customization, such as a custom settings layout or a custom fields definition file. They belong in the developer documentation.
-  - For a tab that serves a feature with its own guide, such as **Translation** on multilingual sites, give a one-line pointer to that guide in a related row or sentence instead of a field table.
+  - For a tab that serves a feature with its own guide, such as **Translation** or **Messages**, summarize its purpose and link to that guide instead of repeating a field table. For message overrides, explain scope and precedence without describing every message again. Retain any configuration exceptions or dependencies needed on this page.
 - Keep straightforward descriptions to one short sentence. Do not restate the label; add the Events Booking-specific effect where one exists, for example "Only published categories can be selected for events."
 - Where relevant, state the default, what an empty value means, and the condition under which a field or tab appears, such as a Configuration switch, an enabled plugin, or a multilingual site. Fields such as **Name** or **Description** do not need an explanation of every case.
 - When a field that administrators use depends on a customization, describe the customization by the feature it provides. Include filenames or code only where the reader needs them to configure it, and keep implementation instructions in the developer documentation.
 - For a complex field, give a short description and link to the section that explains it, on the same page or in a maintained guide. Do not repeat that explanation in the table.
 - Similar repeated fields, such as numbered reminder subjects and bodies, can share one row.
+- Use compact screenshots that support the nearby guidance. Crop unnecessary toolbars, whitespace, large previews, or editor areas where useful; preserve the original and link to the full screenshot when the crop omits useful context.
 
 Trace the relevant code paths when verifying behavior, scope, defaults, or precedence: frontend display, backend operations, email, or scheduled tasks, as applicable. A wording correction does not require tracing every reader. A setting often applies only in some contexts, for example a category layout that a menu item replaces. That context is what readers most often need.
 
@@ -121,6 +127,8 @@ Keep one maintained explanation of a workflow and link to it from related pages.
 
 Preserve Grav front matter, template filenames, folder names, routes, anchors, images, downloads, placeholders, and intentional visibility/redirect behavior unless the task explicitly requires a change. Do not remove an asset just because it looks old. Check that links and media still resolve, tables render correctly, literal pipes are escaped, and code fences are balanced.
 
+Verify same-page links against the heading IDs generated by the rendered Grav page. This site's generated anchors can shorten long headings; do not assume the full heading slug is the anchor. A source-only comparison of links with heading text does not establish that they work in Grav.
+
 Keep `AGENTS.md` and `WRITING_GUIDELINES.md` out of the published guide. Do not add them to chapter navigation.
 
 ## Review before finishing
@@ -128,7 +136,7 @@ Keep `AGENTS.md` and `WRITING_GUIDELINES.md` out of the published guide. Do not 
 - Does the page help an experienced Joomla administrator configure Events Booking without teaching routine Joomla operations?
 - Does it explain the meaningful choices, scope, dependencies, and consequences with enough detail for this feature?
 - Can repeated instructions, self-evident field descriptions, or empty structure be removed without losing useful guidance? Is each rule explained in one primary location, with brief summaries or pointers elsewhere when needed?
-- For a configuration page, can an administrator find every field under its exact label and tab, with a concise description and, where relevant, its default, empty-value behavior, and display condition? Were routine Joomla instructions and repetition removed before useful field coverage?
+- For a configuration page, does the main guidance include essential content and meaningful choices? Can readers find the remaining fields in a reference under their exact labels and tabs, or follow a clear link for a separately documented feature? Are defaults, empty-value behavior, and display conditions stated where relevant, without repeating familiar Joomla explanations?
 - Are changed labels and behavior supported by source, current official provider documentation, or an explicit owner decision?
 - Are existing work, Grav structure, links, and assets preserved?
 
