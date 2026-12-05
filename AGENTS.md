@@ -4,7 +4,7 @@
 
 Read [WRITING_GUIDELINES.md](WRITING_GUIDELINES.md) before editing documentation. It is the authoritative editorial standard for this repository and supersedes conflicting older editorial advice.
 
-Write for experienced Joomla administrators learning Events Booking. Favor concise configuration guidance and explain extension-specific choices, dependencies, scope, and consequences. Assume standard Joomla operations are understood. Scale detail to the feature; do not force a fixed page template or exhaustive field/toolbar reference.
+Write for experienced Joomla administrators learning Events Booking. Prioritize clarity, accuracy, and instructions that are easy to follow. Preserve clear, accurate numbered steps and useful setup details; do not shorten or reformat solely to reduce word count. Explain extension-specific choices, dependencies, scope, and consequences. Assume standard Joomla operations are understood, while retaining brief action steps where they help the workflow. Scale detail to the feature; do not force a fixed page template or exhaustive field/toolbar reference.
 
 ## Working safely
 

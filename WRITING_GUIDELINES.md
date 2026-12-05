@@ -4,11 +4,11 @@
 
 Write for experienced Joomla administrators and site builders who are learning Events Booking. They understand Joomla administration, but may not know how this extension organizes events, collects registrations, calculates fees, handles payments, or applies settings.
 
-Help readers choose and configure the feature, understand the consequences, and recognize the expected result. Prefer concise guidance that answers a real setup question. Preserve useful existing content; a review does not require a rewrite.
+Help readers choose and configure the feature, understand the consequences, and recognize the expected result. The priorities are clarity, accuracy, and instructions that administrators can easily follow. Shortening is useful only when it serves those goals; reducing word count is not a goal in itself. Preserve useful existing content; leave clear, accurate guidance unchanged when no improvement is needed.
 
 ## Assume Joomla knowledge
 
-Do not teach routine Joomla operations: selecting checkboxes, using search and filters, saving, publishing, ordering, or using standard toolbar buttons. A short sentence listing available actions is useful orientation. An **Add or Edit a [record]** heading with one sentence explaining how to reach the form is appropriate when it connects the record list to the setup guidance. Do not expand it into a routine Joomla tutorial or explain every toolbar button.
+Assume readers understand routine Joomla operations: selecting checkboxes, using search and filters, saving, publishing, ordering, and using standard toolbar buttons. Brief instructions using these actions are appropriate when they make an Events Booking procedure easy to follow. Keep existing numbered steps that are clear and accurate, even when they include familiar actions. Avoid unnecessary explanations of how standard controls work or exhaustive toolbar tutorials. A short sentence listing available actions is useful orientation. An **Add or Edit a [record]** heading with one sentence explaining how to reach the form is appropriate when it connects the record list to the setup guidance.
 
 Give the Events Booking navigation path once where it helps readers find the feature. Use `->` and exact UI labels, for example **Events Booking -> Setup -> Categories**. Do not repeat the full path in every step or restore removed dashboard quick-icon instructions.
 
@@ -56,7 +56,7 @@ Group optional overrides into a concise explanation of when to use them and thei
 
 A shorter page is better only when administrators can still find what they need. When a page is too long, cut in this order, and remove field coverage last:
 
-1. Instructions for familiar Joomla operations: step-by-step create, edit, save, publish, order, batch, search, filter, or delete.
+1. Unnecessary explanations of familiar Joomla operations or repetitive toolbar tutorials. Preserve clear, useful numbered procedures, including brief create, search, edit, or save instructions that help readers follow the workflow.
 2. Repetition: the same rule explained in full in several places. A short summary or pointer in a field table that supports lookup is not harmful repetition.
 3. Generic checklists, such as a **Check the Result** section where success is visible in the form.
 4. Long explanations inside table cells. Move them to a behavior section and keep a short pointer in the cell.
@@ -89,7 +89,9 @@ Feature guides, workflows, operations, and troubleshooting pages use a structure
 
 ## Procedures, references, and examples
 
-Use numbered steps for sequences whose order matters. Combine routine actions into the configuration instruction instead of creating a step for each click. Avoid repeating the same information in a quick setup, a detailed procedure, and a table.
+Use numbered steps when they make a procedure easier to scan and follow, especially when order matters. Preserve existing numbered instructions when they are clear and accurate; do not convert them to a paragraph or table merely to shorten the page. Combine actions only when doing so improves readability and leaves the sequence clear. Avoid repeating the same information in a quick setup, a detailed procedure, and a table.
+
+When shortening or rephrasing, preserve the meaning and all useful prerequisites, display conditions, exceptions, scope, and consequences. For example, explaining when a setting appears helps an administrator who cannot find it. Remove such a detail only when it is verified as incorrect, obsolete, or unnecessary for the task; do not omit it simply because the sentence is long.
 
 Use tables to compare options or provide a useful reference. A configuration page has a complete field reference; a feature guide does not need a row for every visible field and should link to that reference instead. Explain common choices first. Keep genuinely useful comprehensive reference material.
 
@@ -101,7 +103,7 @@ These illustrate writing choices, not verified product behavior or exact UI inst
 
 | Avoid | Prefer |
 | --- | --- |
-| "Click New. Enter a name. Click Save & Close." | State where to configure the feature, then explain the Events Booking choices that affect its use. |
+| Replacing clear numbered setup steps with a dense paragraph just to reduce length | Keep the steps and improve only wording or details that need correction. |
 | "Published: Choose whether the record is published." | Keep the field row, but give the verified Events Booking effect instead of a definition, such as which records can still select it. |
 | "Notification Emails: Enter notification email addresses." | Explain which notifications use these recipients and the verified fallback when the field is empty. |
 | A repeated search, edit, publish, and delete tutorial | Explain any extension-specific assignment, publication, or deletion consequences. |
@@ -133,7 +135,8 @@ Keep `AGENTS.md` and `WRITING_GUIDELINES.md` out of the published guide. Do not 
 
 ## Review before finishing
 
-- Does the page help an experienced Joomla administrator configure Events Booking without teaching routine Joomla operations?
+- Does the page help an experienced Joomla administrator configure Events Booking with clear, accurate instructions that are easy to follow?
+- Have useful numbered steps and setup details been preserved? Does each shortening or format change improve readability without losing meaning, prerequisites, display conditions, or exceptions?
 - Does it explain the meaningful choices, scope, dependencies, and consequences with enough detail for this feature?
 - Can repeated instructions, self-evident field descriptions, or empty structure be removed without losing useful guidance? Is each rule explained in one primary location, with brief summaries or pointers elsewhere when needed?
 - For a configuration page, does the main guidance include essential content and meaningful choices? Can readers find the remaining fields in a reference under their exact labels and tabs, or follow a clear link for a separately documented feature? Are defaults, empty-value behavior, and display conditions stated where relevant, without repeating familiar Joomla explanations?
